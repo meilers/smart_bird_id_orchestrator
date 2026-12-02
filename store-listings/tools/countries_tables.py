@@ -10,7 +10,7 @@ cov={r['cc']:r for r in csv.DictReader(open(f'{R}coverage-by-country.csv'))}
 # Play today, from the owner's Play Console lists 2026-11-07 (smart_bird_id_cloud/_orchestrator/territories-2026-11.md)
 PLAY_NA='CA CU DO SV GT HT HN MX NI US'.split()
 PLAY_EU=('AL AM AT AZ BY BE BA BG HR CY CZ DK EE FI FR DE GR HU IS IE IT KZ LV LT LU MT MD NL MK NO PL PT RO RU RS SK SI ES SE CH TR UA GB'
-         ' GF GP MQ RE').split()   # EU iOS minus XK, ME; plus French overseas departments sold under France
+         ' GF GP MQ RE NC PF').split()   # EU iOS minus XK, ME; plus French overseas departments sold under France
 PLAY_AU='AU FJ NZ PG WS SB VU'.split()
 NO_PLAY={'CN'}  # Google Play has no store in China mainland
 NOT_YET={'CN':'China mainland: needs an ICP filing; Google/Firebase services are blocked there (territories-2026-11.md)'}
@@ -33,7 +33,9 @@ def row(c,store,extra=''):
 H=('| Code | Country | Data | Species | Coverage % | Photo % | Full pages % | UI language fits? | Sound ID measured top-1 % | Recommendation |\n'
    '|---|---|---|---|---|---|---|---|---|---|')
 order=lambda c:(-float(cov[c]['full_pct']) if c in cov else 0)
-ios_free=sorted([c for c in apple if c not in sold],key=order)
+# Owner 2026-12-02: exclude every storefront a regional app sells in, on EITHER store.
+REGIONAL=set(c for c,eds in sold.items() if set(eds)-{'NA'})|set(PLAY_EU)|set(PLAY_AU)
+ios_free=sorted([c for c in apple if c not in sold and c not in REGIONAL],key=order)
 out=[]
 out.append(f'IOS_FREE {len(ios_free)}')
 out.append(H)
@@ -42,7 +44,7 @@ out += [row(c,'ios') for c in ios_free]
 play_sold=set(PLAY_NA+PLAY_EU+PLAY_AU)
 # limit to codes that are App Store storefronts or real Play markets: use Apple's list + Asian IN-iOS markets + French-overseas are excluded already
 universe=set(apple)|{'CU','HT'}
-play_free=sorted([c for c in universe if c not in play_sold and c not in NO_PLAY],key=order)
+play_free=sorted([c for c in universe if c not in play_sold and c not in NO_PLAY and c not in REGIONAL],key=order)
 AMERICAS_NORTH={'BZ','CR','PA','JM','BS','BM','AI','KY','TC','VG','MS','KN','AG','DM','LC','VC','BB','GD','TT'}
 def play_extra(c):
     if c in AMERICAS_NORTH: return 'open (Wave 1: North/Central America & Caribbean)'

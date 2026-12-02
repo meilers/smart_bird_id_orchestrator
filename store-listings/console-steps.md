@@ -46,12 +46,42 @@ Turks & Caicos Islands.
 
 - If Play doesn't offer one of them, skip it.
 
-### Play Console → UK & Europe (EU) → Production → Countries / regions → add
-- **Montenegro**, and **Kosovo** if Play lists it. EU's iOS app already sells there.
+### Play Console → UK & Europe (EU), optional
+- Montenegro, and Kosovo if Play lists it. EU's iOS app already sells there.
+- **Never add them to NA:** NA stays out of every storefront a regional app sells in, on both stores.
+
+### Which build new users get (Bird Platform needs iOS 5.10.0+ / Android 3.17.0+)
+Checked 2026-12-02.
+
+**iOS: new downloads get 5.10.0 from release day.**
+- Phased release only slows automatic updates. A new download always gets the released version.
+- So open the 49 countries **after** 5.10.0 is released, never during review.
+
+**iOS: devices below iOS 17.6 cannot run 5.10.0.**
+- The minimum is iOS 17.6 in 5.7.0, 5.9.0 and the 5.10.0 branches (the `SmartBirdIDCorePack` asset pack is 26.0).
+- It has been 17.6 since `2edcdce81f` (2025-10-13). Before that it was iOS 16.0, in the 4.x builds.
+- **Per Apple's App Store Connect Help, "last compatible version" serves *existing customers* only** (`countries.md` §6). A
+  first download in a new country gets 5.10.0 or nothing. The one edge case:
+  - the person downloads Smart Bird ID on a newer device on the same Apple Account;
+  - then an iPhone on iOS 16 could fetch a **4.x build from 2025**. That build is pre-Bird Platform and talks to NA's regional
+    backend.
+- The developer can't remove old builds from this. It's rare for new users in new countries, but possible.
+- **Tell BP.** Their move tooling should treat a regional NA account created by such a build like any other NA account.
+
+**Android: 3.17.0 at 100% before opening the 19 countries.**
+- The minimum is Android 15 (API 35) in every release since July 2025 (`b59647b2c`), 3.16.0 and 3.17.0 included. Phones on
+  Android 14 or older get nothing.
+- **Staged rollout:** while 3.17.0 is below 100%, Play serves 3.16.0 to people outside the rollout, new users included. So
+  either finish the rollout first, or open the countries when it reaches 100%.
+- **Retained older bundles:** if an older bundle with a lower minimum is still active in the production release, Play serves it
+  to older phones.
+  - Check: Play Console → Production → release details → no "Retained" bundles from before July 2025.
+  - If there are any, don't retain them.
 
 ### Later
-- **The other 60 Play countries** (South America, Africa, the Middle East, Asia) open only after the Android world check passes.
-  The list is in `countries.md` §5.
+- **38 more Play countries** (South America, Africa, the Middle East) open only after the Android world check passes. The list is
+  in `countries.md` §5.
+- **Asia stays closed to NA on Play**, because the India app sells there on iOS.
 
 ## 3. Console checks this week (audit §6)
 

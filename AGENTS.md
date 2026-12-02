@@ -74,7 +74,7 @@ done
 - Don't fetch blocked URLs via curl/scripts.
 - Species filtering is by **LOCATION**, not the `na/eu/au` flag columns. The bird list is the bundled
   `smartbirdid.sqlite3` on both platforms.
-- Sound ID v2 (Perch) delivery: iOS Background Assets **prefetch**; Android Play Asset Delivery **fast-follow**
+- Sound ID v2 (Perch) delivery: iOS Background Assets **prefetch**; Android Play Asset Delivery **install-time** (since r709; was fast-follow in r603)
   (must not count in the Play download size), legacy fallback on both.
 - Untested Sound ID sound types may ship — don't propose held-out test sets unless asked.
 - Agents must not merge feature branches to `main` without the owner's go.

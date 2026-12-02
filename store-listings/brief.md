@@ -86,5 +86,5 @@ covers the Aviary, mnemonics, drills, animated shares and extra animations.
 - Smart Bird ID (NA) becomes the one global app.
 - The regional apps stay, with a slightly different experience that steers users toward the global app, and with
   regional offerings still to be defined. Users are never forced to move.
-- Recommended (awaiting the owner's yes): open the NA app now in countries where no regional app sells; overlapping
+- DECIDED 2026-12-02: open the NA app now in countries where no regional app sells; overlapping
   countries, the steering and the regional offerings come after the Bird Platform migration.

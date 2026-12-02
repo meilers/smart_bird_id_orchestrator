@@ -1,7 +1,7 @@
 # Request to the Android agent: world check of Smart Bird ID (NA) before Play opens outside the Americas
 
 From Store (store listings), 2026-12-02. The owner decided ("do your recommendations"): Smart Bird ID (NA) on Play opens with 3.17.0
-in 19 Central American and Caribbean countries. The other 60 countries open only after this check passes. The orchestrator assigns
+in 19 Central American and Caribbean countries. 38 more countries (South America, Africa, the Middle East) open only after this check passes; Asia stays closed to NA (the India app sells there on iOS). The orchestrator assigns
 the round number when it files this as `_orchestrator/request-to-android-rNNN.md`.
 
 ## Why
@@ -33,7 +33,7 @@ Nobody has run the city check on Android.
   - Journal via `sbi_debug_journal_store` only (local, sync blocked).
 - **Cities**, set with `sbi_debug_location`. The first four are the same as iOS:
   - Lima, São Paulo, Nairobi, Dubai;
-  - plus Buenos Aires (southern), Cape Town, Tel Aviv, Delhi and Tokyo, because Play has no India app, so Asia is in the 60.
+  - plus Buenos Aires (southern), Cape Town and Tel Aviv.
 - **Per city, record:**
   1. The field guide's Nearby / Regional list and Backyard list: first 10 names, count, header text, and whether any North
      American default leaks in.
@@ -58,6 +58,6 @@ Nobody has run the city check on Android.
 Read `~/Developer/YellowCardinal/SmartBirdID/smart_bird_id_orchestrator/store-listings/outbox/request-to-android-world-check.md`
 and file it as your next request round (copy it to `_orchestrator/request-to-android-rNNN.md` with the next number and commit
 that file on your branch). Then run the world check it describes: the NA Debug build on the `r645_api35` emulator, read-only, in
-nine cities. Record lists, season names, Bird of the Day, Sound ID top-1 via `sbi_debug_record_from_asset`, Photo ID candidates
+seven cities. Record lists, season names, Bird of the Day, Sound ID top-1 via `sbi_debug_record_from_asset`, Photo ID candidates
 and empty states, compare with iOS r738, and report pass/fail per city with screenshots and the gaps with estimates. No fixes,
 heavy lock for builds and runs, 3.17.0 comes first, and aim for Dec 7.

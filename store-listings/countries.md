@@ -6,7 +6,7 @@ countries where no regional app (EU, AU, IN) sells; overlapping countries wait u
 
 ## 0. DECIDED (owner, 2026-12-02: "do your recommendations")
 
-- **App Store, Smart Bird ID (NA):** open the **49** countries in §3 on the day 5.10.0 is released. They go live with the new
+- **App Store, Smart Bird ID (NA):** open the **49** countries in §3 on the day 5.10.0 is released (**subject to §7's data-law check: recommended 27 on Dec 8, 6 after a step, 16 wait. The owner decides**). They go live with the new
   worldwide listing. Steps are in `console-steps.md`.
 - **Google Play, Smart Bird ID (NA):** open the **19** Central America and Caribbean countries on the day 3.17.0 is released.
 - **Google Play, 38 more countries** (South America, Africa, the Middle East): wait for the Android world check
@@ -327,3 +327,119 @@ Notes:
 - When NA's regional backend is retired after the Bird Platform move, those builds no longer work. That is a usability issue in
   Apple's sense. Deselect them then, in all four apps.
 - Tell BP about the edge case (console-steps.md §2).
+
+## 7. Data-protection check of the new countries (requested by the orchestrator, 2026-12-02)
+
+**This is a fact summary, not legal advice.** Every country has its law, rules and sources (several per row) in `raw/legal/`:
+`mena.md`, `africa.md`, `southamerica.md`, `caribbean.md`. The tables below show one key source each.
+
+What was checked, for an app like ours:
+- data that must stay in the country;
+- rules on sending data abroad;
+- registration or a licence with a regulator;
+- a local representative or data protection officer;
+- whether the law reaches a foreign app with no local presence.
+
+Whether a store-distributed app counts as "using means in the country" (Morocco, Algeria, Bahrain, Senegal, South Africa,
+Eswatini) is **not settled by any source**. Counsel should decide it.
+
+**No country on the list requires data to be stored locally.** Saudi Arabia has a draft that would.
+
+**Owner fact (2026-12-02): Yellow Cardinal Inc. is established in Canada.** Canada is EU-adequate, so Georgia needs no local representative: open.
+
+### App Store: 49 countries → open 27 on Dec 8, 6 after a step, wait on 16
+
+**A. Open on Dec 8 (27): no filing, no representative.** At most, the privacy policy must mention location data and storage in the
+US.
+
+| Code | Country | Why | Source |
+|---|---|---|---|
+| LB | Lebanon | No filing: consent at sign-up fits the declaration exception | [source](https://www.dataguidance.com/jurisdiction/lebanon) |
+| KW | Kuwait | Rules target licensed telecoms; disclose transfers | [source](https://chambers.com/practice-guides/guides/data-protection-privacy-2026/kuwait/law-and-practice) |
+| LY | Libya | No regulator, no filing | [source](https://lawsociety.ly/en/legislation/law-no-6-of-2022-concerning-electronic-transactions/?print=1) |
+| QA | Qatar | No filing | [source](https://chambers.com/practice-guides/guides/data-protection-privacy-2026/qatar/law-and-practice) |
+| IQ | Iraq | No data protection law | [source](https://www.dataguidance.com/notes/iraq-data-protection-overview) |
+| AE | UAE | PDPL applies but no filing until Executive Regulations | [source](https://www.morganlewis.com/pubs/2026/06/uae-establishes-federal-authority-for-artificial-intelligence-and-data) |
+| IL | Israel | No filing at our size; privacy notice must cover location and US storage | [source](https://www.loc.gov/item/global-legal-monitor/2025-11-17/israel-amendment-to-privacy-protection-law-goes-into-effect/) |
+| GE | Georgia | Open: Yellow Cardinal Inc. is established in Canada (owner, 2026-12-02), which is EU-adequate, so no Georgian rep is needed | [source](https://matsne.gov.ge/en/document/view/5827307) |
+| PY | Paraguay | New law starts ~Nov 2027 | [source](https://www.bacn.gov.py/leyes-paraguayas/12924/ley-n-7593-proteccion-de-datos-personales) |
+| CL | Chile | Law 21.719 postponed to 15 Oct 2027 | [source](https://www.carey.cl/se-publica-ley-que-posterga-la-entrada-en-vigencia-de-la-ley-de-proteccion-de-datos-personales-al-15-de-octubre-de-2027-y-amplia-el-consejo-directivo-de-la-agencia) |
+| SR | Suriname | No law | [source](https://www.dataguidance.com/jurisdiction/suriname) |
+| BO | Bolivia | No comprehensive law | [source](https://www.dlapiperdataprotection.com/?c=BO&c2=GB&t=law) |
+| GY | Guyana | 2023 Act never brought into force | [source](https://demerarawaves.com/2026/03/31/digital-identity-card-law-now-active-but-data-protection-act-still-not-operational/) |
+| VE | Venezuela | No data law; US/Canadian sanctions target listed people, not users; Apple/Google handle sales | [source](https://www.dlapiperdataprotection.com/index.html?t=law&c=VE) |
+| NA | Namibia | No law yet (bill pending) | [source](https://newsaf.cgtn.com/news/2026-01-27/Namibia-moves-to-fast-track-cybercrime-laws-amid-digital-expansion-1Kh6jgZapuo/p.html) |
+| GW | Guinea-Bissau | No law found | [source](https://law.ungovr.org/ai/gw) |
+| GM | Gambia | 2025 law, no start date; no filing; document the US-hosting assessment | [source](https://assembly.gm/bills/364) |
+| VG | British Virgin Islands | Law applies only to local entities/equipment | [source](https://www.conyers.com/wp-content/uploads/2021/09/2021-09-BVI-Alert-Data-Protection.pdf) |
+| TT | Trinidad & Tobago | Private-sector part not in force | [source](https://iapp.org/news/b/trinidad-and-tobago-minister-work-on-data-laws-ongoing-with-urgency) |
+| MS | Montserrat | No law | [source](https://www.DataGuidance.com/jurisdiction/montserrat) |
+| KN | St Kitts & Nevis | 2018 Act not in force | [source](https://hunton.com/privacy-and-information-security-law/st-kitts-nevis-pass-data-protection-bill-2018) |
+| BB | Barbados | Applies, no filing yet; watch registration/representative sections | [source](https://barbadosdigital.com/article/data-protection) |
+| GD | Grenada | 2023 Act not in force | [source](https://www.gazettes.gov.gd/publications/2023/act-no-1-of-2023-data-protection-2023) |
+| AG | Antigua & Barbuda | No filing found | [source](https://www.dataguidance.com/taxonomy/term/82) |
+| DM | Dominica | No law | [source](https://www.DataGuidance.com/jurisdiction/dominica) |
+| VC | St Vincent & Grenadines | Public sector only | [source](https://uwi.edu/data-protection/pg-external_svg.php) |
+| LC | St Lucia | Partly in force, no regulator found | [source](https://www.attorneygeneralchambers.com/laws-of-saint-lucia/data-protection-act/act) |
+
+**B. Open once a step is done (6).** These need an in-app consent to the US transfer, a named data protection officer, or an online
+filing. The in-app consent is an app change, so these open with the release after it. The other steps are the owner's.
+
+| Code | Country | Requirement | Step | Source |
+|---|---|---|---|---|
+| DO | Dominican Republic | Express consent to the US transfer (Spanish) at sign-up | in-app consent | [source](https://www.ecija.com/en/news-and-insights/el-proyecto-de-ley-de-proteccion-de-datos-por-que-las-empresas-no-deberian-esperar-su-aprobacion-para-prepararse/) |
+| CO | Colombia | Colombia-format privacy policy + prior express consent | privacy policy + in-app consent | [source](https://www.dlapiperdataprotection.com/index.html?t=law&c=CO) |
+| AR | Argentina | AAIP model clauses with the cloud provider, or express consent | contract or in-app consent | [source](https://www.argentina.gob.ar/aaip/datospersonales/transferencias-internacionales) |
+| UY | Uruguay | Online database registration with URCDP; transfer basis via Google DPF | online filing | [source](https://www.impo.com.uy/bases/decretos/64-2020) |
+| OM | Oman | Explicit transfer consent + a named DPO | in-app consent + DPO | [source](https://cms.law/en/omn/legal-updates/oman-personal-data-protection-law-entering-the-enforcement-phase) |
+| JO | Jordan | Explicit transfer consent + a named DPO (external allowed) | in-app consent + DPO | [source](https://www.modee.gov.jo/ebv4.0/root_storage/en/eb_list_page/dpo_standards.pdf) |
+
+**C. Wait (16).** These need a local representative, a licence, a regulator's authorisation before data leaves the country, or are
+unknown. They can't be ready by Dec 8.
+
+| Code | Country | Why | Source |
+|---|---|---|---|
+| TN | Tunisia | Regulator authorisation for any transfer abroad; criminal sanctions; law being replaced | [source](https://globallawexperts.com/news/tunisia-moves-replace-its-twentyyearold-data) |
+| EG | Egypt | Licence, transfer permit, DPO and local representative; fully enforced since 2026-10-31 | [source](https://www.bakermckenzie.com/en/insight/publications/2026/10/egypt-personal-data-protection-law-update) |
+| MA | Morocco | CNDP declaration + transfer authorisation (~2 months) + Moroccan representative; cannot be ready by Dec 8 | [source](https://upsilon-consulting.com/en/law-09-08-foreign-companies-morocco/) |
+| BH | Bahrain | Possible local representative + notification; counsel must decide the "means" test | [source](https://www.lloc.gov.bh/FullEn/K3018.docx) |
+| DZ | Algeria | Declaration, transfer authorisation, DPO, local representative (law amended 2025) | [source](https://digitalpolicyalert.org/change/15708-law-law-no-25-11-amending-data-protection-law-no-18-07) |
+| MR | Mauritania | Active authority, rules not found: unknown risk | [source](https://www.mofo.com/privacy-library/mauritania) |
+| SA | Saudi Arabia | Overseas registration needs an authorised representative; draft amendment would require local storage | [source](https://www.clydeco.com/en/insights/2026/10/sdaia-opens-controller-registration-for-overseas-o) |
+| EC | Ecuador | Resident "apoderado especial" registered with the regulator; transfers recorded | [source](https://www.gob.ec/regulaciones/ley-organica-proteccion-datos-personales-0) |
+| ZW | Zimbabwe | POTRAZ licence + certified DPO before processing; unlicensed processing is a crime | [source](https://techzim.co.zw/wp-content/uploads/2024/11/S.I.-155-of-2024.-Cyber-and-Data-Protection-13sept2024.pdf) |
+| SN | Senegal | Declaration receipt before processing; transfer authorisation; possible local rep | [source](https://www.wipo.int/wipolex/edocs/lexdocs/laws/fr/sn/sn009fr.pdf) |
+| ML | Mali | Declaration; US transfer needs a regulator decision | [source](https://clinregs.niaid.nih.gov/sites/default/files/documents/mali/Mali-DPL_GoogleTranslation.pdf) |
+| NE | Niger | Declaration, transfer authorisation, local representative | [source](https://legacy.dataguidance.com/jurisdiction/niger) |
+| SZ | Eswatini | Registration with the regulator (foreign controllers included); small fee. Could become "after a step" once filed | [source](https://itlawco.com/focus-areas/data-protection-and-privacy/data-protection-act-5-of-2022-eswatini/) |
+| BW | Botswana | A representative based in Botswana, in writing | [source](https://werksmans.com/further-into-africabotswana-enacts-a-new-data-protection-act-does-this-spell-a-new-dawn/) |
+| ZA | South Africa | Information Officer registration with a person based in South Africa | [source](https://inforegulator.org.za/wp-content/uploads/2025/07/Guidance_Note_on_Information_Officers_.pdf) |
+| BD | Bangladesh | Users under 18 need parental consent: the app has no age gate today | [source](https://bdadvocacy.com/guides/personal-data-protection-act-2026-compliance-bangladesh/) |
+
+### Google Play: the 19 countries → open all 19
+
+10 of the 19 are also in the App Store list (VG TT MS KN BB GD AG DM VC LC): all group A. The other 9 already have the iOS app, so
+Android adds no new obligation.
+
+| Code | Country | Finding | Source |
+|---|---|---|---|
+| BZ | Belize | Act passed 2021, not in force: open | [source](https://www.nationalassembly.gov.bz/wp-content/uploads/2021/12/Act-No-45-of-2021-Data-Protection-Act.pdf) |
+| CR | Costa Rica | No PRODHAB registration (we don't sell data): open | [source](https://www.micitt.go.cr/sites/default/files/marco_juridico_legal/08.%20Ley%20n.%C2%B0%208968%20Ley%20de%20Protecci%C3%B3n%20de%20la%20Persona%20frente%20al%20tratamiento%20de%20sus%20datos%20personales..pdf) |
+| PA | Panama | Applies, no filing; Spanish notice + consent: open | [source](https://www.antai.gob.pa/wp-content/uploads/2024/01/GUIA-SECTOR-PRIVADO-1.pdf) |
+| JM | Jamaica | **Existing gap (iOS already sells here):** law requires a Jamaican representative and registration with the Information Commissioner (portal paused). Android adds nothing new. Open, and fix the gap | [source](https://japarliament.gov.jm/attachments/article/339/The%20Data%20Protection%20Act) |
+| BS | Bahamas | 2025 Act not in force yet: open, watch | [source](https://gpg-pdf.chambers.com/Doing-Business-In-2026/90/) |
+| BM | Bermuda | Open | [source](https://www.walkersglobal.com/en/Insights/2025/01/Guide-to-Bermuda-Privacy-Law) |
+| AI | Anguilla | No law: open | [source](https://www.DataGuidance.com/jurisdiction/anguilla) |
+| KY | Cayman Islands | Applies only to processing in Cayman: open | [source](https://www.ombudsman.ky/images/pdf/laws_regs/Data_Protection_Act_2021_Rev.pdf) |
+| TC | Turks & Caicos | No law yet: open | [source](https://uwi.edu/data-protection/pg-external_tci.php) |
+
+### Recommendation
+1. **Dec 8:** open the 27 group A countries on the App Store, and the 19 on Play once 3.17.0 is at 100%.
+2. **Next release:** add one sign-up consent to storage in the US (and the privacy-policy text). That opens DO, CO, AR, OM and JO,
+   once the owner names a DPO for Oman and Jordan. Uruguay opens after its online filing.
+3. **Wait:** the 16 in group C. South Africa, Eswatini and Botswana are the cheapest to unlock: one registration or one local
+   representative each.
+4. **Jamaica:** the iOS app is already there without the representative and registration the law asks for. Fix that whatever
+   happens with Android.
+5. **Before any of this goes live,** the privacy policy at smartbirdid.com/privacy should name precise location, user content and
+   storage in the US (Google Cloud). Store hasn't read the current policy.

@@ -6,7 +6,7 @@ Play Console.
 ## 1. Before release day
 
 1. **Tell Bird Platform the country list.** On 2026-11-07, BP listed a "legal check per country" as one of its four conditions for
-   new-country users (HANDOFF). Send them the 27 + 19 lists below, and ask whether anything blocks a country.
+   new-country users (HANDOFF). Send them the 27 + 36 lists below, and ask whether anything blocks a country.
    - Any country BP names comes off the list.
    - Drafting the letter is the orchestrator's job: it keeps the BP letters.
 2. **Upload the new listing text with the 5.10.0 / 3.17.0 submissions.**
@@ -25,8 +25,9 @@ Play Console.
 
 ## 2. On release day (after 5.10.0 / 3.17.0 is live)
 
-Owner decision 2026-12-02: the App Store opens 27 countries on release day, and Play opens 19 at 100%. The rest is under
-"Later", with the reason for each (`countries.md` §7).
+Owner decision 2026-12-02: the App Store opens 27 countries on release day. Play opens **36 at 100%**: the 19, plus 17 more
+(owner 2026-12-03: Android's world port r886 is in 3.17.0, so they no longer wait). The rest is under "Later", with the reason for
+each (`countries.md` §7).
 
 ### Step 0: check before switching on any country
 
@@ -35,8 +36,8 @@ Owner decision 2026-12-02: the App Store opens 27 countries on release day, and 
    - Play Console → EU and AU → Production → Countries / regions.
 
    Compare each with the territory lists recorded from Nov 7 (HANDOFF, 2026-11-07 onward). Store's Dec 2 copies are in
-   `raw/appstore/countries-*.csv` and `raw/play/countries-*.csv`. If a regional app gained a country that's on the lists below,
-   NA doesn't open there.
+   `raw/appstore/countries-*.csv` and `raw/play/countries-*.csv`. If a regional app gained a country that's on the lists below
+   (the 27 App Store and all 36 Play countries), NA doesn't open there.
 2. **Play: the six UK territories are separate countries.** In Play Console → NA → Countries / regions, check that each of these
    is its own entry, not folded under the United Kingdom:
    - Anguilla, Bermuda, British Virgin Islands, Cayman Islands, Montserrat, Turks & Caicos Islands.
@@ -55,12 +56,16 @@ St. Vincent & Grenadines, Suriname, Trinidad & Tobago, United Arab Emirates, Ven
 - **Prices:** let App Store Connect set the local prices from the US price for the new countries. Review the Mexico prices while
   you're there (audit §6).
 
-### Play Console → Smart Bird ID (NA) → Production → Countries / regions → add these 19 (at 100% rollout)
-Anguilla, Antigua & Barbuda, Bahamas, Barbados, Belize, Bermuda, British Virgin Islands, Cayman Islands, Costa Rica, Dominica,
-Grenada, Jamaica, Montserrat, Panama, St. Kitts & Nevis, St. Lucia, St. Vincent & Grenadines, Trinidad & Tobago,
-Turks & Caicos Islands.
+### Play Console → Smart Bird ID (NA) → Production → Countries / regions → add these 36 (at 100% rollout)
+**Central America and the Caribbean (19):** Anguilla, Antigua & Barbuda, Bahamas, Barbados, Belize, Bermuda, British Virgin
+Islands, Cayman Islands, Costa Rica, Dominica, Grenada, Jamaica, Montserrat, Panama, St. Kitts & Nevis, St. Lucia,
+St. Vincent & Grenadines, Trinidad & Tobago, Turks & Caicos Islands.
+
+**South America, Africa and the Middle East (17):** Bolivia, Chile, Gambia, Georgia, Guinea-Bissau, Guyana, Iraq, Israel, Kuwait,
+Lebanon, Libya, Namibia, Paraguay, Qatar, Suriname, United Arab Emirates, Venezuela.
 
 - If Play doesn't offer one of them, skip it.
+- Check after saving: NA shows 10 + 36 = **46** countries (the 10: US CA MX GT SV HN NI DO HT PR; Cuba is not a Play country, so the web check's CU "yes" is a false signal); EU and AU are unchanged; no country is ticked in two apps.
 
 ### Play Console → UK & Europe (EU), optional
 - Montenegro, and Kosovo if Play lists it. EU's iOS app already sells there.
@@ -84,7 +89,7 @@ Checked 2026-12-02.
 - The developer can't remove old builds from this. It's rare for new users in new countries, but possible.
 - **Tell BP.** Their move tooling should treat a regional NA account created by such a build like any other NA account.
 
-**Android: 3.17.0 at 100% before opening the 19 countries.**
+**Android: 3.17.0 at 100% before opening the 36 countries.**
 - The minimum is Android 15 (API 35) in every release since July 2025 (`b59647b2c`), 3.16.0 and 3.17.0 included. Phones on
   Android 14 or older get nothing.
 - **Staged rollout:** while 3.17.0 is below 100%, Play serves 3.16.0 to people outside the rollout, new users included. So
@@ -96,15 +101,7 @@ Checked 2026-12-02.
 
 ### Later
 
-**A. Play, 17 more countries after the Android world check passes.**
-- The check failed on Dec 3. The port of iOS r738 is under way, after 3.17.0.
-- These have no data-law step (group A in `countries.md` §7). They're group A's countries outside the Caribbean; the 10 Caribbean
-  ones are already in the 19.
-- Lebanon, Kuwait, Libya, Qatar, Iraq, United Arab Emirates, Israel, Georgia, Paraguay, Chile, Suriname, Bolivia, Guyana,
-  Venezuela, Namibia, Guinea-Bissau, Gambia.
-
-**B. 22 countries wait on both stores** (on Play, also on the world check). The Dominican Republic is App Store only: NA's Play app
-already sells there (see C).
+**A. 22 countries wait on both stores.** The Dominican Republic is App Store only: NA's Play app already sells there (see B).
 
 | Country | Waits for | Step to open |
 |---|---|---|
@@ -134,14 +131,14 @@ already sells there (see C).
 The first 6 can open with the release after N9 (plus the owner's DPO and filing). South Africa, Eswatini and Botswana are the
 cheapest of the rest.
 
-**C. Owner follow-ups after release.**
+**B. Owner follow-ups after release.**
 - **Jamaica:** the iOS app already sells there, and Play joins on release day. The law requires a representative in Jamaica and
   registration with the Information Commissioner, whose registration portal is paused. Appoint the representative, and register
   when the portal reopens.
 - **Dominican Republic (Play):** NA's Play app already sells there (`raw/play/countries-na.csv`). The law asks for express
-  consent to the US transfer, which N9 adds. Nothing to switch off; N9 closes the gap. On the App Store it waits for N9 (table B).
+  consent to the US transfer, which N9 adds. Nothing to switch off; N9 closes the gap. On the App Store it waits for N9 (table A).
 
-**D. Stays closed.**
+**C. Stays closed.**
 - Asia stays closed to NA on Play, because the India app sells there on iOS.
 - Kosovo and Montenegro stay out of NA (the EU app sells there).
 

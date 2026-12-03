@@ -22,7 +22,7 @@ headline, one large bird, a result card) and fixes what made today's three look 
 - **App UI:**
   - **One element per shot,** redrawn cleanly in HTML/CSS: a result card, a list, the level card, a bird page header.
   - **Real content only.** It uses the app's actual layout, colours and words in that language, e.g. Sound ID's confidence
-    word ("Certain") where today's shot has "94%". No invented UI, chart or number the app doesn't show.
+    pill ("High") where today's shot has "94%". No invented UI, chart or number the app doesn't show.
   - **Why:** both stores require the app to be visible in each image. Apple guideline 2.3.3 rejects pure title art, and Google
     rejects images that misrepresent the in-app experience.
 - **Numbers on cards** come from the Debug demo data captured on Dec 7 (e.g. the Profile v3 demo birder's level), so every
@@ -66,26 +66,27 @@ Rendering:
 
 ## 3. Shot list (the same story on every store)
 
-The order keeps today's proven first three. ✱ = new in 5.9.0 or 5.10.0.
+Order (owner 2026-12-03, final): Photo ID, Sound ID, **life list** — today's proven first three. "Free" is not on the screenshots: it lives in the promotional text and Play's short description; a "free" shot 3 is the Product Page Optimization test variant. ✱ = new in 5.9.0 or 5.10.0.
 
 | # | Headline (en-US) | Bird photo (`stock-photos.md`) | App element (redrawn from the Dec 7 capture) | Dec 7 capture (Debug) |
 |---|---|---|---|---|
 | 1 | SPECIES. SEX. AGE. / INSTANTLY. | edition **hero** | Photo ID result card: name, scientific name, sex/age chips exactly as the app shows them | Photo ID on the hero photo |
 | 2 | KNOW EXACTLY / WHAT YOU HEARD. | edition **singer** | Sound ID result card: name, sound type, **confidence word** | `-R823RecordFromFile` / `sbi_debug_record_from_asset` with the singer's sample |
-| 3 | BUILD YOUR / LIFE LIST. | hero + 2 extras as thumbnails, plus the app's own sticker art | Journal life list card: count, recent birds (values from the synthetic journal) | `-SBIDebugJournalStore synthetic -SBIDebugJournalSeed 40` / `sbi_debug_journal_store 40` |
+| 3 | BUILD YOUR / LIFE LIST. | 3 extras as thumbnails (no cardinal: §9), plus the app's own sticker art | Journal life list card: count, recent birds (values from the synthetic journal) | `-SBIDebugJournalStore synthetic -SBIDebugJournalSeed 40` / `sbi_debug_journal_store 40` |
 | 4 | EVERY BIRD. / FREE. | extra (bird page photo) | Bird page header: photo, name, Sounds / Photos / Range map tabs | open that bird's page |
 | 5 | SEE WHO'S / AROUND YOU. | NA: Rufous Hornero (Buenos Aires); others: an extra | Nearby / Backyard list, 4 rows, most common first | Simulator location = city centre (NA Buenos Aires, EU London, AU Sydney, IN Delhi) |
-| 6 | ✱ EARN XP. / LEVEL UP. | hero | Your level card: level, XP bar, a milestone | `-SBIProfileV3 YES -SBIProfileV3Demo` / `sbi_debug_profile_v3_demo` |
+| 6 | ✱ EARN XP. / LEVEL UP. | Eastern Bluebird (§9) | Your level card: level, XP bar, a milestone | `-SBIProfileV3 YES -SBIProfileV3Demo` / `sbi_debug_profile_v3_demo` |
 | 7 | ✱ THE COMMUNITY'S / BEST SHOTS. | 3 of the edition's photos as catalog tiles | Bird catalog strip with a "Medal" chip | `-R884Catalog photos` (iOS) / n5 equivalent. Tiles use our licensed photos, never members' |
 | 8 | LEARN AS / YOU PLAY. | singer or an extra | Academy quiz card: question, 4 answers, one marked correct | `-R812QuizShot` / `sbi_debug_quiz_seed` |
 | 9 | COLLECT / EVERY BIRD. | none (sticker art) | 6 of the app's own stickers in the "My stickers" grid | the synthetic journal's sticker page |
-| 10 | ✱ DARK MODE / FOR DAWN. | hero, darker crop | shot 4's bird page header in dark | `-SBIDarkMode YES` |
+| 10 | ✱ DARK MODE / FOR DAWN. | Blue Jay (shot 3's bird page) | shot 4's bird page header in dark | `-SBIDarkMode YES` |
 
 - **App Store:** all 10, iPhone and iPad.
 - **Play:** #1–8, phone and tablet, plus one feature graphic per edition.
 - **Headline wording:** today's proven headlines are kept (owner, 2026-12-02).
   - "Instantly." is now all caps, to match the other headlines.
-  - Shot 2's card shows the top confidence word, "Certain", so the card backs up "exactly".
+  - Shot 2's card shows the real top confidence pill, **"High"** (green), in the "Now hearing" header. Rows show no
+    confidence, only the sound type (`SoundIDv2View.swift:1350, 1621-1637`).
 - **Captions:** these 10 headlines replace the plain captions in `drafts/captions.md`. The translated captions get redone to
   match (17 languages, each line 28 characters or fewer).
 - **Year in Birds** stays out of screenshots: it ends Jan 15, and screenshots only change with a new version.
@@ -132,3 +133,235 @@ The order keeps today's proven first three. ✱ = new in 5.9.0 or 5.10.0.
   layout. No posts on dev needed any more.
 - **The owner's onboarding hero photos** are no longer needed in screenshots; the stock heroes replace them.
 - iPad stays portrait. No iPhone Duo shots.
+
+## 7. Progress (2026-12-03)
+
+`tools/render_shots.py` renders shots 2–10 on the shot 1 frame. Previews: `mockups/shot6/`, `mockups/shot9/` (`all-sizes-preview.png`).
+
+**Shot 6: EARN XP. / LEVEL UP.** Cardinal (hero) plus the level card.
+- **Source:** the card is `ProfileV3LevelCard`, on branch `feature/public-level` (`ProfileV3.swift:345-402`).
+- **Ring:** the tier gradients (`ProfileV3Delight.swift:26-44`), with the "sky" tier for levels 10–19.
+- **Text:** serif "Level N" and the XP lines.
+- **Badges:** the four milestone badges.
+- **DEMO:**
+  - "Level 12 / 3,520 XP / 230 XP to level 13" are placeholders that follow the real curve (500 XP per level after 10,
+    `ProfileV3Rules.swift:193-219`). `-SBIProfileV3Demo` uses random data (seed 843), so the Dec 7 capture gives the real
+    values.
+  - The badge icons are drawn stand-ins for SF Symbols. Swap them for exports on Dec 7.
+
+**Shot 9: COLLECT / EVERY BIRD.** No photo: the app's own NA sticker art (iMessage sticker pack PNGs).
+- **Grid:** redrawn from `MyStickersViewController.swift`: 3 columns (5 on iPad), card radius 20, pastel from the art's most
+  saturated colour mixed 84% with white, name on top, sex symbol, and the last 2 locked (greyscale, 45%, lock).
+- **Rows:** fitted to each size.
+- **DEMO:** the header "127 stickers · 84 species" is a placeholder until the synthetic journal capture.
+- **Play:** the shot list gives Play #1–8 only, so shot 9's Play renders are spares.
+
+**Waiting on photos** (owner purchase, needed Fri Dec 4):
+- 2 (singer), 3 (extras), 4 and 10 (bird page photo), 5 (Rufous Hornero), 7 (3 catalog tiles), 8.
+- Shot 6 reuses the shot 1 cardinal. Once a second cardinal pose (perched) is bought, use it here so shots 1 and 6 differ.
+
+**Shot 2: KNOW EXACTLY / WHAT YOU HEARD.** Owner's chickadee (singing, cut out with its branch), plus the live Sound ID screen.
+- **Source:** redrawn from `SoundIDv2View.swift` at 9d30e1d432.
+- **Header:** 60 pt thumbnail, "Now hearing · Fee-bee song", the name, and the confidence pill **"High"**. The pill is the
+  high tier, green at 22% fill (`:456-458, 1621-1637`).
+- **Body:** "2 birds heard", then two rows (thumbnail, name, sound-type capsule, "just now" / "2m ago").
+- **Sound labels:** "Fee-bee song" and "Song" come from `_perch/voctype_display.json`, in the song category colour #2E7D32.
+- **Thumbnails:** square crops of our licensed photos (`photos/thumb-*.jpg`).
+- **Correction:** the plan said "Certain". The app shows "High" / "Med" / "Low" in the header, and no confidence in rows.
+
+## 8. Design pass (owner, 2026-12-03: "scream DOWNLOAD ME", not crowded)
+
+- **One idea per shot:** headline, one big bird, and **one** card in shot 1's style (same size, radius, shadow, type). No
+  lists, grids, counts or timestamps.
+  - 2: name, "Fee-bee song" and a solid **HIGH** pill.
+  - 6: the ring, "Level 12" and "+100 XP".
+  - 9: three big sticker cards fanned out.
+- **Contrast:** the headline zone is darkened (top gradient 62% → 0 by 28% of the height). Sky blue on the background measures
+  **4.5–7.0:1** (was 2.2:1). White measures 10–16:1.
+- **Headline size:** auto-fit to the text width, up to +25%, so short headlines ("EARN XP.", "COLLECT") get bigger. Long ones
+  already fill the width.
+- **Background tint per shot**, same woodland plate: 1 warm, 2 cool spring, 6 golden, 9 deep forest (CSS filter on `.bg`).
+- **Order:** 3 = EVERY BIRD. FREE., 4 = BUILD YOUR LIFE LIST. The rows above are renumbered.
+- **Open:**
+  - shot 6 needs its own perched cardinal; on iPad, the current flying one's wingtip touches the headline;
+  - "Level 12" and "+100 XP" are DEMO values until Dec 7.
+
+## 9. One card, one bird per shot (owner, 2026-12-03)
+
+**Rule: every bird appears once in the set.** The Northern Cardinal is shot 1's bird only. It isn't in shot 6, the life list
+or the sticker fan.
+
+**Rule: one card design on every shot** (`std_card` in `tools/render_shots.py`; shot 1 now renders there too).
+- **Layout:** a white box with fixed height, radius, padding and shadow. A 200 pt square visual on the left; the title (bold
+  80/48) and subtitle beside it; one full-width pill (140 high) below.
+- **What changes:** only the visual, the words and the pill colour (blue #0A84FF; green #28A745 only for Sound ID confidence).
+
+| Shot | Visual | Title / subtitle | Pill | Source of the words |
+|---|---|---|---|---|
+| 1 | cardinal head crop | Northern Cardinal / Adult male | Add to My Bird Journal | Photo ID result (`PhotoIDFlowView.swift`) |
+| 2 | chickadee head crop | Black-capped Chickadee / Fee-bee song | High confidence | the "High" pill (`soundid.conf.high`), worded for clarity; `voctype_display.json` |
+| 6 | level ring "12" | Level 12 / 3,520 XP | +100 XP | `profileV3.level`, `profileV3.xpTotal`, level-up chip. DEMO numbers |
+| 9 | Painted Bunting sticker | Painted Bunting / Adult male | Collected | My Stickers "Collected" segment |
+
+**Photo list, revised (NA):**
+- 3: Blue Jay.
+- 4: American Goldfinch + American Robin + Baltimore Oriole thumbnails.
+- 5: Rufous Hornero.
+- 6: **Eastern Bluebird** (perched, replaces "perched cardinal"; placeholder until bought).
+- 7: 3 catalog tiles from those already bought.
+- 8: Cedar Waxwing.
+- 10: dark mode of shot 3's bird page (Blue Jay).
+
+## 10. Cards and bird, final rules (owner, 2026-12-03, "apply all")
+
+**Card = name + one tag.**
+- No thumbnail (the bird is already large above it).
+- No button on any shot, shot 1 included. The store's own Get button is the action.
+- The tag is a small tinted chip for a fact, never a full-width pill:
+  - 1: Adult male;
+  - 2: High confidence (green);
+  - 6: +100 XP;
+  - 9: Collected.
+- The name auto-fits on one line.
+
+**The bird pops with light, not effects.**
+- A warm radial light centred on the bird.
+- A soft vignette at the frame edges.
+- The background is blurred more and toned down (blur 12, saturation 0.82).
+- The bird gets saturation 1.08, contrast 1.04, and a two-layer shadow (close and sharp, plus wide and soft).
+- No outline, outer glow or cut-out border.
+
+## 11. LOCKED: shots 1 and 2 (owner "go", 2026-12-03) = the reference for the rest of the set
+
+Renders: `mockups/shot1/`, `mockups/shot2/` (all four sizes); side by side: `mockups/set-iphone-1-2.png`. Source:
+`tools/render_shots.py` (`SHOTS[1]`, `SHOTS[2]`).
+
+**What every other shot copies:**
+- **Headline:** the same position, size rule and colours, on a darkened top band.
+- **One large bird,** lit from behind, with a two-layer shadow, on the woodland plate with its own mood tint.
+- **One white-stroke cue** that names the feature without words:
+  - shot 1: camera corners = photo;
+  - shot 2: sound waves from the bill = sound.
+  - Later shots use one cue each, or none.
+- **One card:** the name and one tinted tag. No thumbnail, no button.
+- **Everything stays inside the side margin;** only a tail or wingtip may cross the frame edge.
+
+**Shot 2 final values:**
+- bird at 62.5% from the left, scale 0.90 / 0.99 / 0.87 / 0.99;
+- light on the head (0.30, 0.22), glow 1.9;
+- tint `hue-rotate(2deg) saturate(.98) brightness(1.14)`;
+- waves: r0 82, three arcs (1, 1.8, 2.6), stroke 18, 148–218°;
+- outer wave measured at x = 146 on iPhone (margin 92).
+
+## 12. Shot 3 decided (owner, 2026-12-03)
+
+- **Shot 3 = BUILD YOUR / LIFE LIST.** This keeps today's proven third, and it attracts the collectors who later pay
+  (backup, more Photo IDs).
+- **"Free"** (superseded: off the card, see below). "Free, no ads" stays in the promotional text and Play's short description (not the subtitle).
+- **A/B test:** Product Page Optimization, with variant B = "EVERY BIRD. FREE. / NO ADS." as shot 3.
+- **Bird:** the Blue Jay (owner's photo).
+- **Cue:** a white-stroke check mark = "ticked off your list", in the same style as the corners and waves.
+- **Card:** (superseded, see below).
+- **Knock-on:** the old shot 4 (every bird free) and shot 10 (dark bird page) planned the Blue Jay too. Each needs another bird
+  when it's built (rule: one bird per shot).
+- **Revised (owner "apply it"):**
+  - **Cue:** check in a circle + "+1".
+  - **Card:** "Blue Jay" + tag **"Bird #85 on your life list"**, the app's own text after saving (`saved.progress.lifeList`,
+    "Bird #%d on your life list"). 85 is DEMO until the Dec 7 capture.
+  - **"Free":** no longer on this card (owner agreed). It lives in the promotional text and Play's short description; the App Store subtitle stays "Bird Song & Photo Identifier" for its keywords.
+- **Revised again (owner "change it"):**
+  - The floating check and "+1" are removed: shot 3 has no white-line cue.
+  - The card shows the app's own saved mark after the name: `checkmark.circle.fill` in ColorBrandPrimary **#0CA948**
+    (green, not blue, so it doesn't read as a social "verified" badge) (`SoundIDv2View.swift:1326-1328`).
+
+## 13. One headline size + the list stack (owner "apply both", 2026-12-03)
+
+- **Headline:** one size on every shot (each size's `hs`). The auto-fit now only **shrinks** a line that would overflow; it
+  never enlarges a short headline. Shots 1, 2, 3, 6 and 9 are re-rendered.
+- **Shot 3 stack:** two cards peek above the Blue Jay card, showing **Black-capped Chickadee** and **Northern Cardinal** (the
+  birds of shots 2 and 1), in light grey #F2F2F7 / #E3E3E8, names aligned with the main card's name.
+  - It reads as "a list that grows" and ties the first three shots into one story.
+  - The birds appear as names only, so the one-photo-per-bird rule holds.
+- **Layout rules added in the renderer:**
+  - the bird is centred above the stack and shrinks to fit;
+  - the branch is always kept running off the left edge.
+
+## 14. LOCKED: shots 1, 2 and 3 (owner "then lock", 2026-12-03)
+
+Renders: `mockups/shot1/`, `shot2/`, `shot3/` (all four sizes); search view: `mockups/search-mock-A-vs-B.png`.
+
+**Shot 3 final:**
+- the Blue Jay, full-width photo, sized to the frame (scale 2.10 / 2.40 / 2.20 / 2.30, capped by the fit), its tail tucked
+  ~110 pt behind the stack;
+- the branch runs off the left edge at every size;
+- warm tint; light on the head;
+- stack: Black-capped Chickadee / Northern Cardinal;
+- card: "Blue Jay ✓" (green #0CA948) + "Bird #85 on your life list" (85 = DEMO until Dec 7).
+
+**Shot 3 variant B** (`shot31`, PPO test only): "EVERY BIRD. FREE. / NO ADS." + "Photos · Sounds · Range map".
+
+**Still open across the set:**
+- the Dec 7 capture replaces the DEMO numbers (85, Level 12, +100 XP);
+- shot 6 (Eastern Bluebird) and the others wait for their photos;
+- shots 6 and 9 must be re-checked against these locked three when built.
+
+## 15. Apple's size rules, checked 2026-12-03 (App Store Connect Help, "Screenshot specifications")
+
+- **iPhone, required:** "iPhone with Dynamic Island (medium display)" = **1206×2622** (or 1179×2556). §2's 1320×2868 is the
+  *large* display: accepted, not required. The production set now has both (the 6.3" set is scaled from the 6.9").
+- **iPad, required:** 13" = 2064×2752 (unchanged).
+- **iPhone Duo:**
+  - sizes: outer 1398×2034, inner 2007×2853 (portrait or landscape);
+  - required from **April 2027** for apps built with the iOS 27.1 SDK;
+  - uploading them shows a "made for iPhone Duo" badge;
+  - not made yet: add them once the app is Duo-ready (orchestrator to confirm; see N11).
+- **Duo made (owner, 2026-12-03, "orchestrator says it's almost done"):**
+  - sizes `appstore-duo-inner` (2007×2853) and `appstore-duo-outer` (1398×2034) in `render_shot1.py`, derived from the iPad
+    grid;
+  - production now has 5 device folders × 4 languages × 2 treatments = 120 PNGs, all checked;
+  - **upload the Duo sets only after the app's Duo work ships,** because they add the "made for iPhone Duo" badge.
+
+## 16. Colour backgrounds (owner, 2026-12-03)
+
+- **Why:** the owner felt the birds didn't pop. All three shots sat on the same dull olive woodland photo; the grey chickadee and
+  the jay's pale chest faded into it, and the set read as three similar dark-green cards.
+- **Now:** each shot has a clean colour background picked to set off its bird (`render_shots.py` `BG_COLOR`, `BG_MODE='color'`):
+  - shot 1 cardinal: teal (`#5FB8B0` → `#0D3F49`), opposite the red;
+  - shot 2 chickadee: golden morning (`#F7D58C` → `#A8611E`); sound waves made bolder (stroke 24 k, soft shadow) for the light gold;
+  - shot 3 / 31 Blue Jay: bright peach-amber (`#FFD2AE` → `#C9703F`), opposite the blue and lighter than the branch.
+- **Kept:** headline band, glow behind the bird, vignette, cards, layout. The woodland photo stays only as a faint grey texture.
+- **Old look:** set `BG_MODE = None`. Before/after: `mockups/bg-before-vs-color.png`.
+- **Brighter shots 2 and 3 (owner "go brighter", same day):** the chickadee and the jay still felt dark next to the cardinal.
+  Grey and deep-blue birds can't light up a frame the way red does, and the warm edges turned brown under the black vignette.
+  - `LIGHT = True`, `BG_LIGHT`: light cream-gold (`#FFF0C4` → `#F0BE62`) and light apricot (`#FFE6D2` → `#F2A676`) to the edges;
+    no vignette, no bottom darkening; birds +8% brightness.
+  - The headline band is a deep warm brown (not black), stronger than on shot 1, so the blue line stays readable.
+  - Shot 2's sound waves are the accent sky blue `#12B8F6` (white vanished on light gold). This replaces the "white-stroke cue"
+    rule for shot 2 only.
+  - Shot 1 stays deep teal. Comparison: `mockups/bg-color-vs-light.png`.
+- **Production** (`production/appstore-na/`, 120 files) re-exported with this look.
+- **"Every bird. Free. / No ads." dropped (owner, 2026-12-03).** No A/B between two thirds any more: one set (shots 1, 2, 3).
+  `production/appstore-na/` is now `<locale>/<device>/`; README suggests a one-treatment test against the live screenshots.
+  Shot 31 stays in `render_shots.py` only.
+- **Dark headlines on shots 2 and 3 (owner, 2026-12-03).** The brown band looked like a smudge on the light backgrounds.
+  `DARK_HEAD = True`: no band; line 1 near-black `#1C1C1E`, line 2 a deeper brand blue `#0A72C2`. Shot 1 keeps white + sky blue
+  on its dark teal. Same font, size and layout on all three. Comparison: `mockups/headline-band-vs-dark.png`.
+- **Shot 1 in the icon's royal blue (owner, 2026-12-03).** Teal wasn't in the app icon; now the set is blue, yellow, orange, the
+  icon's own colours (black, royal blue, sky blue, yellow, red-orange). `BG_COLOR[1] = #3A78E8 → #0A1A55`.
+  Mock with the icon: `mockups/search-mock-icon.png`.
+- **Shot 3 in coral (owner, 2026-12-03).** The pale peach wasn't an icon colour; coral `#FFDCD0 → #F47E64` echoes the icon's
+  red-orange beak while staying light enough for the jay. "Stronger coral" (`→ #F05A42`) was too loud. Mock:
+  `mockups/shot3-peach-vs-coral.png`. The set now reads as the icon's colours: royal blue, yellow, coral.
+- **Shot 2 tag = the sound type, "Fee-bee song" (owner, 2026-12-03).** "High confidence" wasn't true to the app: Sound ID shows no
+  confidence word (SoundIDv2View.swift header). It shows sound-type pills (`MerlinRow` → `VoctypePills`), and the chickadee's
+  `fee-bee song` sample ships in the app (`_perch/ship-set.sha256`). Words from `_perch/voctype_display.json`: en "Fee-bee
+  song", es "Canto fee-bee", fr "Chant fee-bee"; song colour `#2E7D32`. Preview: `mockups/preview-song-tag.png`.
+- **Bigger card tags (owner, 2026-12-03).** At real size the tags were unreadable in search and small on the product page.
+  `TAG_PX` 46 → 64 (at k=1); `card_h` follows it. Headlines can't grow: they already fill the width (tried +15%, the overflow
+  fit shrank them back). Checked fr-CA (longest words) on iPhone, iPad, Duo inner and outer: no overflow. Mock:
+  `mockups/text-size-now-vs-bigger.png`.
+- **Shot 3 tag = the app's XP badge, "+100 XP · New species" (owner, 2026-12-03).** Replaces "Bird #85 on your life list" (long,
+  a made-up 85, and it repeated the headline). Words: `profileV3.xpGain` + `profileV3.newSpeciesSingle` (es "Especie nueva", fr
+  "Nouvelle espèce"); 100 = `ProfileV3Rules.xpNewSpecies`. Style: the app's XP chip, a green→blue gradient capsule with white
+  text (`PV3Tier.flight`, ProfileV3Delight.swift). The green check after the name stays. **XP ships in 5.10.0: these
+  screenshots go live with 5.10.0 or later, never on 5.9.0.** Mock: `mockups/shot3-lifelist-vs-xp.png`.

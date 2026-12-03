@@ -1,0 +1,66 @@
+"""Production App Store screenshots for Smart Bird ID NA (shots 1-3).
+
+Usage: python3 tools/render_production.py
+Output: production/appstore-na/
+  <locale>/<device>/01-photo-id.png, 02-sound-id.png, 03-life-list.png
+  _check/contact-sheet.png   (not for upload)
+Devices (Apple spec read 2026-12-03): iPhone 6.3" 1206x2622 = REQUIRED (Dynamic Island, medium); iPhone 6.9" 1320x2868 =
+optional (large); iPad 13" 2064x2752 = required. iPhone Duo inner 2007x2853 + outer 1398x2034 (badge "made for iPhone Duo").
+Every file: exact size, RGB (no alpha), PNG.
+The "Every bird. Free. / No ads." variant (shot 31) was dropped by the owner on 2026-12-03; it stays in render_shots.py only.
+"""
+import os, shutil
+from PIL import Image
+import render_shots as R
+import shot_text
+
+LANGS = ['en-US', 'es-MX', 'fr-CA', 'fr-FR']
+DEVICES = {'appstore-iphone-6.9': 'iphone-6.9in-1320x2868', 'appstore-ipad-13': 'ipad-13in-2064x2752',
+           'appstore-duo-inner': 'iphone-duo-inner-2007x2853', 'appstore-duo-outer': 'iphone-duo-outer-1398x2034'}
+SMALL = 'iphone-6.3in-1206x2622'
+NAMES = {1: '01-photo-id', 2: '02-sound-id', 3: '03-life-list'}
+OUT = os.path.join(R.ROOT, 'production', 'appstore-na')
+
+
+def main():
+    # clear only what this script makes (and the old A/B folders); README.md stays
+    for d in LANGS + ['_check', '_renders', 'treatment-A-life-list', 'treatment-B-free']:
+        shutil.rmtree(os.path.join(OUT, d), ignore_errors=True)
+    report = []
+    for lang in LANGS:
+        R.LANG = lang
+        for key, dev in DEVICES.items():
+            R.HS_SCALE.clear()
+            R.HS_SCALE[key] = min(R.measure(n, key) for n in NAMES)      # one headline size across the language's shots
+            for n in NAMES:
+                png = os.path.join(OUT, lang, dev, f'{NAMES[n]}.png')
+                R.render(n, key, png)
+                im = Image.open(png).convert('RGB')                      # App Store rejects images with alpha
+                assert im.size == (R.SIZES[key]['W'], R.SIZES[key]['H']), (png, im.size)
+                im.save(png, optimize=True)
+                if key == 'appstore-iphone-6.9':                         # Apple's REQUIRED iPhone size (Dynamic Island, medium)
+                    small = png.replace(dev, SMALL); os.makedirs(os.path.dirname(small), exist_ok=True)
+                    im.resize((1206, 2622), Image.LANCZOS).save(small, optimize=True)
+            report.append(f'{lang:6} {dev:28} headline scale {R.HS_SCALE[key]:.3f}')
+    # contact sheet for checking: rows = languages; iPhone 6.3, iPad, Duo inner, Duo outer
+    chk = os.path.join(OUT, '_check'); os.makedirs(chk, exist_ok=True)
+    rows = []
+    for lang in LANGS:
+        tiles = []
+        for dev in [SMALL, DEVICES['appstore-ipad-13'], DEVICES['appstore-duo-inner'], DEVICES['appstore-duo-outer']]:
+            for n in NAMES:
+                im = Image.open(os.path.join(OUT, lang, dev, f'{NAMES[n]}.png'))
+                tiles.append(im.resize((round(im.width * 700 / im.height), 700)))
+        row = Image.new('RGB', (sum(x.width for x in tiles) + 20 * len(tiles), 720), 'white'); x = 0
+        for tl in tiles:
+            row.paste(tl, (x, 10)); x += tl.width + 20
+        rows.append(row)
+    sheet = Image.new('RGB', (max(r.width for r in rows), 720 * len(rows)), 'white')
+    for i, r in enumerate(rows):
+        sheet.paste(r, (0, 720 * i))
+    sheet.save(os.path.join(chk, 'contact-sheet.png'))
+    print('\n'.join(report))
+
+
+if __name__ == '__main__':
+    main()

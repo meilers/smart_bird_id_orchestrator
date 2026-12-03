@@ -59,7 +59,7 @@ What's missing or wrong, section by section:
 | **§1 Information you provide** | Add to the user-content bullet: team videos | "…and videos you choose to share with our team (sent without location or account details)." |
 | **§2 How We Use Information** | Add a bullet: Pro backup | "Back up your Journal (sightings, photos, sounds and places) if you have Smart Bird ID+. Your Smart Bird ID+ account is created automatically, without a sign-in screen, once you agree." |
 | **§6 AI Features** | **Check before changing (see §3 below).** The policy says the location sent is "rounded to about 11 km". The app sends the precise location to our server. | If the server rounds before calling Gemini/OpenAI, add: "Your phone sends the precise location to our server, which rounds it before the AI request." Plus how long the server keeps it. |
-| **§10 International Users** | **Wrong today:** it names Canada only. Data is stored in the United States. | "Your information is stored in the United States on Google Cloud (Firebase), and may be processed in Canada and other countries where we or our providers operate. When you create an account or start a backup, we ask you to agree to this." |
+| **§10 International Users** | **Wrong today:** it names Canada only. The policy covers every edition, and each stores its data in a different place (Cloud r765, 2026-12-03). **Replaces the earlier US-only text** (see §4c). | See §4c. |
 | **§11 Your Choices** | Add: how to withdraw consent | "You can withdraw your agreement to storage outside your country by deleting your account." (Whether the Journal stays on the phone after deletion isn't checked; add it only if the agents confirm.) |
 | **Effective date** | Update when published | — |
 
@@ -85,3 +85,82 @@ JO, the transfer law applies to it too.
 **Recommendation:** round the location on the phone before sending, to the same ~11 km the policy promises. That makes the
 policy true end to end and makes the anonymous path much lighter. It's already a next-release candidate. The agents should first
 check that Photo ID's location filter still works at that precision.
+
+---
+
+## 4. UK & Europe and Australia editions (Store, 2026-12-03, from Cloud r765 `b9fd934`)
+
+**Where the data is stored** (owner's read-only `describe`, 2026-12-03):
+- **UK & Europe:** Firestore `eur3` and Storage `EU`, both multi-region inside the European Union.
+- **Australia:** Firestore and Storage in `australia-southeast1` (Sydney).
+
+**Processed outside that area** (Cloud r765; orchestrator: Gemini and OpenAI are both live in EU and AU, owner's read):
+- **Photo ID:** the photo, region, month and a location rounded to 0.1° (no account id) go to Gemini (not region-pinned) and
+  OpenAI (US).
+- **Australia only:** the background functions (pushes, location guards, account clean-ups) and the legacy Photo ID run in
+  Hong Kong.
+- **Both:** sign-in accounts (Firebase Authentication, kept in the US), push delivery, Remote Config and server logs use Google
+  services that aren't tied to a region.
+
+So neither the sheet nor the policy may say the data "never leaves" the EU or Australia. The sheet says only where the backup is
+**stored**, which is true; the policy says the rest.
+
+### 4a. The backup sheet (en-GB), same length as NA
+
+Only the place changes. "Backup" here is the Journal (Firestore and Storage), which is stored inside the area; sign-in
+accounts aren't part of it, so the sheet doesn't say "account data".
+
+**UK & Europe edition**
+> **Back up your Journal**
+>
+> Smart Bird ID+ backs up your Journal to the cloud: your sightings, with their photos, sounds and places.
+>
+> Your backup is stored in the European Union. You can delete it any time in Settings → Account → Delete account.
+>
+> [ **Agree and back up** ] [ Not now ] Privacy Policy
+
+**Australia edition**
+> **Back up your Journal**
+>
+> Smart Bird ID+ backs up your Journal to the cloud: your sightings, with their photos, sounds and places.
+>
+> Your backup is stored in Australia. You can delete it any time in Settings → Account → Delete account.
+>
+> [ **Agree and back up** ] [ Not now ] Privacy Policy
+
+- Android's delete path is "Settings → Delete account" (its own string), as on NA.
+- The sheet is the same in en-GB and en-US; no "favourite"-type words in it.
+
+### 4b. Android `backup_storage_place` (replaces "[EU/AU storage location: waiting on Cloud]")
+
+The sentence around it: en "Your backup is stored in %1$s.", es "Tu copia de seguridad se almacena en %1$s.", fr "Votre
+sauvegarde est stockée %1$s." (French carries the preposition, as NA's "aux États-Unis").
+
+| Flavour | `values` (en) | `values-es` | `values-fr` |
+|---|---|---|---|
+| eu | `the European Union` | `la Unión Europea` | `dans l’Union européenne` |
+| au | `Australia` | `Australia` | `en Australie` |
+
+- Full sentences: "Your backup is stored in the European Union." / "Tu copia de seguridad se almacena en la Unión Europea." /
+  "Votre sauvegarde est stockée dans l’Union européenne." and "…in Australia." / "…en Australia." / "…en Australie."
+- In XML, write the French apostrophe as `’` (U+2019), not `'`, or escape it as `\'`.
+- `BackupSheetTest` (line 63) asserts the bracketed placeholder; it must assert these values instead.
+
+### 4c. Privacy policy: lines now wrong or incomplete
+
+The live policy (smartbirdid.com/privacy/, effective October 30, 2026, read again 2026-12-03) is one policy for every edition.
+
+| Section | What's wrong | New text |
+|---|---|---|
+| **§10 International Users** | Names Canada only. Each edition stores data in its own place, and some processing happens elsewhere. | "Where your information is stored depends on your edition of the app: the North America edition stores it in the United States, the UK & Europe edition in the European Union, and the Australia edition in Australia. Some processing happens elsewhere: photo identification sends the photo and an approximate location to Google and OpenAI (see section 6); the Australia edition's background tasks run in Hong Kong; and sign-in, notifications and server logs use Google services that aren't tied to one country. We and our service providers may also process information in Canada and other countries where we operate, which may have different data protection laws from yours. When you create an account or start a backup, we ask you to agree to this." |
+| **§6 AI Features** | "rounded to about 11 km" is true north–south only. 0.1° is about 8 km east–west at 45° and about 5.5 km at 60° (most of the UK and Europe edition). Old iOS (5.1.6 and earlier) sends a town, state and country instead of coordinates. | Replace with: "…an approximate location, rounded to about a tenth of a degree (about 11 km north to south, and less east to west). Older versions of the app send the nearest town or region instead." |
+| **§7 Data Retention** | Says nothing about server logs. Cloud: logs carry account ids (never photos or coordinates). How long they're kept is owner read 3. | Once read 3 is done: "Our server logs may include your account ID, but not your photos or locations. They are kept for [N] days." |
+
+**Not changed:** §5 already names Firebase and Google; §6's "no name, email or account ID" is true (Cloud r765).
+
+**Gaps:**
+- **India edition:** its storage wasn't read (Cloud r765: "IN asia-south1, storage not read"). The §10 text leaves it out. If the
+  India edition is still live when the policy is published, it needs its own clause.
+- **iOS:** the EU and AU editions need the same sheet in their 19 locales; only en, es and fr are written here.
+- **Owner reads 1–3** (Cloud r765): which Photo ID providers are live per project (the orchestrator says both), backups and
+  point-in-time recovery, log bucket locations and retention.

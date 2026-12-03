@@ -38,3 +38,28 @@ The owner buys under a **Standard licence**. Store doesn't buy or download.
 - Adobe Stock currently advertises "10 images with a free trial". That covers these 8 plus 2 extras.
 - The trial turns into a paid subscription unless you cancel it. Check the terms on the page before you start.
 - Save the files as `store-listings/photos/<edition>-<slot>-<species>.jpg`.
+
+---
+
+# NA extras for shots 3–10 (Store, 2026-12-03)
+
+Found on Adobe Stock with **Photos only**, **Exclude Generative AI** and **no editorial**. Store looked at each preview and
+checked species, sex and plumage. Sizes are read from each photo's page. **The cardinal is shot 1's bird only** (screenshots-plan
+§9), so none of these is a cardinal.
+
+| Shot | Bird | Pick | Size (px) | Why | Alternate |
+|---|---|---|---|---|---|
+| 3 (and 10, dark) | Blue Jay | [1508946328](https://stock.adobe.com/images/x/1508946328) | 4101×3076 | Adult on a fence post, crest up, full body, soft green background | [752605845](https://stock.adobe.com/images/x/752605845) (4752×3168, branch, green) |
+| 6 | Eastern Bluebird, **adult male** | [155636975](https://stock.adobe.com/images/x/155636975) | 6000×4000 | Bright blue and rust, side view on a branch, clean green blur | [875537202](https://stock.adobe.com/images/x/875537202) (3269×2452, on a post) |
+| 4 (thumbnail) | American Goldfinch, **breeding male** | [1727942629](https://stock.adobe.com/images/x/1727942629) | 5410×3608 | Full yellow, black cap, large in frame, green background | [8162822](https://stock.adobe.com/images/x/8162822) (2400×1600, small) |
+| 4 (thumbnail) | American Robin | [409350496](https://stock.adobe.com/images/x/409350496) | 7200×4800 | On a fence, green background, full body | [2177491418](https://stock.adobe.com/images/x/2177491418) (3648×5472, vertical) |
+| 4 (thumbnail), 7 (tile) | Baltimore Oriole, **adult male** | [507123627](https://stock.adobe.com/images/x/507123627) | 3738×2492 | Close portrait, vivid orange, soft background | [29915441](https://stock.adobe.com/images/x/29915441) (4500×3000, dark background) |
+| 5 | Rufous Hornero | [582521603](https://stock.adobe.com/images/x/582521603) | 4886×3258 | Perched on a branch, clean background, easy to cut out | [946371147](https://stock.adobe.com/images/x/946371147) (6048×4032, green) |
+| 8 | Cedar Waxwing | [165463493](https://stock.adobe.com/images/x/165463493) | 2652×3432 | Sharp side view, crest and mask, dark green background | [1116547126](https://stock.adobe.com/images/x/1116547126) (2510×1673) |
+
+**Watch:**
+- **Rejected:** the waxwing results include a **Bohemian Waxwing** (410923146), and the goldfinch results include
+  **moulting / non-breeding** males (501587423, 392990434). Neither is used.
+- **Under 4,000 px:** the waxwing (3,432) and oriole (3,738) are slightly under. That's fine for a thumbnail and a quiz card, but
+  a slight upscale if either becomes a full iPad hero.
+- **Count:** 7 picks. With the 2 already bought (cardinal, chickadee), that's 9, so one 10-image pack covers NA plus one spare.

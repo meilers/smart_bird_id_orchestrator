@@ -1,0 +1,325 @@
+"""Renders store screenshots 2-10 from one frame (shot 1 stays in render_shot1.py).
+Usage: python3 tools/render_shots.py [shot ...] [--size key ...]  ->  mockups/shotN/na-<size>.png
+UI cards are redrawn from the iOS code (facts and file:line in screenshots-plan.md §7). Numbers marked DEMO come from the
+Dec 7 Debug capture and are placeholders until then.
+"""
+import os, sys, subprocess, colorsys
+from PIL import Image
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from render_shot1 import SIZES, ACCENT, IOS_FONT, ANDROID_FONT, CHROME, PH, ROOT, background, BIRD
+
+STICKERS = os.path.expanduser('~/Developer/Sobremesa/SmartBirdID/smart_bird_id_ios/SmartBirdID/SmartBirdID-Stickers/'
+                              'SmartBirdID-Stickers-NA/Stickers.xcassets/Sticker Pack.stickerpack')
+SERIF = 'ui-serif, "New York", Georgia, serif'
+
+
+def sticker_path(name):
+    return os.path.join(STICKERS, f'{name}.sticker', f'{name}.png')
+
+
+def pastel(path):
+    """MyStickersViewController.swift:580-599: the art's most saturated colour, mixed 84% with white."""
+    im = Image.open(path).convert('RGBA').resize((80, 80))
+    best, best_s = (200, 200, 200), -1
+    for r, g, b, a in im.get_flattened_data():
+        if a < 200:
+            continue
+        h, l, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+        score = s * (1 - abs(l - .5) * 2)
+        if score > best_s:
+            best, best_s = (r, g, b), score
+    return '#%02x%02x%02x' % tuple(round(c * .16 + 255 * .84) for c in best)
+
+
+SKY = ('#0243B5', '#0A84FF')  # Profile v3 tier "sky", levels 10-19 (ProfileV3Delight.swift:26-44)
+SINGER = 'na-singer-black-capped-chickadee.webp'
+import shot_text
+LANG = None          # None = the English mockups; a locale = production words from shot_text.py
+HS_SCALE = {}        # size key -> one headline scale shared by every shot of a language
+
+
+# ---------- ONE card for every shot (owner 2026-12-03: "the cards are not consistent") ----------
+# Same box, same height, same type, same layout on every shot:
+#   [visual 200pt]  Title (bold) / Subtitle      then one full-width pill.
+# Only the visual, the words and the pill colour change. Words are the app's own strings (file refs in screenshots-plan §9).
+BLUE, GREEN = '#0A84FF', '#28A745'
+SONG = '#2E7D32'   # voctype_display.json palette['song']
+
+
+def ring_visual(k, level=12, progress=.82):
+    st = 22 * k
+    return (f'<div style="position:relative;width:100%;height:100%;background:#fff">'
+            f'<div style="position:absolute;inset:0;border-radius:50%;background:conic-gradient({SKY[0]} 0turn,{SKY[1]} {progress}turn,'
+            f'#E5E5EA {progress}turn);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - {st}px),#000 calc(100% - {st}px))"></div>'
+            f'<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;'
+            f'font-size:{88*k}px;color:#000">{level}</div></div>')
+
+
+CARDS = {  # shot: (name, tag, tag colour). Facts only: no buttons anywhere (owner 2026-12-03).
+    3: ('Blue Jay', 'Bird #85 on your life list', BLUE, 'check'),   # check after the name = saved (SoundIDv2View.swift:1326)
+    31: ('Blue Jay', 'Photos · Sounds · Range map', BLUE),    # PPO variant B: bird page sections   # saved.progress.lifeList; 85 = DEMO until Dec 7
+    1: ('Northern Cardinal', 'Adult male', BLUE),
+    2: ('Black-capped Chickadee', 'Fee-bee song', SONG),   # the app's sound-type pill (voctype.fee-bee_song); song colour #2E7D32 (voctype_display.json palette)
+    6: ('Level 12', '+100 XP', BLUE),                     # DEMO until Dec 7
+    9: ('Painted Bunting', 'Collected', BLUE),
+}
+
+
+XP_FILLED = True       # shot 3 XP tag drawn as the app's filled gradient chip
+TAG_PX = 64            # card tag size at k=1; was 46, owner "bigger tags" 2026-12-03
+
+
+def std_card(n, k, font):
+    name, tag, col, *extra = CARDS[n]
+    if LANG:
+        name, tag = shot_text.cards(LANG)[n]
+    if 'check' in extra:                      # checkmark.circle.fill after the name, as the app shows a saved bird
+        d = 78 * k
+        name += (f'<svg style="display:inline-block;vertical-align:-{d*.12:.0f}px;margin-left:{22*k}px" width="{d:.0f}" height="{d:.0f}" '
+                 f'viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#0CA948"/><path d="M6.8 12.4l3.4 3.4 7-7.4" stroke="#fff" '
+                 f'stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+    r, g, b_ = int(col[1:3], 16), int(col[3:5], 16), int(col[5:7], 16)
+    xp = n == 3 and shot_text.XP_TAG and XP_FILLED   # filled = the app's XP chip; else the cards' usual tinted tag
+    tagbg = ('linear-gradient(135deg,#0CA948,#0A84FF);color:#fff;box-shadow:0 ' + f'{6*k:.0f}px {16*k:.0f}px rgba(0,0,0,.18)'   # the app's XP chip (PV3Tier.flight)
+             if xp else f'rgba({r},{g},{b_},.13)')
+    return f"""<style>
+.ct{{font:800 {96*k}px/1.05 {font};color:#000;letter-spacing:-.015em;white-space:nowrap}}
+.tg{{display:inline-block;white-space:nowrap;margin-top:{22*k}px;font:700 {TAG_PX*k}px/1 {font};color:{col};background:{tagbg};
+  border-radius:{60*k}px;padding:{18*k}px {34*k}px}}
+</style><div class="ct">{name}</div><div class="tg">{tag}</div>
+<script>(function(){{var t=document.querySelector('.ct'),w=t.parentNode.clientWidth-{120*k},s=Math.min(1,w/t.scrollWidth);
+if(s<1)t.style.fontSize=({96*k}*s)+'px';
+var g=document.querySelector('.tg'),gw=g.parentNode.clientWidth-{120*k},gs=Math.min(1,gw/g.scrollWidth);
+if(gs<1)g.style.fontSize=({TAG_PX*k}*gs)+'px';}})();</script>"""
+
+
+def card_h(k):
+    return (2 * 56 + 96 * 1.05 + 22 + 36 + TAG_PX) * k
+
+
+def sticker_fan(key, c):
+    """Shot 9. Three big sticker cards from My Stickers, fanned. No cardinal (it's shot 1's bird)."""
+    W, H, m, k = c['W'], c['H'], c['m'], c['k']
+    font = c['font']
+    picks = [('Icterus galbula (adult male)', 'Baltimore Oriole', -9, -1),
+             ('Spinus tristis (breeding male)', 'American Goldfinch', 9, 1),
+             ('Passerina ciris (adult male)', 'Painted Bunting', 0, 0)]
+    top, bottom = c['ht'] + 2 * c['hs'] * 1.25 + 90 * k, H - c['cb'] - card_h(k) - 60 * k
+    chh = round(min((bottom - top) * .86, W * .56 * 1.45))
+    cw = round(chh / 1.45)
+    cy = round((top + bottom) / 2 + 50 * k)
+    out = [f"""<style>.fc{{position:absolute;width:{cw}px;height:{chh}px;border-radius:{cw*.11}px;
+  box-shadow:0 {30*k}px {70*k}px rgba(0,0,0,.35)}}
+.fc b{{position:absolute;top:{cw*.07}px;left:0;right:0;text-align:center;font:700 {cw*.085}px {font};color:#000}}
+.fc img{{position:absolute;left:6%;width:88%;bottom:9%;height:72%;object-fit:contain}}</style>"""]
+    for f, name, rot, side in picks:
+        p = sticker_path(f)
+        x = W / 2 - cw / 2 + side * cw * .42
+        y = cy - chh / 2 - abs(side) * 110 * k
+        out.append(f'<div class="fc" style="left:{x}px;top:{y}px;transform:rotate({rot}deg);background:{pastel(p)}">'
+                   f'<b>{name}</b><img src="file://{p}"></div>')
+    return ''.join(out)
+
+
+def photo_pending(key, c, label):
+    """Placeholder where a not-yet-bought photo goes. Never ships."""
+    W, H, k = c['W'], c['H'], c['k']
+    top = c['ht'] + 2 * c['hs'] * 1.25 + 90 * k; bottom = H - c['cb'] - card_h(k) - 60 * k
+    return (f'<div style="position:absolute;left:{W*.18}px;right:{W*.18}px;top:{top}px;height:{bottom-top}px;border:{6*k}px dashed '
+            f'rgba(255,255,255,.6);border-radius:{40*k}px;display:flex;align-items:center;justify-content:center;text-align:center;'
+            f'color:#fff;font-weight:700;font-size:{56*k}px">PHOTO TO BUY<br>{label}</div>')
+
+
+CORNERS = True
+# Clean colour backgrounds (owner 2026-12-03: birds don't pop on the shared olive photo). Set BG_MODE='color' to use them.
+# (centre, edge) per shot: the hue opposite the bird, light behind it, deeper at the edges.
+BG_MODE = 'color'      # owner chose colour 2026-12-03; None = old woodland photo
+# Light variant for the pale birds (owner 2026-12-03: chickadee and jay still felt dark). LIGHT=True uses it.
+# centre, edge, headline-band colour (r,g,b), bird brightness. No vignette, no bottom darkening; waves in the accent blue.
+LIGHT = True           # owner chose brighter shots 2 and 3, 2026-12-03
+DARK_HEAD = True       # owner chose dark headlines on the light shots, 2026-12-03
+DARK_INK, DARK_ACCENT = '#1C1C1E', '#0A72C2'   # near-black; a deeper brand blue that reads on cream
+BG_LIGHT = {2: ('#FFF0C4', '#F0BE62', (74, 44, 8), 1.08),
+            3: ('#FFDCD0', '#F47E64', (82, 40, 18), 1.08),    # coral, echoes the icon's red-orange beak (owner 2026-12-03)
+            31: ('#FFDCD0', '#F47E64', (82, 40, 18), 1.08)}
+BG_COLOR = {1: ('#3A78E8', '#0A1A55'),     # icon royal blue (owner 2026-12-03; was teal #5FB8B0 → #0D3F49)
+            2: ('#F7D58C', '#A8611E'),     # golden morning: the black cap and grey wings stand out
+            3: ('#FFD2AE', '#C9703F'),     # bright peach/amber: opposite the jay's blue, lighter than the branch
+            31: ('#FFD2AE', '#C9703F')}
+# ---------- frame ----------
+SHOTS = {
+    1: dict(line1='Species. Sex. Age.', line2='Instantly.', bird=True, corners=True,
+            tint='sepia(.18) saturate(1.1) hue-rotate(-8deg)'),                                   # warm
+    2: dict(line1='Know exactly', line2='what you heard.', bird=SINGER, bl=62.5, waves=(.073, .208),  # bill tip in the cutout
+            bscale={'appstore-iphone-6.9': .90, 'appstore-ipad-13': .99, 'play-phone': .87, 'play-tablet': .99, 'appstore-duo-inner': .99, 'appstore-duo-outer': .99}, head=(.30, .22),
+            tint='hue-rotate(2deg) saturate(.98) brightness(1.14)', glow=1.9),                   # bright spring
+    3: dict(line1='Build your', line2='life list.', stack=['Black-capped Chickadee', 'Northern Cardinal'], bird='na-life-blue-jay.webp', anchor=.44, head=(.45, .30),
+            bscale={'appstore-iphone-6.9': 2.10, 'appstore-ipad-13': 2.40, 'play-phone': 2.20, 'play-tablet': 2.30, 'appstore-duo-inner': 2.40, 'appstore-duo-outer': 2.40},   # capped by fit-above-stack
+            tint='sepia(.25) saturate(1.1) hue-rotate(-12deg) brightness(1.08)', glow=1.6),     # warm, so the blue pops
+    31: dict(line1='Every bird. Free.', line2='No ads.', bird='na-life-blue-jay.webp', anchor=.44, head=(.45, .30),
+             bscale={'appstore-iphone-6.9': 1.74, 'appstore-ipad-13': 2.30, 'play-phone': 1.97, 'play-tablet': 2.13, 'appstore-duo-inner': 1.95, 'appstore-duo-outer': 2.10},
+             tint='sepia(.25) saturate(1.1) hue-rotate(-12deg) brightness(1.08)', glow=1.6),    # PPO test variant for shot 3
+    6: dict(line1='Earn XP.', line2='Level up.', free=lambda key, c: photo_pending(key, c, 'Eastern Bluebird'),
+            tint='sepia(.35) saturate(1.2) hue-rotate(-18deg) brightness(.95)'),                  # golden
+    9: dict(line1='Collect', line2='every bird.', free=sticker_fan,
+            tint='brightness(.62) saturate(.9)'),                                                  # deep forest
+}
+
+
+def page(n, key, c):
+    sh = dict(SHOTS[n])
+    if LANG:
+        sh['line1'], sh['line2'] = shot_text.TEXT[LANG][n]
+        if sh.get('stack'):
+            sh['stack'] = shot_text.stack(LANG)
+    W, H, m, k = c['W'], c['H'], c['m'], c['k']
+    bg = background(key, W, H)
+    font = c['font']
+    hfont = IOS_FONT if 'appstore' in key else font
+    card_w = f"width:{c['cw']}px;" if c['cw'] else f"right:{m}px;"
+    body = ''
+    spot = (W / 2, H * .47, W * .55)                                     # default: centre of the frame
+    if sh.get('bird'):
+        img = sh['bird'] if isinstance(sh['bird'], str) else BIRD
+        sc = sh.get('bscale', 1); sc = sc.get(key, 1) if isinstance(sc, dict) else sc
+        btop = max(c['bt'], c['ht'] + 2 * c['hs'] + round(40 * k)) if 'bscale' in sh else c['bt']
+        bwpx = c['bw'] * sc
+        iw, ih = Image.open(os.path.join(PH, img)).size
+        if 'bscale' in sh:                       # centre the bird between the headline and the card
+            top_ = c['ht'] + 2 * c['hs'] * 1.1 + 40 * k; bot_ = H - c['cb'] - card_h(k) + 30 * k + (110 * k if sh.get('stack') else 0)   # shot 3: tail tucks behind the stack
+            if 'stack' in sh and bwpx * ih / iw > bot_ - top_:   # shrink to fit above the stack
+                bwpx = (bot_ - top_) * iw / ih
+            btop = max(top_, (top_ + bot_ - bwpx * ih / iw) / 2)
+        bl = sh.get('bl', c['bl'])
+        if 'anchor' in sh:                       # put the bird (not the image centre) in the middle of the frame
+            bl = 50 + (0.5 - sh['anchor']) * bwpx / W * 100
+            if W * bl / 100 - bwpx / 2 > 0:      # never let the branch end inside the frame
+                bl = bwpx / 2 / W * 100
+        hx, hy = sh.get('head', (.5, .5))                                       # light centred on the bird (or its head)
+        spot = (W * bl / 100 - bwpx / 2 + hx * bwpx, btop + hy * bwpx * ih / iw, bwpx * (.5 if 'head' in sh else .62))
+        body += f'<img class="bird" style="width:{bwpx}px;top:{btop}px;left:{bl}%" src="../../photos/{img}">'
+        if sh.get('check'):                                                     # white-stroke check in a circle
+            cx_, cy_, r_ = sh['check']
+            x0 = W * bl / 100 - bwpx / 2; cxp = x0 + cx_ * bwpx; cyp = btop + cy_ * bwpx * ih / iw; rp = r_ * bwpx
+            st = round(16 * min(k, 1.15))
+            body += (f'<svg style="position:absolute;inset:0" width="{W}" height="{H}"><circle cx="{cxp:.0f}" cy="{cyp:.0f}" r="{rp:.0f}" '
+                     f'stroke="#fff" stroke-width="{st}" fill="none"/><path d="M{cxp-rp*.45:.0f},{cyp+rp*.02:.0f} L{cxp-rp*.1:.0f},{cyp+rp*.36:.0f} '
+                     f'L{cxp+rp*.5:.0f},{cyp-rp*.34:.0f}" stroke="#fff" stroke-width="{st}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+                     f'<text x="{cxp+rp*1.3:.0f}" y="{cyp+rp*.36:.0f}" fill="#fff" font-size="{rp*1.05:.0f}" font-weight="800" '
+                     f'font-family="-apple-system, Helvetica Neue, Arial, sans-serif">+1</text></svg>')
+        if sh.get('waves'):                                                     # sound cue: arcs from the open bill
+            import math
+            bx = W * bl / 100 - bwpx / 2 + sh['waves'][0] * bwpx
+            by = btop + sh['waves'][1] * bwpx * ih / iw
+            st = round((24 if BG_MODE == 'color' else 18) * min(k, 1.15)); r0 = 82 * k   # bolder on the light gold
+            paths = []
+            light_w = BG_MODE == 'color' and LIGHT and n in BG_LIGHT          # accent-blue waves on the light gold
+            wcol = lambda i: (f'rgba(18,184,246,{1 - i * .12:.2f})' if light_w else f'rgba(255,255,255,{1 - i * .06:.2f})')
+            for i, r in enumerate((r0, r0 * 1.8, r0 * 2.6)):
+                a1, a2 = math.radians(148), math.radians(218)
+                x1, y1 = bx + r * math.cos(a1), by - r * math.sin(a1)
+                x2, y2 = bx + r * math.cos(a2), by - r * math.sin(a2)
+                paths.append(f'<path d="M{x1:.0f},{y1:.0f} A{r:.0f},{r:.0f} 0 0 1 {x2:.0f},{y2:.0f}" '
+                             f'stroke="{wcol(i)}" stroke-width="{st}" fill="none" stroke-linecap="round"/>')
+            body += (f'<svg style="position:absolute;inset:0;filter:drop-shadow(0 0 {10*k:.0f}px rgba(90,45,0,{0 if light_w else .45}))" '
+                     f'width="{W}" height="{H}">{"".join(paths)}</svg>')
+    if sh.get('corners'):
+        corner = round(96 * min(k, 1.15)); stroke = round(12 * min(k, 1.15)); rad = round(28 * min(k, 1.15))
+        cs = f'position:absolute;width:{corner}px;height:{corner}px;border:0 solid rgba(255,255,255,.92);'
+        for pos, bw_, br in (('left', 'top', 'top-left'), ('right', 'top', 'top-right'), ('left', 'bottom', 'bottom-left'), ('right', 'bottom', 'bottom-right')):
+            fb = min(c['fb'], H - c['cb'] - card_h(k) - 50 * k)          # never under the card
+            ft = max(c['ft'], c['ht'] + 2 * .98 * c['hs'] * HS_SCALE.get(key, 1) + 50 * k)   # always below the headline
+            y = ft if bw_ == 'top' else fb - corner
+            body += (f'<div style="{cs}{pos}:{m}px;top:{y}px;border-{bw_}-width:{stroke}px;border-{pos}-width:{stroke}px;'
+                     f'border-{br}-radius:{rad}px"></div>')
+    if sh.get('stack'):                          # earlier entries peeking above the card = a list that grows
+        cwid = c['cw'] or (W - 2 * m)
+        for i, nm in reversed(list(enumerate(sh['stack']))):
+            off, inset = (i + 1) * 84 * k, (i + 1) * 22 * k
+            body += (f'<div style="position:absolute;left:{m+inset}px;width:{cwid-2*inset}px;bottom:{c["cb"]+off}px;height:{card_h(k)}px;'
+                     f'box-sizing:border-box;background:{("#F2F2F7", "#E3E3E8")[i]};border-radius:{60*k}px;'
+                     f'box-shadow:0 {12*k}px {40*k}px rgba(0,0,0,.25);padding:{22*k}px {60*k-inset}px;'
+                     f'font-weight:700;font-size:{44*k}px;color:rgba(60,60,67,{.85 - i*.15:.2f});white-space:nowrap">{nm}</div>')
+    body += f'<div class="card">{std_card(n, k, font)}</div>'
+    if sh.get('free'):
+        body += sh['free'](key, c)
+    if sh.get('panel'):
+        pw = W - 2 * m
+        pad = round(48 * k)
+        top = c['ht'] + 2 * c['hs'] + round(40 * k)            # below the headline
+        avail = H - c['cb'] - top - 2 * pad
+        cols = 5 if 'ipad' in key else 3                        # MyStickersViewController.swift:146-162
+        body += (f'<div class="panel" style="width:{pw}px;padding:{pad}px">'
+                 f'{sh["panel"](k, font, pw - 2 * pad, avail, cols)}</div>')
+    light = BG_MODE == 'color' and LIGHT and n in BG_LIGHT
+    band, vig, bot, bbright = (BG_LIGHT[n][2], 0, 0, BG_LIGHT[n][3]) if light else ((0, 0, 0), .38, .25, 1)
+    ba = (.9, .8, .3) if light else (.62, .5, .18)        # light: a deeper band so the blue line stays readable
+    dark = light and DARK_HEAD
+    if dark:
+        ba = (0, 0, 0)
+    hcol, hacc, hsh = (DARK_INK, DARK_ACCENT, 'none') if dark else ('#fff', ACCENT, '0 4px 24px rgba(0,0,0,.25)')
+    if BG_MODE == 'color' and n in BG_COLOR:
+        c0, c1 = BG_LIGHT[n][:2] if light else BG_COLOR[n]
+        bgcss = (f".bg{{{{position:absolute;inset:0;background:radial-gradient(ellipse {W*.95:.0f}px {H*.62:.0f}px at {spot[0]:.0f}px {spot[1]:.0f}px,"
+                 f"{c0} 0%,{c1} 100%)}}}}"
+                 f".bg::after{{{{content:'';position:absolute;inset:{-60*k}px;background:url(../../photos/{bg}) center/cover;"
+                 f"filter:grayscale(1) blur({28*k}px);mix-blend-mode:soft-light;opacity:.35}}}}")
+        bgcss = bgcss.replace('{{', '{').replace('}}', '}')
+    else:
+        bgcss = (f".bg{{position:absolute;inset:{-60*k}px;background:url(../../photos/{bg}) center/cover;"
+                 f"filter:{sh.get('tint','')} blur({12*k}px) saturate(.82)}}")
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{{margin:0;width:{W}px;height:{H}px;overflow:hidden}} body{{position:relative;font-family:{font}}}
+{bgcss}
+.spot{{position:absolute;inset:0;background:radial-gradient(circle {spot[2]}px at {spot[0]}px {spot[1]}px,
+  rgba(255,246,220,{.34*sh.get('glow',1):.2f}) 0%,rgba(255,246,220,{.14*sh.get('glow',1):.2f}) 55%,rgba(255,246,220,0) 100%)}}
+.vig{{position:absolute;inset:0;background:radial-gradient(ellipse 75% 62% at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,{vig}) 100%)}}
+.shade{{position:absolute;inset:0;background:linear-gradient(180deg,rgba({band[0]},{band[1]},{band[2]},{ba[0]}) 0%,rgba({band[0]},{band[1]},{band[2]},{ba[1]}) 12%,rgba({band[0]},{band[1]},{band[2]},{ba[2]}) 20%,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 70%,rgba(0,0,0,{bot}) 100%)}}
+h1{{position:absolute;left:{m}px;top:{c['ht']}px;margin:0;white-space:nowrap;font-family:{hfont};font-weight:900;font-size:{c['hs'] * HS_SCALE.get(key, 1):.1f}px;
+   line-height:.98;letter-spacing:-.017em;word-spacing:.18em;text-transform:uppercase;color:{hcol};text-shadow:{hsh}}}
+h1 span{{display:block;color:{hacc}}}
+.bird{{position:absolute;left:{c['bl']}%;top:{c['bt']}px;width:{c['bw']}px;transform:translateX(-50%);
+  filter:brightness({bbright}) saturate(1.08) contrast(1.04) drop-shadow(0 {10*k}px {12*k}px rgba(0,0,0,.30)) drop-shadow(0 {36*k}px {64*k}px rgba(0,0,0,.28))}}
+.card{{position:absolute;left:{m}px;{card_w}bottom:{c['cb']}px;background:#fff;border-radius:{60*k}px;
+      padding:{56*k}px {60*k}px;overflow:hidden;box-shadow:0 {30*k}px {80*k}px rgba(0,0,0,.35)}}
+.panel{{position:absolute;left:{m}px;bottom:{c['cb']}px;box-sizing:border-box;background:#fff;border-radius:{60*k}px;
+      box-shadow:0 {30*k}px {80*k}px rgba(0,0,0,.35)}}
+</style></head><body><div class="bg"></div><div class="spot"></div><div class="vig"></div><div class="shade"></div>
+<h1>{sh['line1']}<span>{sh['line2']}</span></h1><script>(function(){{var h=document.querySelector('h1'),t={W-2*m},w=h.scrollWidth,s=Math.min(1,t/w);h.setAttribute('data-fit',t/w);   /* one size for every shot (owner 2026-12-03); shrink only on overflow */
+if(s<1)h.style.fontSize=({c['hs'] * HS_SCALE.get(key, 1):.1f}*s)+'px';}})();</script>{body}</body></html>"""
+
+
+def measure(n, key):
+    """How much shot n's headline must shrink to fit at this size (1 = fits), measured in Chrome."""
+    import re
+    c = SIZES[key]; saved = HS_SCALE.pop(key, None)
+    out = os.path.join(ROOT, 'mockups', f'shot{n}'); html = os.path.join(out, f'na-{key}-{LANG or "en"}-measure.html')
+    open(html, 'w').write(page(n, key, c))
+    dom = subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--allow-file-access-from-files', f"--window-size={c['W']},{c['H']}",
+                          '--dump-dom', f'file://{html}'], capture_output=True, text=True, check=True).stdout
+    os.remove(html)
+    if saved is not None: HS_SCALE[key] = saved
+    return min(1.0, float(re.search(r'data-fit="([0-9.]+)"', dom).group(1)))
+
+
+def render(n, key, png=None):
+    c = SIZES[key]
+    out = os.path.join(ROOT, 'mockups', f'shot{n}'); os.makedirs(out, exist_ok=True)
+    html = os.path.join(out, f'na-{key}' + (f'-{LANG}' if LANG else '') + '.html')
+    png = png or os.path.join(out, f'na-{key}.png')
+    os.makedirs(os.path.dirname(png), exist_ok=True)
+    open(html, 'w').write(page(n, key, c))
+    subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
+                    '--allow-file-access-from-files', f"--window-size={c['W']},{c['H']}", f'--screenshot={png}',
+                    f'file://{html}'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+    assert Image.open(png).size == (c['W'], c['H'])
+    return png
+
+
+if __name__ == '__main__':
+    args = sys.argv[1:]
+    sizes = args[args.index('--size') + 1:] if '--size' in args else list(SIZES)
+    shots = [int(a) for a in (args[:args.index('--size')] if '--size' in args else args)] or list(SHOTS)
+    for n in shots:
+        for key in sizes:
+            print(render(n, key))

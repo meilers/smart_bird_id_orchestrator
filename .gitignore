@@ -3,3 +3,4 @@ history/
 .DS_Store
 store-listings/raw/screens/
 store-listings/photos/
+store-listings/production/**/*.png

@@ -6,7 +6,7 @@ Play Console.
 ## 1. Before release day
 
 1. **Tell Bird Platform the country list.** On 2026-11-07, BP listed a "legal check per country" as one of its four conditions for
-   new-country users (HANDOFF). Send them the 49 + 19 lists below, and ask whether anything blocks a country.
+   new-country users (HANDOFF). Send them the 27 + 19 lists below, and ask whether anything blocks a country.
    - Any country BP names comes off the list.
    - Drafting the letter is the orchestrator's job: it keeps the BP letters.
 2. **Upload the new listing text with the 5.10.0 / 3.17.0 submissions.**
@@ -25,21 +25,37 @@ Play Console.
 
 ## 2. On release day (after 5.10.0 / 3.17.0 is live)
 
-### App Store Connect → Smart Bird ID (NA) → Pricing and Availability → add these 49 countries or regions
-Algeria, Antigua & Barbuda, Argentina, Bahrain, Bangladesh, Barbados, Bolivia, Botswana, British Virgin Islands, Chile, Colombia,
-Dominica, Dominican Republic, Ecuador, Egypt, Eswatini, Gambia, Georgia, Grenada, Guinea-Bissau, Guyana, Iraq, Israel, Jordan,
-Kuwait, Lebanon, Libya, Mali, Mauritania, Montserrat, Morocco, Namibia, Niger, Oman, Paraguay, Qatar, Saudi Arabia, Senegal,
-South Africa, St. Kitts & Nevis, St. Lucia, St. Vincent & Grenadines, Suriname, Trinidad & Tobago, Tunisia, United Arab Emirates,
-Uruguay, Venezuela, Zimbabwe.
+Owner decision 2026-12-02: the App Store opens 27 countries on release day, and Play opens 19 at 100%. The rest is under
+"Later", with the reason for each (`countries.md` §7).
+
+### Step 0: check before switching on any country
+
+1. **The regional apps' country lists haven't changed since Nov 7.** Open the country list of each of these, in both consoles:
+   - App Store Connect → EU, AU and IN → Pricing and Availability;
+   - Play Console → EU and AU → Production → Countries / regions.
+
+   Compare each with the territory lists recorded from Nov 7 (HANDOFF, 2026-11-07 onward). Store's Dec 2 copies are in
+   `raw/appstore/countries-*.csv` and `raw/play/countries-*.csv`. If a regional app gained a country that's on the lists below,
+   NA doesn't open there.
+2. **Play: the six UK territories are separate countries.** In Play Console → NA → Countries / regions, check that each of these
+   is its own entry, not folded under the United Kingdom:
+   - Anguilla, Bermuda, British Virgin Islands, Cayman Islands, Montserrat, Turks & Caicos Islands.
+
+   If any sits under the UK, don't tick the UK. Skip that territory, and tell Store.
+
+### App Store Connect → Smart Bird ID (NA) → Pricing and Availability → add these 27 countries or regions
+Antigua & Barbuda, Barbados, Bolivia, British Virgin Islands, Chile, Dominica, Gambia, Georgia, Grenada, Guinea-Bissau, Guyana,
+Iraq, Israel, Kuwait, Lebanon, Libya, Montserrat, Namibia, Paraguay, Qatar, St. Kitts & Nevis, St. Lucia,
+St. Vincent & Grenadines, Suriname, Trinidad & Tobago, United Arab Emirates, Venezuela.
 
 - Check after saving:
-  - NA shows 16 + 49 = **65** countries.
+  - NA shows 16 + 27 = **43** countries.
   - EU, AU and IN are unchanged.
   - No country is ticked in two apps.
 - **Prices:** let App Store Connect set the local prices from the US price for the new countries. Review the Mexico prices while
   you're there (audit §6).
 
-### Play Console → Smart Bird ID (NA) → Production → Countries / regions → add these 19
+### Play Console → Smart Bird ID (NA) → Production → Countries / regions → add these 19 (at 100% rollout)
 Anguilla, Antigua & Barbuda, Bahamas, Barbados, Belize, Bermuda, British Virgin Islands, Cayman Islands, Costa Rica, Dominica,
 Grenada, Jamaica, Montserrat, Panama, St. Kitts & Nevis, St. Lucia, St. Vincent & Grenadines, Trinidad & Tobago,
 Turks & Caicos Islands.
@@ -55,7 +71,7 @@ Checked 2026-12-02.
 
 **iOS: new downloads get 5.10.0 from release day.**
 - Phased release only slows automatic updates. A new download always gets the released version.
-- So open the 49 countries **after** 5.10.0 is released, never during review.
+- So open the 27 countries **after** 5.10.0 is released, never during review.
 
 **iOS: devices below iOS 17.6 cannot run 5.10.0.**
 - The minimum is iOS 17.6 in 5.7.0, 5.9.0 and the 5.10.0 branches (the `SmartBirdIDCorePack` asset pack is 26.0).
@@ -79,9 +95,55 @@ Checked 2026-12-02.
   - If there are any, don't retain them.
 
 ### Later
-- **38 more Play countries** (South America, Africa, the Middle East) open only after the Android world check passes. The list is
-  in `countries.md` §5.
-- **Asia stays closed to NA on Play**, because the India app sells there on iOS.
+
+**A. Play, 17 more countries after the Android world check passes.**
+- The check failed on Dec 3. The port of iOS r738 is under way, after 3.17.0.
+- These have no data-law step (group A in `countries.md` §7). They're group A's countries outside the Caribbean; the 10 Caribbean
+  ones are already in the 19.
+- Lebanon, Kuwait, Libya, Qatar, Iraq, United Arab Emirates, Israel, Georgia, Paraguay, Chile, Suriname, Bolivia, Guyana,
+  Venezuela, Namibia, Guinea-Bissau, Gambia.
+
+**B. 22 countries wait on both stores** (on Play, also on the world check). The Dominican Republic is App Store only: NA's Play app
+already sells there (see C).
+
+| Country | Waits for | Step to open |
+|---|---|---|
+| Dominican Republic | Express consent to the US transfer | N9 in-app consent |
+| Colombia | Colombia-format privacy policy + prior express consent | policy + N9 |
+| Argentina | Transfer basis | N9 consent (or model clauses with the cloud provider) |
+| Oman | Explicit transfer consent + a named DPO | N9 + DPO (owner) |
+| Jordan | Explicit transfer consent + a named DPO (external allowed) | N9 + DPO (owner) |
+| Uruguay | Database registration with URCDP | online filing (owner) |
+| South Africa | Information Officer registration with a person based in South Africa | registration + local person |
+| Eswatini | Registration with the regulator (small fee) | registration |
+| Botswana | A representative based in Botswana, in writing | local representative |
+| Saudi Arabia | Overseas registration through an authorised representative; draft local-storage rule | representative; watch the draft |
+| Egypt | Licence, transfer permit, DPO and local representative (enforced since 2026-10-31) | several |
+| Morocco | CNDP declaration + transfer authorisation (~2 months) + Moroccan representative | several |
+| Algeria | Declaration, transfer authorisation, DPO, local representative | several |
+| Bahrain | Possible local representative + notification ("means" test) | counsel first |
+| Tunisia | Regulator authorisation for any transfer abroad; law being replaced | authorisation |
+| Ecuador | Resident "apoderado especial" registered with the regulator | local representative |
+| Zimbabwe | POTRAZ licence + certified DPO before processing (unlicensed = crime) | licence |
+| Senegal | Declaration receipt; transfer authorisation; possible local rep | several |
+| Mali | Declaration; a US transfer needs a regulator decision | authorisation |
+| Niger | Declaration, transfer authorisation, local representative | several |
+| Mauritania | Active authority; rules not found | find the rules |
+| Bangladesh | Parental consent for users under 18; the app has no age check | age check in the app |
+
+The first 6 can open with the release after N9 (plus the owner's DPO and filing). South Africa, Eswatini and Botswana are the
+cheapest of the rest.
+
+**C. Owner follow-ups after release.**
+- **Jamaica:** the iOS app already sells there, and Play joins on release day. The law requires a representative in Jamaica and
+  registration with the Information Commissioner, whose registration portal is paused. Appoint the representative, and register
+  when the portal reopens.
+- **Dominican Republic (Play):** NA's Play app already sells there (`raw/play/countries-na.csv`). The law asks for express
+  consent to the US transfer, which N9 adds. Nothing to switch off; N9 closes the gap. On the App Store it waits for N9 (table B).
+
+**D. Stays closed.**
+- Asia stays closed to NA on Play, because the India app sells there on iOS.
+- Kosovo and Montenegro stay out of NA (the EU app sells there).
 
 ## 3. Console checks this week (audit §6)
 

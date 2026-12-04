@@ -75,7 +75,8 @@ def stack(lang):
 # - 4 tag: L.strings sounds / images / videos, the bird page's three buttons (BirdViewController.swift:668-691).
 # - 5 tag: garden.title; NA English is rewritten "garden" -> "backyard" at build (r744 edition words); es/fr are not.
 #   A free list, "Most common near you first" (GardenBirdsView.swift). NOT the Nearby tab (that's members' posts).
-# - 6: profileV3.level + profileV3.xpToNext. Level 12 / 650 XP = DEMO (L13 = 3,750 XP, ProfileV3Rules.swift:194-201).
+# - 6: profileV3.level + profileV3.xpToNext. Level 17 / 205 XP to level 18 = Android 3.17.0's Profile v3 demo (capture
+#   2026-12-04; L18 = 6,250 XP). The old 'Level 12 / 650 XP to level 13' was impossible: past L10 each level is +500 XP.
 #   Profile v3 is behind profile_v3_enabled_ios (default OFF).
 # - 7 tag: photoQuiz.question.feedback.correct.
 # - 8: catalog.section.community + catalog.level.medal (feature/n5-bird-catalog only).
@@ -89,8 +90,8 @@ MORE = {
               'goldfinch': 'American Goldfinch', 'hornero': 'Rufous Hornero', 'bluebird': 'Eastern Bluebird',
               'waxwing': 'Cedar Waxwing', 'bunting': 'Painted Bunting', 'oriole': 'Baltimore Oriole',
               'finch': 'House Finch', 'c_sound': 'Sound ID', 'c_photo': 'Photo ID',
-              'media': 'Sounds · Photos · Videos', 'garden': 'Backyard birds near you', 'level': 'Level 12',
-              'xpnext': '650 XP to level 13', 'correct': 'Correct!', 'community': 'From the community', 'medal': 'Medal',
+              'media': 'Sounds · Photos · Videos', 'garden': 'Backyard birds near you', 'level': 'Level 17',
+              'xpnext': '205 XP to level 18', 'correct': 'Correct!', 'community': 'From the community', 'medal': 'Medal',
               'collected': 'Collected', 'w_head': 'Identify a bird', 'w_sound': 'Sound', 'w_photo': 'Photo',
               'w_describe': 'Describe'},
     'es-MX': {4: ('Cada ave,', 'de cerca.'), 5: ('Descubre quién', 'anda cerca.'), 6: ('Sube de nivel', 'en cada salida.'),
@@ -99,8 +100,8 @@ MORE = {
               'goldfinch': 'Jilguerito Canario', 'hornero': 'Hornero Común', 'bluebird': 'Azulejo Garganta Canela',
               'waxwing': 'Chinito', 'bunting': 'Colorín Sietecolores', 'oriole': 'Calandria de Baltimore',
               'finch': 'Pinzón Mexicano', 'c_sound': 'Identificación por sonido', 'c_photo': 'Identificación por foto',
-              'media': 'Sonidos · Fotos · Videos', 'garden': 'Aves de jardín cerca de ti', 'level': 'Nivel 12',
-              'xpnext': '650 XP para el nivel 13', 'correct': '¡Correcto!', 'community': 'De la comunidad', 'medal': 'Medalla',
+              'media': 'Sonidos · Fotos · Videos', 'garden': 'Aves de jardín cerca de ti', 'level': 'Nivel 17',
+              'xpnext': '205 XP para el nivel 18', 'correct': '¡Correcto!', 'community': 'De la comunidad', 'medal': 'Medalla',
               'collected': 'Coleccionados', 'w_head': 'Identificar un ave', 'w_sound': 'Sonido', 'w_photo': 'Foto',
               'w_describe': 'Describir'},
     'fr-CA': {4: ('Chaque oiseau,', 'de près.'), 5: ('Voyez qui', 'vit près de vous.'), 6: ('Progressez', 'à chaque sortie.'),
@@ -109,8 +110,8 @@ MORE = {
               'goldfinch': 'Chardonneret jaune', 'hornero': 'Fournier roux', 'bluebird': 'Merlebleu de l’Est',
               'waxwing': 'Jaseur d’Amérique', 'bunting': 'Passerin nonpareil', 'oriole': 'Oriole de Baltimore',
               'finch': 'Roselin familier', 'c_sound': 'Identification sonore', 'c_photo': 'Identification photo',
-              'media': 'Sons · Photos · Vidéos', 'garden': 'Oiseaux du jardin près de chez vous', 'level': 'Niveau 12',
-              'xpnext': '650 XP avant le niveau 13', 'correct': 'Bonne réponse !', 'community': 'De la communauté',
+              'media': 'Sons · Photos · Vidéos', 'garden': 'Oiseaux du jardin près de chez vous', 'level': 'Niveau 17',
+              'xpnext': '205 XP avant le niveau 18', 'correct': 'Bonne réponse !', 'community': 'De la communauté',
               'medal': 'Médaille', 'collected': 'Collectés', 'w_head': 'Identifier un oiseau', 'w_sound': 'Son',
               'w_photo': 'Photo', 'w_describe': 'Décrire'},
 }

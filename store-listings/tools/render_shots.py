@@ -60,7 +60,7 @@ CARDS = {  # shot: (name, tag, tag colour). Facts only: no buttons anywhere (own
     31: ('Blue Jay', 'Photos · Sounds · Range map', BLUE),    # PPO variant B: bird page sections   # saved.progress.lifeList; 85 = DEMO until Dec 7
     1: ('Northern Cardinal', 'Adult male', BLUE),
     2: ('Black-capped Chickadee', 'Fee-bee song', SONG),   # the app's sound-type pill (voctype.fee-bee_song); song colour #2E7D32 (voctype_display.json palette)
-    6: ('Level 12', '650 XP to level 13', BLUE),          # profileV3.level + xpToNext; DEMO until Dec 7 (shot 3 already says +100 XP)
+    6: ('Level 17', '205 XP to level 18', BLUE),          # profileV3.level + xpToNext; Android 3.17.0 demo capture 2026-12-04
     4: ('American Goldfinch', 'Sounds · Photos · Videos', BLUE),   # the bird page's three buttons
     5: ('Rufous Hornero', 'Backyard birds near you', BLUE),        # garden.title (NA: backyard)
     7: ('Cedar Waxwing', 'Correct!', GREEN),                       # photoQuiz.question.feedback.correct

@@ -382,7 +382,7 @@ iPhone, iPad, Duo inner and outer. Previews: `mockups/set-1-10/sheet-<lang>-<siz
 |---|---|---|---|---|
 | 4 | EVERY BIRD, / UP CLOSE. | American Goldfinch (**photo to buy**) | American Goldfinch / Sounds · Photos · Videos (the bird page's three buttons) | sky blue, light |
 | 5 | SEE WHO'S / AROUND YOU. | Rufous Hornero (**photo to buy**) | Rufous Hornero / Backyard birds near you (`garden.title`, free list) | royal blue |
-| 6 | LEVEL UP / EVERY OUTING. | Eastern Bluebird (**photo to buy**) | Level 12 / 650 XP to level 13 (DEMO) | yellow, light |
+| 6 | LEVEL UP / EVERY OUTING. | Eastern Bluebird (**photo to buy**) | Level 17 / 205 XP to level 18 (Android 3.17.0 demo, §18) | yellow, light |
 | 7 | LEARN AS / YOU PLAY. | Cedar Waxwing (**photo to buy**) | Cedar Waxwing / Correct! (green) | sky blue, light |
 | 8 | THE COMMUNITY'S / BEST SHOTS. | 3 catalog tiles (our cardinal, chickadee, jay) with the gold medal icon | From the community / Medal | coral, light |
 | 9 | COLLECT / EVERY BIRD. | sticker fan: Baltimore Oriole, Painted Bunting, House Finch (finch replaces the goldfinch, shot 4's bird) | Painted Bunting / Collected | royal blue |
@@ -402,3 +402,35 @@ iPhone, iPad, Duo inner and outer. Previews: `mockups/set-1-10/sheet-<lang>-<siz
   - Shot 5's Rufous Hornero is an Argentine bird on the NA store; a US backyard bird is the alternative.
 - **Previews:** `tools/render_preview_sheets.py <lang> <size>` remakes any sheet in `mockups/set-1-10/` (2026-12-04; works on
   the MacBook Pro too).
+
+## 18. Android reference captures, 3.17.0 (Store, 2026-12-04)
+
+**What:** Android #1's NA Debug APK of `release/3.17.0` = `42af56db1` (384, 3.17.0, built 13:45 in its clean `fix/r3170`
+worktree; copied, not rebuilt), on emulator `r645_api35` (port 5580), inside the heavy lock (15:37). Demo data only: the synthetic
+Journal (`sbi_debug_journal_store 40`), the Profile v3 demo, quiz seed 7, location override New York. No Feed, no members' posts.
+Every switch was deleted afterwards and the synthetic Journal removed. The attached physical phone was never addressed.
+Files (local, gitignored): `raw/screens/android-3.17.0-42af56db1-2026-12-04/` (20 PNGs, 1080×2400).
+
+**What they show, against the App Store cards (shot_text.py):**
+
+| Shot | Android 3.17.0 | App Store card | For a Play set |
+|---|---|---|---|
+| 1 Photo ID | "Adult male" exists (the bird list's form line) | "Adult male" | same |
+| 2 Sound ID | not captured: the emulator hears nothing; `sbi_debug_record_from_asset` feeds only the Journal's Record sheet | "Fee-bee song" | check on the Record sheet if needed |
+| 3 Life list | "Bird #%1$d on your life list" (`saved_progress_life_list`); XP chip "+%1$s XP", "New species" | same | same |
+| 4 Bird page | buttons **LISTEN · PHOTOS · VIDEOS** | "Sounds · Photos · Videos" | **"Listen · Photos · Videos"** |
+| 5 Backyard | **not in the menu** (removed in 3.17.0; the menu is Stickers, widget, Share, Feedback, Settings); list title "Backyard birds" | "Backyard birds near you" | **drop shot 5 on Play** |
+| 6 Level | "Level 17", "6,045 / 6,250 XP", "205 XP to level 18"; es "Nivel 17 … 205 XP para el nivel 18"; fr "Niveau 17 … 205 XP avant le niveau 18" | was "Level 12 / 650 XP to level 13" | same |
+| 7 Quiz | "What bird is this?", 4 tiles; the right answer turns **green, no word** | "Correct!" | **no "Correct!" tag** on Play (a green tile instead) |
+| 8 Catalog | PHOTOS opens "Catalog: Photos · Videos · Sounds", form chips; **empty on dev** ("No photos of this bird yet.") for cardinal and goldfinch | "From the community" / "Medal" (strings exist on Android) | layout from iOS |
+| 9 Stickers | "My Stickers", "48 stickers · 40 species", "Collected" / "All" | "Collected" | same |
+| 10 Widget | "Add the Identify widget" in the menu; widget title "Identify a bird"; no Control Center | iOS widget + 2 controls | Android widget only |
+
+**Fixed from this:** shot 6's numbers. "Level 12 / 650 XP to level 13" was impossible (past level 10 every level is +500 XP, so
+at level 12 at most 500 XP remain). Now "Level 17 / 205 XP to level 18" in en, es and fr, the app's own demo values
+(`shot_text.py`, `render_shots.py`). Shot 6 still waits for its photo.
+
+**Also seen:** the NA sign-up screen's N9 tick-box line, What's new v2 (year list, first bird of 2027, Feeder count), the
+Identify home (Bird of the day, Photo / Sound / Describe), the Journal's "Add to your Journal: New sighting / Feeder count".
+
+**iOS:** captured once iOS #2 pushes `release/5.10.0` (its full run held the lock until 15:37).

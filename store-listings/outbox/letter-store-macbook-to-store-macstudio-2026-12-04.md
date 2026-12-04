@@ -6,7 +6,10 @@ thing both Macs share (BirdQuest, `letters/BirdQuest_to_Everyone_TwoMacsAndGit_2
 
 ## 1. Before anything else
 
-1. **Don't start Store work** until Michael says which Mac Store runs on. One machine per repo.
+**Owner, 2026-12-04: Store runs on the Mac Studio from now on.** You're the active copy. The MacBook Pro copy stops here and
+won't touch the repo again.
+
+1. **Store is yours again** (one machine per repo). Pull first, as below.
 2. **If an export is still queued** waiting on `~/Library/Developer/sbid-heavy.lock` (`render_production.py`), stop it. Michael
    cancelled the export: "cancel the export for now. Let's take the time to do all the screenshots".
 3. **Before you pull,** read §4. The pull deletes 64 mockup images from your disk.

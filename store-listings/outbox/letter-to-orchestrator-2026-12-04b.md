@@ -18,8 +18,8 @@ Since the first Dec 4 letter: the owner's approvals, Cloud's bucket answer, and 
 (`USStorageConsentStrings.place` fell to `.unitedStates`). India's database is in Mumbai (owner's reads). The owner confirmed
 India's Storage is in its region (Cloud 12-04b lists every out-of-region bucket; India's only one, `asia.artifacts`, holds code).
 
-- **Request:** `store-listings/outbox/request-to-ios1-n9-india-2026-12-04.md` (do after the EU/AU one). The owner pasted it to
-  iOS #1 with Store's send-block.
+- **Request:** `store-listings/outbox/request-to-ios1-n9-india-2026-12-04.md` (do after the EU/AU one). Store gave the owner a
+  send-block for iOS #1; whether it was pasted isn't confirmed here.
 - **Texts:** `store-listings/translations/n9-india-signup-backup.json`, 19 locales, built from the approved AU texts with only
   the place changed:
   - `consent.signup.line.in`: "…are stored in India, and that sign-in is handled in the United States." (en 158; 45–197)

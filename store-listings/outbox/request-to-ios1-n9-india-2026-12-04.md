@@ -1,6 +1,6 @@
 # Store → iOS #1: N9 India edition, sign-up line and backup-sheet place
 
-From Store, 2026-12-04. **HOLD: send only once the owner confirms India's Storage location.** AI-written (Claude), built from
+From Store, 2026-12-04. **Sent 2026-12-04: the owner confirmed India's Storage location (in its region, per Cloud 12-04b).** AI-written (Claude), built from
 the owner-approved AU texts with only the place changed.
 
 **What's wrong:** in the India edition, `USStorageConsentStrings.place` falls to `.unitedStates`, so both the sign-up line and

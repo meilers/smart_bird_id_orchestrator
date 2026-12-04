@@ -190,7 +190,7 @@ gets its own clause.
 - **Privacy reads (2026-12-04) confirm it; no word changes.** EU `eur3` and AU Sydney are where the databases are. The line
   says "stored in", never "only" or "never leaves", so it doesn't wait on Cloud's non-regional buckets answer. If that answer
   shows Journal photos or sounds in a bucket outside the area, the line has to change.
-- **India (iOS only), ready, held for the owner's confirmation of India's Storage location** (19 locales of the sign-up line and
+- **India (iOS only), sent to iOS #1 2026-12-04** (owner confirmed India's Storage location) (19 locales of the sign-up line and
   the backup-sheet place: `translations/n9-india-signup-backup.json`; request `outbox/request-to-ios1-n9-india-2026-12-04.md`). Was: "By continuing, you agree that the birds you save, with their photos, sounds and
   places, are stored in India, and that sign-in is handled in the United States." Its database is in Mumbai, but its Storage
   location isn't read; it waits for Cloud's bucket answer. Translations follow once it's confirmed.
@@ -219,7 +219,7 @@ gets its own clause.
 - **No bucket outside its region holds member data.** They hold function code, build images and old copies of a
   service-account key (all five keys disabled; Cloud recommends deleting them). EU and AU each have an empty US artifacts
   bucket and a 2022 us-central1 source bucket; AU's Hong Kong source bucket and India's `asia.artifacts` hold code only.
-- **India's Storage location is not stated outright.** It follows from the list: India's only out-of-region bucket is
+- **India's Storage location: in its region, owner confirmed 2026-12-04.** Cloud didn't state it outright: It follows from the list: India's only out-of-region bucket is
   `asia.artifacts`. The owner's `privacy-reads.sh in` output ("Storage buckets: count by location") would confirm it in one
   line.
 - **"Stored only in" is now possible for the Journal**, but nothing needs it: the approved lines say "stored in". The policy

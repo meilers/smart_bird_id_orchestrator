@@ -1,5 +1,5 @@
 {
- "_about": "India edition (iOS only): N9 sign-up line and backup-sheet place. Store, 2026-12-04, AI-written (Claude), built from the owner-approved AU texts with only the place changed. Database: Mumbai (asia-south1, owner's privacy reads 2026-12-04). Storage: Cloud 12-04b (8d6f433) lists every bucket outside its region; India's only one is asia.artifacts (code and build images, no member data), so its member-data bucket is in its region. HOLD: send to iOS #1 once the owner confirms India's Storage location.",
+ "_about": "India edition (iOS only): N9 sign-up line and backup-sheet place. Store, 2026-12-04, AI-written (Claude), built from the owner-approved AU texts with only the place changed. Database: Mumbai (asia-south1, owner's privacy reads 2026-12-04). Storage: Cloud 12-04b (8d6f433) lists every bucket outside its region; India's only one is asia.artifacts (code and build images, no member data), so its member-data bucket is in its region. Owner confirmed India's Storage location 2026-12-04; sent to iOS #1.",
  "ios_LocalizableNew": {
   "consent.signup.line.in": {
    "cs": "Pokračováním souhlasíte s tím, že ptáci, které uložíte, včetně jejich fotek, zvuků a míst, budou uloženi v Indii a že přihlašování probíhá ve Spojených státech.",

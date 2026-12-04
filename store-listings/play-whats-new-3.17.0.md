@@ -8,8 +8,11 @@ way as the release notes, which give NA fr-CA 494).
 **What changed from the release notes**
 - **New line, all three apps, every language, under the "Waiting to send" line.** The backup sheet's own words: its title
   `backup_sheet_title` (en "Back up your Journal", es "Haz una copia de seguridad de tu Diario", fr "Sauvegardez votre
-  Journal") and "Smart Bird ID+", the plan named in its body. Who sees it: a Smart Bird ID+ member without a Google account
-  whose Journal never uploaded, at a save. A Google account is never asked (it agreed with N9's tick box).
+  Journal") and "Smart Bird ID+", the plan named in its body. Who sees it (3.17.0 with r3170 S2, `494042b99`): a Smart Bird ID+
+  member whose Journal has never been sent, before anything uploads. **Since S2 this includes a Google account** with no sent
+  sighting (for example one that buys Pro), once this phone's first read-back is done. Not asked: someone who already agreed
+  (the sheet, or N9's tick box at a Google sign-in), whose Journal holds a sent or downloaded sighting (a returning member), or
+  who has moved. The Play line is unchanged: it says only that the sheet asks before uploading.
 - **NA only, to fit under 500.** Shortening one line was not enough in any NA language (fr-CA would still be about 30 over),
   so two changes:
   1. The year-list line drops "this year's species, your first bird" (the next line is about the first bird).

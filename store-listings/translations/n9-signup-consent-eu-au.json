@@ -1,5 +1,5 @@
 {
- "_about": "N9 sign-up consent line for the UK & Europe (eu) and Australia (au) editions. Store, 2026-12-04, AI-written (Claude), for the owner's approval. Facts: Cloud r765 b9fd934 via Store letter d (Journal: Firestore eur3 + Storage EU / Firestore + Storage australia-southeast1; Firebase Authentication in the US). NA keeps consent.us.signup.line / us_storage_consent unchanged.",
+ "_about": "N9 sign-up consent line for the UK & Europe (eu) and Australia (au) editions. Store, 2026-12-04, AI-written (Claude); APPROVED by the owner 2026-12-04. Facts: Cloud r765 b9fd934 via Store letter d (Journal: Firestore eur3 + Storage EU / Firestore + Storage australia-southeast1; Firebase Authentication in the US). NA keeps consent.us.signup.line / us_storage_consent unchanged.",
  "ios_LocalizableNew": {
   "consent.signup.line.eu": {
    "cs": "Pokračováním souhlasíte s tím, že ptáci, které uložíte, včetně jejich fotek, zvuků a míst, budou uloženi v Evropské unii a že přihlašování probíhá ve Spojených státech.",

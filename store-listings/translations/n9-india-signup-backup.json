@@ -1,0 +1,47 @@
+{
+ "_about": "India edition (iOS only): N9 sign-up line and backup-sheet place. Store, 2026-12-04, AI-written (Claude), built from the owner-approved AU texts with only the place changed. Database: Mumbai (asia-south1, owner's privacy reads 2026-12-04). Storage: Cloud 12-04b (8d6f433) lists every bucket outside its region; India's only one is asia.artifacts (code and build images, no member data), so its member-data bucket is in its region. HOLD: send to iOS #1 once the owner confirms India's Storage location.",
+ "ios_LocalizableNew": {
+  "consent.signup.line.in": {
+   "cs": "Pokračováním souhlasíte s tím, že ptáci, které uložíte, včetně jejich fotek, zvuků a míst, budou uloženi v Indii a že přihlašování probíhá ve Spojených státech.",
+   "de": "Wenn du fortfährst, stimmst du zu, dass die Vögel, die du speicherst, mit ihren Fotos, Tonaufnahmen und Orten in Indien gespeichert werden und die Anmeldung in den USA abgewickelt wird.",
+   "es": "Al continuar, aceptas que las aves que guardes, con sus fotos, sonidos y lugares, se almacenen en la India y que el inicio de sesión se gestione en Estados Unidos.",
+   "es-419": "Al continuar, aceptas que las aves que guardes, con sus fotos, sonidos y lugares, se almacenen en India y que el inicio de sesión se gestione en Estados Unidos.",
+   "es-US": "Al continuar, aceptas que las aves que guardes, con sus fotos, sonidos y lugares, se almacenen en India y que el inicio de sesión se gestione en Estados Unidos.",
+   "fr": "En continuant, vous acceptez que les oiseaux que vous enregistrez, avec leurs photos, sons et lieux, soient stockés en Inde, et que la connexion soit gérée aux États-Unis.",
+   "fr-CA": "En continuant, vous acceptez que les oiseaux que vous enregistrez, avec leurs photos, sons et lieux, soient stockés en Inde, et que la connexion soit gérée aux États-Unis.",
+   "it": "Continuando, accetti che gli uccelli che salvi, con le loro foto, i suoni e i luoghi, siano conservati in India e che l’accesso sia gestito negli Stati Uniti.",
+   "nb": "Ved å fortsette godtar du at fuglene du lagrer, med bilder, lyder og steder, lagres i India, og at innloggingen håndteres i USA.",
+   "nl": "Door verder te gaan, ga je ermee akkoord dat de vogels die je opslaat, met hun foto's, geluiden en plaatsen, in India worden opgeslagen en dat het inloggen in de Verenigde Staten wordt afgehandeld.",
+   "pl": "Kontynuując, zgadzasz się, aby zapisane przez Ciebie ptaki wraz z ich zdjęciami, dźwiękami i miejscami były przechowywane w Indiach, a logowanie było obsługiwane w Stanach Zjednoczonych.",
+   "pt-BR": "Ao continuar, você concorda que as aves que você salvar, com suas fotos, sons e locais, sejam armazenadas na Índia e que o login seja processado nos Estados Unidos.",
+   "pt-PT": "Ao continuar, aceita que as aves que guardar, com as respetivas fotografias, sons e locais, sejam armazenadas na Índia e que o início de sessão seja gerido nos Estados Unidos.",
+   "sv": "Genom att fortsätta godkänner du att fåglarna du sparar, med deras foton, ljud och platser, lagras i Indien och att inloggningen hanteras i USA.",
+   "zh-Hans": "继续即表示你同意：你保存的鸟类记录（包括照片、声音和地点）将存储在印度，登录则在美国处理。",
+   "en": "By continuing, you agree that the birds you save, with their photos, sounds and places, are stored in India, and that sign-in is handled in the United States.",
+   "en-AU": "By continuing, you agree that the birds you save, with their photos, sounds and places, are stored in India, and that sign-in is handled in the United States.",
+   "en-GB": "By continuing, you agree that the birds you save, with their photos, sounds and places, are stored in India, and that sign-in is handled in the United States.",
+   "en-IN": "By continuing, you agree that the birds you save, with their photos, sounds and places, are stored in India, and that sign-in is handled in the United States."
+  },
+  "consent.pro.body2.in": {
+   "cs": "Vaše záloha je uložena v Indii. Kdykoli ji můžete smazat v Nastavení → Účet → Smazat účet.",
+   "de": "Deine Sicherung wird in Indien gespeichert. Du kannst sie jederzeit löschen: Einstellungen → Konto → Konto löschen.",
+   "es": "Tu copia de seguridad se almacena en la India. Puedes eliminarla cuando quieras en Ajustes → Cuenta → Eliminar cuenta.",
+   "es-419": "Tu respaldo se almacena en India. Puedes eliminarlo cuando quieras en Configuración → Cuenta → Eliminar cuenta.",
+   "es-US": "Tu respaldo se almacena en India. Puedes eliminarlo cuando quieras en Configuración → Cuenta → Eliminar cuenta.",
+   "fr": "Votre sauvegarde est stockée en Inde. Vous pouvez la supprimer à tout moment dans Réglages → Compte → Supprimer le compte.",
+   "fr-CA": "Votre sauvegarde est stockée en Inde. Vous pouvez la supprimer en tout temps dans Réglages → Compte → Supprimer le compte.",
+   "it": "Il tuo backup è conservato in India. Puoi eliminarlo in qualsiasi momento in Impostazioni → Account → Elimina account.",
+   "nb": "Sikkerhetskopien lagres i India. Du kan slette den når som helst under Innstillinger → Konto → Slett konto.",
+   "nl": "Je back-up wordt opgeslagen in India. Je kunt hem altijd verwijderen via Instellingen → Account → Account verwijderen.",
+   "pl": "Twoja kopia zapasowa jest przechowywana w Indiach. Możesz ją w każdej chwili usunąć w Ustawienia → Konto → Usuń konto.",
+   "pt-BR": "Seu backup fica armazenado na Índia. Você pode excluí-lo quando quiser em Ajustes → Conta → Excluir conta.",
+   "pt-PT": "A sua cópia de segurança é armazenada na Índia. Pode eliminá-la a qualquer momento em Definições → Conta → Eliminar conta.",
+   "sv": "Säkerhetskopian lagras i Indien. Du kan radera den när som helst under Inställningar → Konto → Radera konto.",
+   "zh-Hans": "你的备份存储在印度。你可以随时在“设置 → 账户 → 删除账户”中删除。",
+   "en": "Your backup is stored in India. You can delete it any time in Settings → Account → Delete account.",
+   "en-AU": "Your backup is stored in India. You can delete it any time in Settings → Account → Delete account.",
+   "en-GB": "Your backup is stored in India. You can delete it any time in Settings → Account → Delete account.",
+   "en-IN": "Your backup is stored in India. You can delete it any time in Settings → Account → Delete account."
+  }
+ }
+}

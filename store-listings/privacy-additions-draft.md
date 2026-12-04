@@ -186,11 +186,12 @@ gets its own clause.
   - **iOS:** 19 locales, new keys `consent.signup.line.eu` and `consent.signup.line.au`, beside `consent.pro.body2.eu` / `.au`.
   - **Android:** `us_storage_consent` overridden in `src/eu/res/values{,-es,-fr}/` and `src/au/res/values{,-es,-fr}/`, as
     `strings_backup_place.xml` already is. Android es keeps its NA wording "guardas"; iOS es keeps "guardes".
-- AI-written (Claude), for the owner's approval. NA is unchanged.
+- AI-written (Claude); **approved by the owner 2026-12-04** (all 19 locales). NA is unchanged.
 - **Privacy reads (2026-12-04) confirm it; no word changes.** EU `eur3` and AU Sydney are where the databases are. The line
   says "stored in", never "only" or "never leaves", so it doesn't wait on Cloud's non-regional buckets answer. If that answer
   shows Journal photos or sounds in a bucket outside the area, the line has to change.
-- **India (iOS only), drafted, not ready:** "By continuing, you agree that the birds you save, with their photos, sounds and
+- **India (iOS only), ready, held for the owner's confirmation of India's Storage location** (19 locales of the sign-up line and
+  the backup-sheet place: `translations/n9-india-signup-backup.json`; request `outbox/request-to-ios1-n9-india-2026-12-04.md`). Was: "By continuing, you agree that the birds you save, with their photos, sounds and
   places, are stored in India, and that sign-in is handled in the United States." Its database is in Mumbai, but its Storage
   location isn't read; it waits for Cloud's bucket answer. Translations follow once it's confirmed.
 
@@ -212,4 +213,19 @@ gets its own clause.
   deletion and older photo identification) are handled in Hong Kong."
 - Not legal advice. Australia's privacy rules expect the countries of likely overseas disclosure to be named where practicable;
   counsel decides.
+
+### 4f. Cloud's bucket answer (12-04b, `8d6f433`), 2026-12-04
+
+- **No bucket outside its region holds member data.** They hold function code, build images and old copies of a
+  service-account key (all five keys disabled; Cloud recommends deleting them). EU and AU each have an empty US artifacts
+  bucket and a 2022 us-central1 source bucket; AU's Hong Kong source bucket and India's `asia.artifacts` hold code only.
+- **India's Storage location is not stated outright.** It follows from the list: India's only out-of-region bucket is
+  `asia.artifacts`. The owner's `privacy-reads.sh in` output ("Storage buckets: count by location") would confirm it in one
+  line.
+- **"Stored only in" is now possible for the Journal**, but nothing needs it: the approved lines say "stored in". The policy
+  still may not say "never leaves" (sign-in is in the US; AU processing in Hong Kong; Photo ID to Google and OpenAI).
+- **§7 line depends on PITR.** Cloud recommends turning on point-in-time recovery (7 days) in all four. If the owner says yes,
+  §7's "gone from them within an hour and can't be restored" becomes wrong. Use instead: "We don't keep backups or exports of
+  our databases. Deleted information can be recovered for up to 7 days, for safety, and is then gone." Owner's call; the §7
+  text above stays until then.
 

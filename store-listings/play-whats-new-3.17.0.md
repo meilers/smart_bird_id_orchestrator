@@ -1,6 +1,6 @@
 # Google Play "What's new": Smart Bird ID 3.17.0 (384), with the backup sheet
 
-Store, 2026-12-04, for the owner. **Written by AI (Claude); not approved yet.** Based on the Android repo's
+Store, 2026-12-04, for the owner. **Written by AI (Claude); approved by the owner 2026-12-04 (es and fr included). Android #1 copies it into the release notes.** Based on the Android repo's
 `_orchestrator/release-notes/android-3.17.0.md` at `origin/merge/r3170-on-3.17.0` (20e0e15d9). Paste each block into
 Play's "Release notes" box. Limit 500 characters; counted as Python `len()` of the block, line breaks included (the same
 way as the release notes, which give NA fr-CA 494).

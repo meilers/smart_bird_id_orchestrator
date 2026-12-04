@@ -24,6 +24,23 @@ folder stays out of git, because the licence covers our use, not redistribution.
    - Facing left or toward the centre, leaving room for the card below and the headline above.
    - Rough guide to how the bird sits on a portrait frame: the bird fills 50–70% of the width.
 
+## Status, 2026-12-04 (what's in `photos/`)
+
+**Bought (3):** #1 Northern Cardinal, #2 Black-capped Chickadee, #3 Blue Jay. They carry NA shots 1, 2, 3 and 8.
+
+**Still to buy for the NA set (4), due Dec 4.** Shots 4–7 (screenshots-plan §17) are skipped in the export until each is in
+`photos/`:
+
+| Shot | Bird (scientific name) | Pose | Search terms |
+|---|---|---|---|
+| 4 Every bird, up close | American Goldfinch, adult male, breeding (*Spinus tristis*) | Perched, full body, bright yellow | "american goldfinch male perched" |
+| 5 See who's around you | Rufous Hornero (*Furnarius rufus*) = #4 below, **or** a US backyard bird (owner's choice) | Perched, full body | "rufous hornero" |
+| 6 Level up every outing | Eastern Bluebird, adult male (*Sialia sialis*) | Perched, full body, blue back and orange breast | "eastern bluebird male perched" |
+| 7 Learn as you play | Cedar Waxwing (*Bombycilla cedrorum*) | Perched, full body, crest and yellow tail tip | "cedar waxwing perched" |
+
+**Not needed for Dec 8–9:** #5–16 (EU, AU, IN). Their App Store sets aren't built yet, so their old screenshots stay; buy these
+when those sets are scheduled.
+
 ## The list
 
 **Minimum: 2 per edition, 8 in all.** The "extra" photos make shots 3–7 richer. Without them, those shots reuse the hero and

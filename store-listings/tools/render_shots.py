@@ -60,7 +60,11 @@ CARDS = {  # shot: (name, tag, tag colour). Facts only: no buttons anywhere (own
     31: ('Blue Jay', 'Photos · Sounds · Range map', BLUE),    # PPO variant B: bird page sections   # saved.progress.lifeList; 85 = DEMO until Dec 7
     1: ('Northern Cardinal', 'Adult male', BLUE),
     2: ('Black-capped Chickadee', 'Fee-bee song', SONG),   # the app's sound-type pill (voctype.fee-bee_song); song colour #2E7D32 (voctype_display.json palette)
-    6: ('Level 12', '+100 XP', BLUE),                     # DEMO until Dec 7
+    6: ('Level 12', '650 XP to level 13', BLUE),          # profileV3.level + xpToNext; DEMO until Dec 7 (shot 3 already says +100 XP)
+    4: ('American Goldfinch', 'Sounds · Photos · Videos', BLUE),   # the bird page's three buttons
+    5: ('Rufous Hornero', 'Backyard birds near you', BLUE),        # garden.title (NA: backyard)
+    7: ('Cedar Waxwing', 'Correct!', GREEN),                       # photoQuiz.question.feedback.correct
+    8: ('From the community', 'Medal', '#B07A00'),                 # n5 catalog.section.community + catalog.level.medal
     9: ('Painted Bunting', 'Collected', BLUE),
 }
 
@@ -72,7 +76,7 @@ TAG_PX = 64            # card tag size at k=1; was 46, owner "bigger tags" 2026-
 def std_card(n, k, font):
     name, tag, col, *extra = CARDS[n]
     if LANG:
-        name, tag = shot_text.cards(LANG)[n]
+        name, tag = shot_text.cards_all(LANG)[n]
     if 'check' in extra:                      # checkmark.circle.fill after the name, as the app shows a saved bird
         d = 78 * k
         name += (f'<svg style="display:inline-block;vertical-align:-{d*.12:.0f}px;margin-left:{22*k}px" width="{d:.0f}" height="{d:.0f}" '
@@ -101,16 +105,17 @@ def sticker_fan(key, c):
     """Shot 9. Three big sticker cards from My Stickers, fanned. No cardinal (it's shot 1's bird)."""
     W, H, m, k = c['W'], c['H'], c['m'], c['k']
     font = c['font']
-    picks = [('Icterus galbula (adult male)', 'Baltimore Oriole', -9, -1),
-             ('Spinus tristis (breeding male)', 'American Goldfinch', 9, 1),
-             ('Passerina ciris (adult male)', 'Painted Bunting', 0, 0)]
+    t = shot_text.TEXT[LANG or 'en-US']
+    picks = [('Icterus galbula (adult male)', t['oriole'], -9, -1),
+             ('Haemorhous mexicanus (adult male)', t['finch'], 9, 1),       # not the goldfinch: it's shot 4's bird
+             ('Passerina ciris (adult male)', t['bunting'], 0, 0)]
     top, bottom = c['ht'] + 2 * c['hs'] * 1.25 + 90 * k, H - c['cb'] - card_h(k) - 60 * k
     chh = round(min((bottom - top) * .86, W * .56 * 1.45))
     cw = round(chh / 1.45)
     cy = round((top + bottom) / 2 + 50 * k)
     out = [f"""<style>.fc{{position:absolute;width:{cw}px;height:{chh}px;border-radius:{cw*.11}px;
   box-shadow:0 {30*k}px {70*k}px rgba(0,0,0,.35)}}
-.fc b{{position:absolute;top:{cw*.07}px;left:0;right:0;text-align:center;font:700 {cw*.085}px {font};color:#000}}
+.fc b{{position:absolute;top:{cw*.07}px;left:4%;right:4%;text-align:center;font:700 {cw*.075}px/1.1 {font};color:#000}}
 .fc img{{position:absolute;left:6%;width:88%;bottom:9%;height:72%;object-fit:contain}}</style>"""]
     for f, name, rot, side in picks:
         p = sticker_path(f)
@@ -124,10 +129,89 @@ def sticker_fan(key, c):
 def photo_pending(key, c, label):
     """Placeholder where a not-yet-bought photo goes. Never ships."""
     W, H, k = c['W'], c['H'], c['k']
+    ink = 'rgba(0,0,0,.45)' if c.get('light') else 'rgba(255,255,255,.6)'
     top = c['ht'] + 2 * c['hs'] * 1.25 + 90 * k; bottom = H - c['cb'] - card_h(k) - 60 * k
     return (f'<div style="position:absolute;left:{W*.18}px;right:{W*.18}px;top:{top}px;height:{bottom-top}px;border:{6*k}px dashed '
-            f'rgba(255,255,255,.6);border-radius:{40*k}px;display:flex;align-items:center;justify-content:center;text-align:center;'
-            f'color:#fff;font-weight:700;font-size:{56*k}px">PHOTO TO BUY<br>{label}</div>')
+            f'{ink};border-radius:{40*k}px;display:flex;align-items:center;justify-content:center;text-align:center;'
+            f'color:{ink};font-weight:700;font-size:{56*k}px">PHOTO TO BUY<br>{label}</div>')
+
+
+MEDAL_SVG = ('<svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M7 2h4l1.6 4.5L10.6 8 7 2zm10 0h-4l-1.6 4.5L13.4 8 17 2z" '
+             'fill="#C8102E"/><circle cx="12" cy="15" r="6.6" fill="#F5B800" stroke="#B07A00" stroke-width="1.2"/>'
+             '<path d="M12 11.4l1.1 2.2 2.4.35-1.75 1.7.42 2.4L12 16.9l-2.17 1.15.42-2.4-1.75-1.7 2.4-.35z" fill="#fff"/></svg>')
+
+
+def catalog_tiles(key, c):
+    """Shot 8. The bird page's community grid (feature/n5-bird-catalog): photo tiles, each with the gold medal icon
+    (CatalogLevel.swift:220-245). Tiles use OUR licensed photos (shots 1-3), never members'."""
+    W, H, m, k = c['W'], c['H'], c['m'], c['k']
+    top = c['ht'] + 2 * c['hs'] * 1.1 + 70 * k; bottom = H - c['cb'] - card_h(k) - 70 * k
+    gap = 28 * k; aw = W - 2 * m; ah = bottom - top
+    bw = min(aw * .6, ah * .9); sw = min(aw - bw - gap, (ah - gap) / 2)   # one big tile left, two small right
+    th = max(bw * 1.05, 2 * sw + gap) if bw * 1.05 < ah else ah
+    bw = min(bw, th / 1.05); x0 = (W - (bw + gap + sw)) / 2; y0 = top + (ah - th) / 2
+    sh_ = 2 * sw + gap
+    tiles = [('na-hero-northern-cardinal.webp', x0, y0, bw, th, (.5, .45)),
+             ('na-singer-black-capped-chickadee.webp', x0 + bw + gap, y0 + (th - sh_) / 2, sw, sw, (.5, .5)),
+             ('na-life-blue-jay.webp', x0 + bw + gap, y0 + (th - sh_) / 2 + sw + gap, sw, sw, (.44, .45))]
+    out = []
+    for img, x, y, w, h, (fx, fy) in tiles:
+        md = max(70 * k, w * .16)
+        out.append(f'<div style="position:absolute;left:{x:.0f}px;top:{y:.0f}px;width:{w:.0f}px;height:{h:.0f}px;border-radius:{36*k:.0f}px;'
+                   f'overflow:hidden;box-shadow:0 {24*k:.0f}px {60*k:.0f}px rgba(0,0,0,.30);background:linear-gradient(160deg,#9DB89A,#4E6B4A)">'
+                   f'<div style="position:absolute;inset:-{30*k:.0f}px;background:url(../../photos/na-bg-woodland.png) center/cover;filter:blur({14*k:.0f}px)"></div>'
+                   f'<img src="../../photos/{img}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{fx*100:.0f}% {fy*100:.0f}%">'
+                   f'<div style="position:absolute;right:{18*k:.0f}px;top:{18*k:.0f}px;width:{md:.0f}px;height:{md:.0f}px;border-radius:50%;'
+                   f'background:rgba(255,255,255,.92);padding:{md*.12:.0f}px;box-sizing:border-box;box-shadow:0 {4*k:.0f}px {12*k:.0f}px rgba(0,0,0,.25)">'
+                   f'{MEDAL_SVG}</div></div>')
+    return ''.join(out)
+
+
+ICON = os.path.expanduser('~/Developer/Sobremesa/SmartBirdID/smart_bird_id_ios/_orchestrator/brand/smartbirdid.png')
+GLYPH = {  # simple stand-ins for SF Symbols mic.fill / camera.fill / text.bubble.fill / plus
+    'sound': '<rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0" fill="none" stroke-width="2" stroke-linecap="round"/><path d="M12 17.5V21" stroke-width="2" stroke-linecap="round"/>',
+    'photo': '<path fill-rule="evenodd" d="M8.5 5l1.5-2h4l1.5 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM12 8.4a3.6 3.6 0 1 0 0 7.2a3.6 3.6 0 1 0 0-7.2z"/>',
+    'describe': '<path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M7 9h10M7 12.5h7" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>',
+    'add': '<path d="M12 5v14M5 12h14" fill="none" stroke-width="2.6" stroke-linecap="round"/>',
+}
+
+
+def identify_widget(key, c):
+    """Shot 10. The Identify widget (IdentifyWidgetViews.swift): header [icon] "Identify a bird" ... [+]; three equal tiles,
+    mic on pale mint (sbiGreen), camera on neutral, bubble on pale blue (sbiElectricBlue), one label style."""
+    W, H, m, k = c['W'], c['H'], c['m'], c['k']
+    t = shot_text.TEXT[LANG or 'en-US']; font = c['font'].replace('"', "'")   # inline style="..." needs single quotes
+    top = c['ht'] + 2 * c['hs'] * 1.1 + 60 * k; bottom = H - c['cb']
+    ww = min(W - 2 * m, (bottom - top) * 1.2); wh = ww / 2.14            # systemMedium proportions
+    cs = ww * .26                                                          # the two iOS 18 Controls below it
+    blk = wh + 90 * k + cs + 150 * k
+    x0 = (W - ww) / 2; y0 = top + (bottom - top - blk) / 2
+    u = ww / 338                                                          # 1 widget point
+    pad, gap = 16 * u, 10 * u
+    tw = (ww - 2 * pad - 2 * gap) / 3; th = wh - 2 * pad - 30 * u - 10 * u
+    def svg(name, col, size):
+        return (f'<svg viewBox="0 0 24 24" width="{size:.0f}" height="{size:.0f}" fill="{col}" stroke="{col}" stroke-width="0">'
+                f'{GLYPH[name]}</svg>')
+    tiles = ''
+    for i, (name, fill, col) in enumerate((('sound', 'rgba(12,169,72,.14)', '#0CA948'), ('photo', '#EEEEF2', '#1C1C1E'),
+                                           ('describe', 'rgba(10,132,255,.14)', '#0A84FF'))):
+        tiles += (f'<div style="position:absolute;left:{pad + i*(tw+gap):.0f}px;top:{pad + 40*u:.0f}px;width:{tw:.0f}px;height:{th:.0f}px;'
+                  f'border-radius:{16*u:.0f}px;background:{fill};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:{6*u:.0f}px">'
+                  f'{svg(name, col, 34*u)}<div style="font:600 {13.5*u:.1f}px {font};color:#1C1C1E;white-space:nowrap">{t["w_" + name]}</div></div>')
+    head = (f'<img src="file://{ICON}" style="position:absolute;left:{pad:.0f}px;top:{pad:.0f}px;width:{26*u:.0f}px;height:{26*u:.0f}px;border-radius:{6*u:.0f}px">'
+            f'<div style="position:absolute;left:{pad + 34*u:.0f}px;top:{pad:.0f}px;line-height:{26*u:.0f}px;font:700 {16*u:.1f}px {font};color:#1C1C1E;white-space:nowrap">{t["w_head"]}</div>'
+            f'<div style="position:absolute;right:{pad:.0f}px;top:{pad:.0f}px;width:{26*u:.0f}px;height:{26*u:.0f}px;border-radius:50%;background:#EEEEF2;'
+            f'display:flex;align-items:center;justify-content:center">{svg("add", "#1C1C1E", 16*u)}</div>')
+    ctl = ''
+    for i, (name, lab, col) in enumerate((('sound', t['c_sound'], '#0CA948'), ('photo', t['c_photo'], '#0A84FF'))):
+        cx = W / 2 + (i - .5) * (cs + ww * .22) - cs / 2; cy = y0 + wh + 90 * k
+        ctl += (f'<div style="position:absolute;left:{cx:.0f}px;top:{cy:.0f}px;width:{cs:.0f}px;height:{cs:.0f}px;border-radius:50%;'
+                f'background:rgba(255,255,255,.18);backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:center;'
+                f'box-shadow:0 {20*k:.0f}px {60*k:.0f}px rgba(0,0,0,.45)">{svg(name, "#fff", cs*.42)}</div>'
+                f'<div style="position:absolute;left:{cx - cs*.4:.0f}px;width:{cs*1.8:.0f}px;top:{cy + cs + 26*k:.0f}px;text-align:center;'
+                f'font:600 {44*k:.0f}px/1.15 {font};color:#fff">{lab}</div>')
+    return (f'<div style="position:absolute;left:{x0:.0f}px;top:{y0:.0f}px;width:{ww:.0f}px;height:{wh:.0f}px;border-radius:{22*u:.0f}px;'
+            f'background:#fff;box-shadow:0 {30*k:.0f}px {90*k:.0f}px rgba(0,0,0,.55)">{head}{tiles}</div>{ctl}')
 
 
 CORNERS = True
@@ -141,11 +225,19 @@ DARK_HEAD = True       # owner chose dark headlines on the light shots, 2026-12-
 DARK_INK, DARK_ACCENT = '#1C1C1E', '#0A72C2'   # near-black; a deeper brand blue that reads on cream
 BG_LIGHT = {2: ('#FFF0C4', '#F0BE62', (74, 44, 8), 1.08),
             3: ('#FFDCD0', '#F47E64', (82, 40, 18), 1.08),    # coral, echoes the icon's red-orange beak (owner 2026-12-03)
-            31: ('#FFDCD0', '#F47E64', (82, 40, 18), 1.08)}
+            31: ('#FFDCD0', '#F47E64', (82, 40, 18), 1.08),
+            4: ('#E4F6FF', '#4FBDF2', (0, 0, 0), 1.04),      # icon sky blue: the goldfinch's yellow pops
+            6: ('#FFF0C4', '#F0BE62', (0, 0, 0), 1.04),      # icon yellow: bluebird
+            7: ('#E4F6FF', '#4FBDF2', (0, 0, 0), 1.04),      # sky blue: waxwing
+            8: ('#FFDCD0', '#F47E64', (0, 0, 0), 1.0)}       # coral: catalog tiles
 BG_COLOR = {1: ('#3A78E8', '#0A1A55'),     # icon royal blue (owner 2026-12-03; was teal #5FB8B0 → #0D3F49)
             2: ('#F7D58C', '#A8611E'),     # golden morning: the black cap and grey wings stand out
             3: ('#FFD2AE', '#C9703F'),     # bright peach/amber: opposite the jay's blue, lighter than the branch
-            31: ('#FFD2AE', '#C9703F')}
+            31: ('#FFD2AE', '#C9703F'),
+            5: ('#3A78E8', '#0A1A55'),     # royal blue: hornero
+            9: ('#3A78E8', '#0A1A55'),     # royal blue: stickers
+            10: ('#3A3A3C', '#0B0B0D'),
+            4: ('#E4F6FF', '#4FBDF2'), 6: ('#FFF0C4', '#F0BE62'), 7: ('#E4F6FF', '#4FBDF2'), 8: ('#FFDCD0', '#F47E64')}   # light: BG_LIGHT wins    # icon black: the widget
 # ---------- frame ----------
 SHOTS = {
     1: dict(line1='Species. Sex. Age.', line2='Instantly.', bird=True, corners=True,
@@ -159,7 +251,12 @@ SHOTS = {
     31: dict(line1='Every bird. Free.', line2='No ads.', bird='na-life-blue-jay.webp', anchor=.44, head=(.45, .30),
              bscale={'appstore-iphone-6.9': 1.74, 'appstore-ipad-13': 2.30, 'play-phone': 1.97, 'play-tablet': 2.13, 'appstore-duo-inner': 1.95, 'appstore-duo-outer': 2.10},
              tint='sepia(.25) saturate(1.1) hue-rotate(-12deg) brightness(1.08)', glow=1.6),    # PPO test variant for shot 3
-    6: dict(line1='Earn XP.', line2='Level up.', free=lambda key, c: photo_pending(key, c, 'Eastern Bluebird'),
+    4: dict(line1='Every bird,', line2='up close.', free=lambda key, c: photo_pending(key, c, 'American Goldfinch')),
+    5: dict(line1="See who's", line2='around you.', free=lambda key, c: photo_pending(key, c, 'Rufous Hornero')),
+    7: dict(line1='Learn as', line2='you play.', free=lambda key, c: photo_pending(key, c, 'Cedar Waxwing')),
+    8: dict(line1="The community's", line2='best shots.', free=lambda key, c: catalog_tiles(key, c)),
+    10: dict(line1='Identify in', line2='one tap.', free=lambda key, c: identify_widget(key, c), nocard=True),
+    6: dict(line1='Level up', line2='every outing.', free=lambda key, c: photo_pending(key, c, 'Eastern Bluebird'),
             tint='sepia(.35) saturate(1.2) hue-rotate(-18deg) brightness(.95)'),                  # golden
     9: dict(line1='Collect', line2='every bird.', free=sticker_fan,
             tint='brightness(.62) saturate(.9)'),                                                  # deep forest
@@ -240,9 +337,10 @@ def page(n, key, c):
                      f'box-sizing:border-box;background:{("#F2F2F7", "#E3E3E8")[i]};border-radius:{60*k}px;'
                      f'box-shadow:0 {12*k}px {40*k}px rgba(0,0,0,.25);padding:{22*k}px {60*k-inset}px;'
                      f'font-weight:700;font-size:{44*k}px;color:rgba(60,60,67,{.85 - i*.15:.2f});white-space:nowrap">{nm}</div>')
-    body += f'<div class="card">{std_card(n, k, font)}</div>'
+    if not sh.get('nocard'):
+        body += f'<div class="card">{std_card(n, k, font)}</div>'
     if sh.get('free'):
-        body += sh['free'](key, c)
+        body += sh['free'](key, dict(c, light=BG_MODE == 'color' and LIGHT and n in BG_LIGHT))
     if sh.get('panel'):
         pw = W - 2 * m
         pad = round(48 * k)

@@ -371,3 +371,34 @@ Renders: `mockups/shot1/`, `shot2/`, `shot3/` (all four sizes); search view: `mo
 - **Test both XP tags (owner, 2026-12-03).** Production has two treatments again, differing only in shot 3: A = tinted tag
   (recommended), B = the app's filled XP chip. Both against the live screenshots. `render_production.py` renders shots 1–2
   once and copies them into B.
+
+## 17. Shots 4–10 built (owner "do all the screenshots", 2026-12-03)
+
+The export was cancelled (it never ran). Shots 4–10 now render in the shots 1–3 style, in en-US, es-MX, fr-CA and fr-FR, on
+iPhone, iPad, Duo inner and outer. Previews: `mockups/set-1-10/sheet-<lang>-<size>.png`. Words: `tools/shot_text.py` `MORE`
+(sources listed there). Supersedes §3's rows 4–10.
+
+| # | Headline (en-US) | Visual | Card / tag | Background |
+|---|---|---|---|---|
+| 4 | EVERY BIRD, / UP CLOSE. | American Goldfinch (**photo to buy**) | American Goldfinch / Sounds · Photos · Videos (the bird page's three buttons) | sky blue, light |
+| 5 | SEE WHO'S / AROUND YOU. | Rufous Hornero (**photo to buy**) | Rufous Hornero / Backyard birds near you (`garden.title`, free list) | royal blue |
+| 6 | LEVEL UP / EVERY OUTING. | Eastern Bluebird (**photo to buy**) | Level 12 / 650 XP to level 13 (DEMO) | yellow, light |
+| 7 | LEARN AS / YOU PLAY. | Cedar Waxwing (**photo to buy**) | Cedar Waxwing / Correct! (green) | sky blue, light |
+| 8 | THE COMMUNITY'S / BEST SHOTS. | 3 catalog tiles (our cardinal, chickadee, jay) with the gold medal icon | From the community / Medal | coral, light |
+| 9 | COLLECT / EVERY BIRD. | sticker fan: Baltimore Oriole, Painted Bunting, House Finch (finch replaces the goldfinch, shot 4's bird) | Painted Bunting / Collected | royal blue |
+| 10 | IDENTIFY IN / ONE TAP. | the Identify widget (Sound / Photo / Describe, +) and the two iOS 18 controls (Sound ID, Photo ID); no card | — | icon black |
+
+- **Shot 5 is not the Nearby tab:** that tab is the community feed (members' posts). It's the free "Backyard birds near you"
+  list (NA English rewrites "garden" to "backyard"; es/fr say "jardín"/"jardin").
+- **Shot 10 replaces "Dark mode"** (it would have reused the Blue Jay). The headline is the widget card's own line, "Identify
+  birds in one tap" (`identify.widgetCard.title`). "Identify from your Home Screen" shrank every headline by 10%.
+- **Export:** `render_production.py` now has all 10; `PENDING = {4, 5, 6, 7}` are skipped until their photos are in `photos/`.
+- **Flags to settle before upload:**
+  - Profile v3 (levels and XP) is behind `profile_v3_enabled_ios`, **default OFF**. Shot 3's "+100 XP" tag and shot 6 are true
+    only if it's on for everyone in 5.10.0.
+    **Owner, 2026-12-03: on for everyone in 5.10.0.** So shots 3 and 6 stand. Someone must still turn it on (Remote Config or the
+    default) before 5.10.0 goes live; the orchestrator owns that.
+  - Shot 8 needs the catalog (`feature/n5-bird-catalog`) in 5.10.0; otherwise drop it.
+  - Shot 5's Rufous Hornero is an Argentine bird on the NA store; a US backyard bird is the alternative.
+- **Previews:** `tools/render_preview_sheets.py <lang> <size>` remakes any sheet in `mockups/set-1-10/` (2026-12-04; works on
+  the MacBook Pro too).

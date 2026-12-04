@@ -4,3 +4,4 @@ history/
 store-listings/raw/screens/
 store-listings/photos/
 store-listings/production/**/*.png
+store-listings/mockups/set-1-10/*.png   # preview sheets contain the licensed photos; rebuild with tools/render_preview_sheets.py

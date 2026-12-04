@@ -54,3 +54,12 @@ The orchestrator repo is **7 commits ahead of origin**, all Store's, from `5366d
   - shot 3 "+100 XP · New species".
 - **Test:** A (tinted XP tag) and B (filled XP badge) against the live screenshots, after 5.10.0 is live. XP ships in 5.10.0.
 - **Store's machine:** the Mac Studio, until the export is verified.
+
+## 5. Added after: owner decision on levels and XP (2026-12-03)
+
+- Profile v3 (levels, XP) is behind `profile_v3_enabled_ios`, which defaults **OFF** in the iOS code (`ProfileV3.swift:18-19`).
+- **Owner: on for everyone in 5.10.0.** Screenshot 3 ("+100 XP · New species") and the new screenshot 6 (level card) depend on it.
+- Please make sure it's actually switched on (Remote Config, or the default in code) before 5.10.0 is live, and check Android's
+  equivalent if Play gets the same screenshots.
+- Also new since this letter: Store built screenshots 4–10 (`store-listings/screenshots-plan.md` §17). Shot 8 needs the catalog
+  (`feature/n5-bird-catalog`) in 5.10.0.

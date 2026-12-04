@@ -67,3 +67,61 @@ def cards(lang):
 def stack(lang):
     t = TEXT[lang]
     return [t['chickadee'], t['cardinal']]
+
+
+# ---------- Shots 4-10 (Store, 2026-12-03, owner "do all the screenshots") ----------
+# Sources (iOS origin/main 0b50a51 unless noted):
+# - Bird names: smartbirdid.sqlite3 Species (the DB's backtick apostrophes written as ’).
+# - 4 tag: L.strings sounds / images / videos, the bird page's three buttons (BirdViewController.swift:668-691).
+# - 5 tag: garden.title; NA English is rewritten "garden" -> "backyard" at build (r744 edition words); es/fr are not.
+#   A free list, "Most common near you first" (GardenBirdsView.swift). NOT the Nearby tab (that's members' posts).
+# - 6: profileV3.level + profileV3.xpToNext. Level 12 / 650 XP = DEMO (L13 = 3,750 XP, ProfileV3Rules.swift:194-201).
+#   Profile v3 is behind profile_v3_enabled_ios (default OFF).
+# - 7 tag: photoQuiz.question.feedback.correct.
+# - 8: catalog.section.community + catalog.level.medal (feature/n5-bird-catalog only).
+# - 9: stickers.scope.collected.
+# - 10 controls: identify.widget.control.title / appShortcut.photo.title (IdentifyWidget.swift:73,90), iOS 18.
+# - 10: identify.widget.* (SmartBirdID-Widget/Shared/IdentifyWidgetViews.swift:46-53), all editions.
+MORE = {
+    'en-US': {4: ('Every bird,', 'up close.'), 5: ("See who's", 'around you.'), 6: ('Level up', 'every outing.'),
+              7: ('Learn as', 'you play.'), 8: ("The community's", 'best shots.'), 9: ('Collect', 'every bird.'),
+              10: ('Identify in', 'one tap.'),
+              'goldfinch': 'American Goldfinch', 'hornero': 'Rufous Hornero', 'bluebird': 'Eastern Bluebird',
+              'waxwing': 'Cedar Waxwing', 'bunting': 'Painted Bunting', 'oriole': 'Baltimore Oriole',
+              'finch': 'House Finch', 'c_sound': 'Sound ID', 'c_photo': 'Photo ID',
+              'media': 'Sounds · Photos · Videos', 'garden': 'Backyard birds near you', 'level': 'Level 12',
+              'xpnext': '650 XP to level 13', 'correct': 'Correct!', 'community': 'From the community', 'medal': 'Medal',
+              'collected': 'Collected', 'w_head': 'Identify a bird', 'w_sound': 'Sound', 'w_photo': 'Photo',
+              'w_describe': 'Describe'},
+    'es-MX': {4: ('Cada ave,', 'de cerca.'), 5: ('Descubre quién', 'anda cerca.'), 6: ('Sube de nivel', 'en cada salida.'),
+              7: ('Aprende', 'jugando.'), 8: ('Lo mejor', 'de la comunidad.'), 9: ('Colecciona', 'cada ave.'),
+              10: ('Identifica', 'en un toque.'),
+              'goldfinch': 'Jilguerito Canario', 'hornero': 'Hornero Común', 'bluebird': 'Azulejo Garganta Canela',
+              'waxwing': 'Chinito', 'bunting': 'Colorín Sietecolores', 'oriole': 'Calandria de Baltimore',
+              'finch': 'Pinzón Mexicano', 'c_sound': 'Identificación por sonido', 'c_photo': 'Identificación por foto',
+              'media': 'Sonidos · Fotos · Videos', 'garden': 'Aves de jardín cerca de ti', 'level': 'Nivel 12',
+              'xpnext': '650 XP para el nivel 13', 'correct': '¡Correcto!', 'community': 'De la comunidad', 'medal': 'Medalla',
+              'collected': 'Coleccionados', 'w_head': 'Identificar un ave', 'w_sound': 'Sonido', 'w_photo': 'Foto',
+              'w_describe': 'Describir'},
+    'fr-CA': {4: ('Chaque oiseau,', 'de près.'), 5: ('Voyez qui', 'vit près de vous.'), 6: ('Progressez', 'à chaque sortie.'),
+              7: ('Apprenez', 'en jouant.'), 8: ('Le meilleur', 'de la communauté.'), 9: ('Collectionnez', 'chaque oiseau.'),
+              10: ('Identifiez', 'en un geste.'),
+              'goldfinch': 'Chardonneret jaune', 'hornero': 'Fournier roux', 'bluebird': 'Merlebleu de l’Est',
+              'waxwing': 'Jaseur d’Amérique', 'bunting': 'Passerin nonpareil', 'oriole': 'Oriole de Baltimore',
+              'finch': 'Roselin familier', 'c_sound': 'Identification sonore', 'c_photo': 'Identification photo',
+              'media': 'Sons · Photos · Vidéos', 'garden': 'Oiseaux du jardin près de chez vous', 'level': 'Niveau 12',
+              'xpnext': '650 XP avant le niveau 13', 'correct': 'Bonne réponse !', 'community': 'De la communauté',
+              'medal': 'Médaille', 'collected': 'Collectés', 'w_head': 'Identifier un oiseau', 'w_sound': 'Son',
+              'w_photo': 'Photo', 'w_describe': 'Décrire'},
+}
+MORE['fr-FR'] = dict(MORE['fr-CA'])
+for _l, _d in MORE.items():
+    TEXT[_l].update(_d)
+
+
+def cards_all(lang):
+    t = TEXT[lang]
+    c = cards(lang)
+    c.update({4: (t['goldfinch'], t['media']), 5: (t['hornero'], t['garden']), 6: (t['level'], t['xpnext']),
+              7: (t['waxwing'], t['correct']), 8: (t['community'], t['medal']), 9: (t['bunting'], t['collected'])})
+    return c

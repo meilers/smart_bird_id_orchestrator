@@ -49,13 +49,14 @@ The live policy (read again today) is one policy for every edition. Details and 
 
 ## 4. Screenshots (owner-driven, since letter c)
 
-`production/appstore-na/` is now one set of 3 shots, no A/B: the "Every bird. Free. / No ads." variant was dropped.
+`production/appstore-na/` is now 3 shots in two test treatments that differ only in shot 3's XP tag (A tinted, recommended; B
+the app's filled XP badge). The "Every bird. Free. / No ads." variant was dropped.
 - **Look:** backgrounds in the icon's colours (royal blue, yellow, coral); dark headlines on shots 2 and 3; bigger tags.
 - **Shot 2 tag:** "Fee-bee song", the app's sound-type pill. "High confidence" was dropped: Sound ID shows no confidence word.
-- **Shot 3 tag:** the app's XP badge, "+100 XP · New species".
+- **Shot 3 tag:** the app's XP line, "+100 XP · New species", as a tinted tag like the other cards (a filled badge looked like a button).
   - **So the screenshots go live only with 5.10.0 or later.**
-- **Plan:** a store test (1 treatment vs the live screenshots) after 5.10.0 is live.
-- **Export:** 60 PNGs, re-exported when the heavy lock frees.
+- **Plan:** a store test (A and B vs the live screenshots) after 5.10.0 is live.
+- **Export:** 120 PNGs (2 × 60), re-exported when the heavy lock frees.
 
 ## 5. Files to commit (orchestrator repo), adding to letter c's list
 

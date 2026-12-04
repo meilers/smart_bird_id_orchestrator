@@ -65,7 +65,7 @@ CARDS = {  # shot: (name, tag, tag colour). Facts only: no buttons anywhere (own
 }
 
 
-XP_FILLED = True       # shot 3 XP tag drawn as the app's filled gradient chip
+XP_FILLED = False      # owner chose the tinted tag (same style as cards 1 and 2), 2026-12-03; True = the app's filled XP chip
 TAG_PX = 64            # card tag size at k=1; was 46, owner "bigger tags" 2026-12-03
 
 

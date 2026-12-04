@@ -2,14 +2,20 @@
 
 Store, 2026-12-03. Made with `tools/render_production.py`; words in `tools/shot_text.py`. **You upload; Store never signs in.**
 
-The "Every bird. Free. / No ads." variant was dropped (owner, 2026-12-03). There is now one set: 01 Photo ID, 02 Sound ID,
-03 Life list.
+Shots: 01 Photo ID, 02 Sound ID, 03 Life list. Two versions for the test; they differ only in shot 3's XP tag:
+
+| Folder | Shot 3's "+100 XP · New species" | Role |
+|---|---|---|
+| `treatment-A-xp-tinted/` | light tinted tag, like the other cards | Treatment A (recommended) |
+| `treatment-B-xp-filled/` | the app's filled green→blue XP badge | Treatment B |
+
+(The "Every bird. Free. / No ads." variant was dropped, owner 2026-12-03.)
 
 ## What's here
 
-- `<language>/<device>/01-photo-id.png`, `02-sound-id.png`, `03-life-list.png`
+- `<treatment>/<language>/<device>/01-photo-id.png`, `02-sound-id.png`, `03-life-list.png`
 - **Languages:** `en-US`, `es-MX`, `fr-CA`, `fr-FR`.
-- `_check/contact-sheet.png`: for checking only, **don't upload**.
+- `_check/contact-sheet-A.png`, `contact-sheet-B.png`: for checking only, **don't upload**.
 
 | Device folder | App Store Connect tab | Upload |
 |---|---|---|
@@ -24,17 +30,17 @@ The "Every bird. Free. / No ads." variant was dropped (owner, 2026-12-03). There
 
 ## How to use them
 
-**Recommended: a Product Page Optimization test with one treatment** (this set) against the screenshots live today. It tells you
-whether the new set brings more downloads before it replaces the old one.
+**A Product Page Optimization test with two treatments** (A and B) against the screenshots live today. It tells you whether the
+new set brings more downloads than the old one, and which XP tag converts better.
 
 1. **Product Page Optimization → Create test.**
-   - Name: "Screenshots 2026-12 new set".
-   - Treatments: **1**.
+   - Name: "Screenshots 2026-12 new set, XP tag".
+   - Treatments: **2** (A and B). Traffic split evenly, unless you prefer otherwise.
    - Localizations: **English (U.S.), Spanish (Mexico), French (Canada)**, the live NA ones today.
-2. **For each localization,** upload the three files (in order 01, 02, 03) from that language's folders into the tabs above.
+2. **For each treatment and each localization,** upload the three files (in order 01, 02, 03) from that folder into the tabs above.
 3. **Submit the test for review.** Treatments go through App Review, and the test starts once they're approved.
 
-**Or skip the test** and put the set straight on the product page with the next version (5.10.0).
+**Or skip the test** and put treatment A straight on the product page with the next version (5.10.0).
 
 - **`fr-FR`** is new with 5.10.0 (`console-steps.md` §1): upload it with that version, not to a test.
 
@@ -42,7 +48,7 @@ whether the new set brings more downloads before it replaces the old one.
 
 - **The photos are licensed.** The cardinal, chickadee and Blue Jay must be real photos under a standard commercial licence (not
   editorial-only, not AI). They're the only stock in these images.
-- **XP arrives with 5.10.0.** Shot 3 shows the XP badge, so these screenshots must go live with 5.10.0 or later, never while
+- **XP arrives with 5.10.0.** Shot 3 shows XP, so these screenshots must go live with 5.10.0 or later, never while
   5.9.0 is the live version.
 - **The 5.10.0 release (planned around Dec 8)** may interact with a running test. Store hasn't checked Apple's current rule on
   whether submitting or releasing a new version stops a test. Check App Store Connect Help ("Product page optimization") first,

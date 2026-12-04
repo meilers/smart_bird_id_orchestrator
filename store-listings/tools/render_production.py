@@ -1,13 +1,14 @@
-"""Production App Store screenshots for Smart Bird ID NA (shots 1-3).
+"""Production App Store screenshots for Smart Bird ID NA (shots 1-3), two test treatments.
 
 Usage: python3 tools/render_production.py
 Output: production/appstore-na/
-  <locale>/<device>/01-photo-id.png, 02-sound-id.png, 03-life-list.png
-  _check/contact-sheet.png   (not for upload)
+  treatment-A-xp-tinted/<locale>/<device>/01-photo-id.png, 02-sound-id.png, 03-life-list.png
+  treatment-B-xp-filled/<locale>/<device>/...   same shots 1-2; shot 3's XP tag as the app's filled chip
+  _check/contact-sheet-A.png, contact-sheet-B.png   (not for upload)
 Devices (Apple spec read 2026-12-03): iPhone 6.3" 1206x2622 = REQUIRED (Dynamic Island, medium); iPhone 6.9" 1320x2868 =
 optional (large); iPad 13" 2064x2752 = required. iPhone Duo inner 2007x2853 + outer 1398x2034 (badge "made for iPhone Duo").
 Every file: exact size, RGB (no alpha), PNG.
-The "Every bird. Free. / No ads." variant (shot 31) was dropped by the owner on 2026-12-03; it stays in render_shots.py only.
+History: the "Every bird. Free. / No ads." variant (shot 31) was dropped by the owner on 2026-12-03.
 """
 import os, shutil
 from PIL import Image
@@ -19,12 +20,22 @@ DEVICES = {'appstore-iphone-6.9': 'iphone-6.9in-1320x2868', 'appstore-ipad-13': 
            'appstore-duo-inner': 'iphone-duo-inner-2007x2853', 'appstore-duo-outer': 'iphone-duo-outer-1398x2034'}
 SMALL = 'iphone-6.3in-1206x2622'
 NAMES = {1: '01-photo-id', 2: '02-sound-id', 3: '03-life-list'}
+TREATMENTS = {'treatment-A-xp-tinted': False, 'treatment-B-xp-filled': True}   # value = R.XP_FILLED for shot 3
 OUT = os.path.join(R.ROOT, 'production', 'appstore-na')
 
 
+def save(png, key, dev):
+    im = Image.open(png).convert('RGB')                                  # App Store rejects images with alpha
+    assert im.size == (R.SIZES[key]['W'], R.SIZES[key]['H']), (png, im.size)
+    im.save(png, optimize=True)
+    if key == 'appstore-iphone-6.9':                                     # Apple's REQUIRED iPhone size (Dynamic Island, medium)
+        small = png.replace(dev, SMALL); os.makedirs(os.path.dirname(small), exist_ok=True)
+        im.resize((1206, 2622), Image.LANCZOS).save(small, optimize=True)
+
+
 def main():
-    # clear only what this script makes (and the old A/B folders); README.md stays
-    for d in LANGS + ['_check', '_renders', 'treatment-A-life-list', 'treatment-B-free']:
+    # clear only what this script makes (and older layouts); README.md stays
+    for d in list(TREATMENTS) + LANGS + ['_check', '_renders', 'treatment-A-life-list', 'treatment-B-free']:
         shutil.rmtree(os.path.join(OUT, d), ignore_errors=True)
     report = []
     for lang in LANGS:
@@ -32,33 +43,39 @@ def main():
         for key, dev in DEVICES.items():
             R.HS_SCALE.clear()
             R.HS_SCALE[key] = min(R.measure(n, key) for n in NAMES)      # one headline size across the language's shots
-            for n in NAMES:
-                png = os.path.join(OUT, lang, dev, f'{NAMES[n]}.png')
-                R.render(n, key, png)
-                im = Image.open(png).convert('RGB')                      # App Store rejects images with alpha
-                assert im.size == (R.SIZES[key]['W'], R.SIZES[key]['H']), (png, im.size)
-                im.save(png, optimize=True)
-                if key == 'appstore-iphone-6.9':                         # Apple's REQUIRED iPhone size (Dynamic Island, medium)
-                    small = png.replace(dev, SMALL); os.makedirs(os.path.dirname(small), exist_ok=True)
-                    im.resize((1206, 2622), Image.LANCZOS).save(small, optimize=True)
+            for t, filled in TREATMENTS.items():
+                R.XP_FILLED = filled
+                for n in NAMES:
+                    png = os.path.join(OUT, t, lang, dev, f'{NAMES[n]}.png')
+                    first = os.path.join(OUT, list(TREATMENTS)[0], lang, dev, f'{NAMES[n]}.png')
+                    if n != 3 and t != list(TREATMENTS)[0]:              # shots 1-2 are identical: copy, don't re-render
+                        os.makedirs(os.path.dirname(png), exist_ok=True); shutil.copy(first, png)
+                        if key == 'appstore-iphone-6.9':
+                            s = png.replace(dev, SMALL); os.makedirs(os.path.dirname(s), exist_ok=True)
+                            shutil.copy(first.replace(dev, SMALL), s)
+                        continue
+                    R.render(n, key, png)
+                    save(png, key, dev)
             report.append(f'{lang:6} {dev:28} headline scale {R.HS_SCALE[key]:.3f}')
-    # contact sheet for checking: rows = languages; iPhone 6.3, iPad, Duo inner, Duo outer
+    R.XP_FILLED = False
+    # contact sheets for checking: rows = languages; iPhone 6.3, iPad, Duo inner, Duo outer
     chk = os.path.join(OUT, '_check'); os.makedirs(chk, exist_ok=True)
-    rows = []
-    for lang in LANGS:
-        tiles = []
-        for dev in [SMALL, DEVICES['appstore-ipad-13'], DEVICES['appstore-duo-inner'], DEVICES['appstore-duo-outer']]:
-            for n in NAMES:
-                im = Image.open(os.path.join(OUT, lang, dev, f'{NAMES[n]}.png'))
-                tiles.append(im.resize((round(im.width * 700 / im.height), 700)))
-        row = Image.new('RGB', (sum(x.width for x in tiles) + 20 * len(tiles), 720), 'white'); x = 0
-        for tl in tiles:
-            row.paste(tl, (x, 10)); x += tl.width + 20
-        rows.append(row)
-    sheet = Image.new('RGB', (max(r.width for r in rows), 720 * len(rows)), 'white')
-    for i, r in enumerate(rows):
-        sheet.paste(r, (0, 720 * i))
-    sheet.save(os.path.join(chk, 'contact-sheet.png'))
+    for t in TREATMENTS:
+        rows = []
+        for lang in LANGS:
+            tiles = []
+            for dev in [SMALL, DEVICES['appstore-ipad-13'], DEVICES['appstore-duo-inner'], DEVICES['appstore-duo-outer']]:
+                for n in NAMES:
+                    im = Image.open(os.path.join(OUT, t, lang, dev, f'{NAMES[n]}.png'))
+                    tiles.append(im.resize((round(im.width * 700 / im.height), 700)))
+            row = Image.new('RGB', (sum(x.width for x in tiles) + 20 * len(tiles), 720), 'white'); x = 0
+            for tl in tiles:
+                row.paste(tl, (x, 10)); x += tl.width + 20
+            rows.append(row)
+        sheet = Image.new('RGB', (max(r.width for r in rows), 720 * len(rows)), 'white')
+        for i, r in enumerate(rows):
+            sheet.paste(r, (0, 720 * i))
+        sheet.save(os.path.join(chk, f'contact-sheet-{t.split("-")[1]}.png'))
     print('\n'.join(report))
 
 

@@ -365,3 +365,9 @@ Renders: `mockups/shot1/`, `shot2/`, `shot3/` (all four sizes); search view: `mo
   "Nouvelle espèce"); 100 = `ProfileV3Rules.xpNewSpecies`. Style: the app's XP chip, a green→blue gradient capsule with white
   text (`PV3Tier.flight`, ProfileV3Delight.swift). The green check after the name stays. **XP ships in 5.10.0: these
   screenshots go live with 5.10.0 or later, never on 5.9.0.** Mock: `mockups/shot3-lifelist-vs-xp.png`.
+- **Shot 3 XP tag tinted, not filled (owner, 2026-12-03).** The filled green→blue chip looked like a button and broke the card
+  system. Now the usual tinted tag in blue, "+100 XP · New species" (`XP_FILLED = False`), like "Adult male" on shot 1. Mock:
+  `mockups/shot3-xp-filled-vs-tinted.png`.
+- **Test both XP tags (owner, 2026-12-03).** Production has two treatments again, differing only in shot 3: A = tinted tag
+  (recommended), B = the app's filled XP chip. Both against the live screenshots. `render_production.py` renders shots 1–2
+  once and copies them into B.

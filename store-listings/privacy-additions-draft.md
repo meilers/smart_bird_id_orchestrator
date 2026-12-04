@@ -152,7 +152,7 @@ The live policy (smartbirdid.com/privacy/, effective October 30, 2026, read agai
 
 | Section | What's wrong | New text |
 |---|---|---|
-| **§10 International Users** | Names Canada only. Each edition stores data in its own place, and some processing happens elsewhere. | "Where your information is stored depends on your edition of the app: the North America edition stores it in the United States, the UK & Europe edition in the European Union, and the Australia edition in Australia. Some processing happens elsewhere: photo identification sends the photo and an approximate location to Google and OpenAI (see section 6); the Australia edition's background tasks run in Hong Kong; and sign-in, notifications and server logs use Google services that aren't tied to one country. We and our service providers may also process information in Canada and other countries where we operate, which may have different data protection laws from yours. When you create an account or start a backup, we ask you to agree to this." |
+| **§10 International Users** | Names Canada only. Each edition stores data in its own place, and some processing happens elsewhere. | "Where your information is stored depends on your edition of the app: the North America edition stores it in the United States, the UK & Europe edition in the European Union, and the Australia edition in Australia. Some processing happens elsewhere: photo identification sends the photo and an approximate location to Google and OpenAI (see section 6); in the Australia edition, notifications, the checks that remove exact locations from posts, account deletion and some requests from the app (such as signing in and older photo identification) are handled in Hong Kong; and sign-in, notifications and server logs use Google services that aren't tied to one country. We and our service providers may also process information in Canada and other countries where we operate, which may have different data protection laws from yours. When you create an account or start a backup, we ask you to agree to this." |
 | **§6 AI Features** | "rounded to about 11 km" is true north–south only. 0.1° is about 8 km east–west at 45° and about 5.5 km at 60° (most of the UK and Europe edition). Old iOS (5.1.6 and earlier) sends a town, state and country instead of coordinates. | Replace with: "…an approximate location, rounded to about a tenth of a degree (about 11 km north to south, and less east to west). Older versions of the app send the nearest town or region instead." |
 | **§7 Data Retention** | Says nothing about server logs. Cloud: logs carry account ids (never photos or coordinates). How long they're kept is owner read 3. | Once read 3 is done: "Our server logs may include your account ID, but not your photos or locations. They are kept for [N] days." |
 
@@ -164,3 +164,40 @@ The live policy (smartbirdid.com/privacy/, effective October 30, 2026, read agai
 - **iOS:** the EU and AU editions need the same sheet in their 19 locales; only en, es and fr are written here.
 - **Owner reads 1–3** (Cloud r765): which Photo ID providers are live per project (the orchestrator says both), backups and
   point-in-time recovery, log bucket locations and retention.
+
+### 4d. N9 sign-up line, UK & Europe and Australia editions (Store, 2026-12-04)
+
+NA's line ("…your account and the birds you save… are stored in the United States") is wrong in EU and AU: there the Journal
+(Firestore and Storage) is stored in the EU or in Australia (Sydney, `australia-southeast1`), and only sign-in (Firebase
+Authentication) is in the US (Cloud r765 `b9fd934`, owner's `describe` 2026-12-03). So "your account" comes out and sign-in
+gets its own clause.
+
+- **UK & Europe:** "By continuing, you agree that the birds you save, with their photos, sounds and places, are stored in the
+  European Union, and that sign-in is handled in the United States."
+- **Australia:** "…are stored in Australia, and that sign-in is handled in the United States." It says "Australia", not
+  "Sydney", to match the backup sheet ("Your backup is stored in Australia.").
+- **Every language:** `translations/n9-signup-consent-eu-au.json`.
+  - **iOS:** 19 locales, new keys `consent.signup.line.eu` and `consent.signup.line.au`, beside `consent.pro.body2.eu` / `.au`.
+  - **Android:** `us_storage_consent` overridden in `src/eu/res/values{,-es,-fr}/` and `src/au/res/values{,-es,-fr}/`, as
+    `strings_backup_place.xml` already is. Android es keeps its NA wording "guardas"; iOS es keeps "guardes".
+- AI-written (Claude), for the owner's approval. NA is unchanged.
+
+### 4e. Australia: Hong Kong processing vs the live policy (Store, 2026-12-04)
+
+**Checked:** smartbirdid.com/privacy/ (effective October 30, 2026), read 2026-12-04.
+- **Not covered by name.** §10 says only: processed and stored "in Canada and other countries where we or our service
+  providers operate". It names no edition, no Australia, no Hong Kong. §4 and §5 name service providers, not places.
+- **What runs in Hong Kong** (Cloud `_orchestrator/cloud-2026-12-04-report.md` §2, from the -8 code):
+  - only there: 14 push/featured triggers, 6 location and private-field guards (they see a post's exact location before
+    stripping it), `continueAccountDeletion` and its queue;
+  - also there (both regions): `createToken`, `registerSignInKey`, `identifyBirdWithGemini`, `deleteAccount`.
+- **January does not end it.** Cloud's option B moves the 21 background functions to Sydney, but keeps the 4 app-called
+  functions in both regions, because installed apps call the Hong Kong URLs. So the policy line has no end date.
+- **Line** (in §10, in §4c's text above):
+  > In the Australia edition, notifications, the checks that remove exact locations from posts, account deletion and some
+  > requests from the app (such as signing in and older photo identification) are handled in Hong Kong.
+- **After the January move**, shorten it to: "In the Australia edition, some requests from the app (such as signing in, account
+  deletion and older photo identification) are handled in Hong Kong."
+- Not legal advice. Australia's privacy rules expect the countries of likely overseas disclosure to be named where practicable;
+  counsel decides.
+

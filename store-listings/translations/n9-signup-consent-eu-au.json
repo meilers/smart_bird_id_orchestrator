@@ -1,0 +1,59 @@
+{
+ "_about": "N9 sign-up consent line for the UK & Europe (eu) and Australia (au) editions. Store, 2026-12-04, AI-written (Claude), for the owner's approval. Facts: Cloud r765 b9fd934 via Store letter d (Journal: Firestore eur3 + Storage EU / Firestore + Storage australia-southeast1; Firebase Authentication in the US). NA keeps consent.us.signup.line / us_storage_consent unchanged.",
+ "ios_LocalizableNew": {
+  "consent.signup.line.eu": {
+   "cs": "Pokračováním souhlasíte s tím, že ptáci, které uložíte, včetně jejich fotek, zvuků a míst, budou uloženi v Evropské unii a že přihlašování probíhá ve Spojených státech.",
+   "de": "Wenn du fortfährst, stimmst du zu, dass die Vögel, die du speicherst, mit ihren Fotos, Tonaufnahmen und Orten in der Europäischen Union gespeichert werden und die Anmeldung in den USA abgewickelt wird.",
+   "en": "By continuing, you agree that the birds you save, with their photos, sounds and places, are stored in the European Union, and that sign-in is handled in the United States.",
+   "en-AU": "By continuing, you agree that the birds you save, with their photos, sounds and places, are stored in the European Union, and that sign-in is handled in the United States.",
+   "en-GB": "By continuing, you agree that the birds you save, with their photos, sounds and places, are stored in the European Union, and that sign-in is handled in the United States.",
+   "en-IN": "By continuing, you agree that the birds you save, with their photos, sounds and places, are stored in the European Union, and that sign-in is handled in the United States.",
+   "es": "Al continuar, aceptas que las aves que guardes, con sus fotos, sonidos y lugares, se almacenen en la Unión Europea y que el inicio de sesión se gestione en Estados Unidos.",
+   "es-419": "Al continuar, aceptas que las aves que guardes, con sus fotos, sonidos y lugares, se almacenen en la Unión Europea y que el inicio de sesión se gestione en Estados Unidos.",
+   "es-US": "Al continuar, aceptas que las aves que guardes, con sus fotos, sonidos y lugares, se almacenen en la Unión Europea y que el inicio de sesión se gestione en Estados Unidos.",
+   "fr": "En continuant, vous acceptez que les oiseaux que vous enregistrez, avec leurs photos, sons et lieux, soient stockés dans l’Union européenne, et que la connexion soit gérée aux États-Unis.",
+   "fr-CA": "En continuant, vous acceptez que les oiseaux que vous enregistrez, avec leurs photos, sons et lieux, soient stockés dans l’Union européenne, et que la connexion soit gérée aux États-Unis.",
+   "it": "Continuando, accetti che gli uccelli che salvi, con le loro foto, i suoni e i luoghi, siano conservati nell’Unione europea e che l’accesso sia gestito negli Stati Uniti.",
+   "nb": "Ved å fortsette godtar du at fuglene du lagrer, med bilder, lyder og steder, lagres i EU, og at innloggingen håndteres i USA.",
+   "nl": "Door verder te gaan, ga je ermee akkoord dat de vogels die je opslaat, met hun foto's, geluiden en plaatsen, in de Europese Unie worden opgeslagen en dat het inloggen in de Verenigde Staten wordt afgehandeld.",
+   "pl": "Kontynuując, zgadzasz się, aby zapisane przez Ciebie ptaki wraz z ich zdjęciami, dźwiękami i miejscami były przechowywane w Unii Europejskiej, a logowanie było obsługiwane w Stanach Zjednoczonych.",
+   "pt-BR": "Ao continuar, você concorda que as aves que você salvar, com suas fotos, sons e locais, sejam armazenadas na União Europeia e que o login seja processado nos Estados Unidos.",
+   "pt-PT": "Ao continuar, aceita que as aves que guardar, com as respetivas fotografias, sons e locais, sejam armazenadas na União Europeia e que o início de sessão seja gerido nos Estados Unidos.",
+   "sv": "Genom att fortsätta godkänner du att fåglarna du sparar, med deras foton, ljud och platser, lagras i EU och att inloggningen hanteras i USA.",
+   "zh-Hans": "继续即表示你同意：你保存的鸟类记录（包括照片、声音和地点）将存储在欧盟，登录则在美国处理。"
+  },
+  "consent.signup.line.au": {
+   "cs": "Pokračováním souhlasíte s tím, že ptáci, které uložíte, včetně jejich fotek, zvuků a míst, budou uloženi v Austrálii a že přihlašování probíhá ve Spojených státech.",
+   "de": "Wenn du fortfährst, stimmst du zu, dass die Vögel, die du speicherst, mit ihren Fotos, Tonaufnahmen und Orten in Australien gespeichert werden und die Anmeldung in den USA abgewickelt wird.",
+   "en": "By continuing, you agree that the birds you save, with their photos, sounds and places, are stored in Australia, and that sign-in is handled in the United States.",
+   "en-AU": "By continuing, you agree that the birds you save, with their photos, sounds and places, are stored in Australia, and that sign-in is handled in the United States.",
+   "en-GB": "By continuing, you agree that the birds you save, with their photos, sounds and places, are stored in Australia, and that sign-in is handled in the United States.",
+   "en-IN": "By continuing, you agree that the birds you save, with their photos, sounds and places, are stored in Australia, and that sign-in is handled in the United States.",
+   "es": "Al continuar, aceptas que las aves que guardes, con sus fotos, sonidos y lugares, se almacenen en Australia y que el inicio de sesión se gestione en Estados Unidos.",
+   "es-419": "Al continuar, aceptas que las aves que guardes, con sus fotos, sonidos y lugares, se almacenen en Australia y que el inicio de sesión se gestione en Estados Unidos.",
+   "es-US": "Al continuar, aceptas que las aves que guardes, con sus fotos, sonidos y lugares, se almacenen en Australia y que el inicio de sesión se gestione en Estados Unidos.",
+   "fr": "En continuant, vous acceptez que les oiseaux que vous enregistrez, avec leurs photos, sons et lieux, soient stockés en Australie, et que la connexion soit gérée aux États-Unis.",
+   "fr-CA": "En continuant, vous acceptez que les oiseaux que vous enregistrez, avec leurs photos, sons et lieux, soient stockés en Australie, et que la connexion soit gérée aux États-Unis.",
+   "it": "Continuando, accetti che gli uccelli che salvi, con le loro foto, i suoni e i luoghi, siano conservati in Australia e che l’accesso sia gestito negli Stati Uniti.",
+   "nb": "Ved å fortsette godtar du at fuglene du lagrer, med bilder, lyder og steder, lagres i Australia, og at innloggingen håndteres i USA.",
+   "nl": "Door verder te gaan, ga je ermee akkoord dat de vogels die je opslaat, met hun foto's, geluiden en plaatsen, in Australië worden opgeslagen en dat het inloggen in de Verenigde Staten wordt afgehandeld.",
+   "pl": "Kontynuując, zgadzasz się, aby zapisane przez Ciebie ptaki wraz z ich zdjęciami, dźwiękami i miejscami były przechowywane w Australii, a logowanie było obsługiwane w Stanach Zjednoczonych.",
+   "pt-BR": "Ao continuar, você concorda que as aves que você salvar, com suas fotos, sons e locais, sejam armazenadas na Austrália e que o login seja processado nos Estados Unidos.",
+   "pt-PT": "Ao continuar, aceita que as aves que guardar, com as respetivas fotografias, sons e locais, sejam armazenadas na Austrália e que o início de sessão seja gerido nos Estados Unidos.",
+   "sv": "Genom att fortsätta godkänner du att fåglarna du sparar, med deras foton, ljud och platser, lagras i Australien och att inloggningen hanteras i USA.",
+   "zh-Hans": "继续即表示你同意：你保存的鸟类记录（包括照片、声音和地点）将存储在澳大利亚，登录则在美国处理。"
+  }
+ },
+ "android_us_storage_consent": {
+  "eu": {
+   "values": "By continuing, you agree that the birds you save, with their photos, sounds and places, are stored in the European Union, and that sign-in is handled in the United States.",
+   "values-es": "Al continuar, aceptas que las aves que guardas, con sus fotos, sonidos y lugares, se almacenen en la Unión Europea y que el inicio de sesión se gestione en Estados Unidos.",
+   "values-fr": "En continuant, vous acceptez que les oiseaux que vous enregistrez, avec leurs photos, sons et lieux, soient stockés dans l’Union européenne, et que la connexion soit gérée aux États-Unis."
+  },
+  "au": {
+   "values": "By continuing, you agree that the birds you save, with their photos, sounds and places, are stored in Australia, and that sign-in is handled in the United States.",
+   "values-es": "Al continuar, aceptas que las aves que guardas, con sus fotos, sonidos y lugares, se almacenen en Australia y que el inicio de sesión se gestione en Estados Unidos.",
+   "values-fr": "En continuant, vous acceptez que les oiseaux que vous enregistrez, avec leurs photos, sons et lieux, soient stockés en Australie, et que la connexion soit gérée aux États-Unis."
+  }
+ }
+}

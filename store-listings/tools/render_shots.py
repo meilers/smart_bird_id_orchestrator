@@ -251,7 +251,9 @@ SHOTS = {
     31: dict(line1='Every bird. Free.', line2='No ads.', bird='na-life-blue-jay.webp', anchor=.44, head=(.45, .30),
              bscale={'appstore-iphone-6.9': 1.74, 'appstore-ipad-13': 2.30, 'play-phone': 1.97, 'play-tablet': 2.13, 'appstore-duo-inner': 1.95, 'appstore-duo-outer': 2.10},
              tint='sepia(.25) saturate(1.1) hue-rotate(-12deg) brightness(1.08)', glow=1.6),    # PPO test variant for shot 3
-    4: dict(line1='Every bird,', line2='up close.', free=lambda key, c: photo_pending(key, c, 'American Goldfinch')),
+    4: dict(line1='Every bird,', line2='up close.', bird='na-extra-american-goldfinch.webp', head=(.70, .16),   # owner's photo 2026-12-04
+            bscale={'appstore-iphone-6.9': 1.58, 'appstore-ipad-13': 1.804, 'appstore-duo-inner': 1.748, 'appstore-duo-outer': 1.718, 'play-phone': 1.889, 'play-tablet': 1.845},   # bird 1.7 x frame width, or less so the whole photo fits between headline and card
+            bl={'appstore-iphone-6.9': 30.99, 'appstore-ipad-13': 23.08, 'appstore-duo-inner': 24.69, 'appstore-duo-outer': 25.51, 'play-phone': 30.68, 'play-tablet': 27.36}),   # tail tip (x .353 of the image) 6% from the left edge; the hook runs off both sides
     5: dict(line1="See who's", line2='around you.', free=lambda key, c: photo_pending(key, c, 'American Robin')),
     7: dict(line1='Learn as', line2='you play.', free=lambda key, c: photo_pending(key, c, 'Cedar Waxwing')),
     8: dict(line1="The community's", line2='best shots.', free=lambda key, c: catalog_tiles(key, c)),
@@ -287,7 +289,7 @@ def page(n, key, c):
             if 'stack' in sh and bwpx * ih / iw > bot_ - top_:   # shrink to fit above the stack
                 bwpx = (bot_ - top_) * iw / ih
             btop = max(top_, (top_ + bot_ - bwpx * ih / iw) / 2)
-        bl = sh.get('bl', c['bl'])
+        bl = sh.get('bl', c['bl']); bl = bl.get(key, c['bl']) if isinstance(bl, dict) else bl
         if 'anchor' in sh:                       # put the bird (not the image centre) in the middle of the frame
             bl = 50 + (0.5 - sh['anchor']) * bwpx / W * 100
             if W * bl / 100 - bwpx / 2 > 0:      # never let the branch end inside the frame

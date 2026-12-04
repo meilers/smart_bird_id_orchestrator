@@ -387,14 +387,25 @@ h1 span{{display:block;color:{hacc}}}
 if(s<1)h.style.fontSize=({c['hs'] * HS_SCALE.get(key, 1):.1f}*s)+'px';}})();</script>{body}</body></html>"""
 
 
+def chrome(cmd, ok, before=None, tries=3):
+    """Headless Chrome sometimes crashes at shutdown ("Teardown watchdog expired") and exits non-zero after doing the work
+    (seen 2026-12-04, Chrome 158). Judge the output, not the exit code; retry up to 3 times."""
+    for _ in range(tries):
+        if before: before()
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        if ok(r):
+            return r
+    raise RuntimeError(f'Chrome failed {tries} times (exit {r.returncode}): {cmd[-1]}\n{r.stderr[-500:]}')
+
+
 def measure(n, key):
     """How much shot n's headline must shrink to fit at this size (1 = fits), measured in Chrome."""
     import re
     c = SIZES[key]; saved = HS_SCALE.pop(key, None)
     out = os.path.join(ROOT, 'mockups', f'shot{n}'); html = os.path.join(out, f'na-{key}-{LANG or "en"}-measure.html')
     open(html, 'w').write(page(n, key, c))
-    dom = subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--allow-file-access-from-files', f"--window-size={c['W']},{c['H']}",
-                          '--dump-dom', f'file://{html}'], capture_output=True, text=True, check=True).stdout
+    dom = chrome([CHROME, '--headless=new', '--disable-gpu', '--allow-file-access-from-files', f"--window-size={c['W']},{c['H']}",
+                  '--dump-dom', f'file://{html}'], lambda r: 'data-fit="' in r.stdout).stdout
     os.remove(html)
     if saved is not None: HS_SCALE[key] = saved
     return min(1.0, float(re.search(r'data-fit="([0-9.]+)"', dom).group(1)))
@@ -407,9 +418,14 @@ def render(n, key, png=None):
     png = png or os.path.join(out, f'na-{key}.png')
     os.makedirs(os.path.dirname(png), exist_ok=True)
     open(html, 'w').write(page(n, key, c))
-    subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
-                    '--allow-file-access-from-files', f"--window-size={c['W']},{c['H']}", f'--screenshot={png}',
-                    f'file://{html}'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+    def shot_ok(r):
+        try:
+            with Image.open(png) as im: im.load(); return im.size == (c['W'], c['H'])
+        except Exception:
+            return False
+    chrome([CHROME, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
+            '--allow-file-access-from-files', f"--window-size={c['W']},{c['H']}", f'--screenshot={png}',
+            f'file://{html}'], shot_ok, before=lambda: os.path.exists(png) and os.remove(png))
     assert Image.open(png).size == (c['W'], c['H'])
     return png
 

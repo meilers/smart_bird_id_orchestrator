@@ -1,8 +1,10 @@
-# Smart Bird ID (NA): App Store screenshots 1–3
+# Smart Bird ID (NA): App Store screenshots 1–3 and 8–10
 
 Store, 2026-12-03. Made with `tools/render_production.py`; words in `tools/shot_text.py`. **You upload; Store never signs in.**
 
-Shots: 01 Photo ID, 02 Sound ID, 03 Life list. Two versions for the test; they differ only in shot 3's XP tag:
+Shots: 01 Photo ID, 02 Sound ID, 03 Life list, 08 Community catalog, 09 Stickers, 10 Identify widget (exported 2026-12-04,
+240 files). **Shots 04–07 are added once their photos are bought** (`stock-photos.md`, status section); then re-export and upload
+all 10 in order. Two versions for the test; they differ only in shot 3's XP tag:
 
 | Folder | Shot 3's "+100 XP · New species" | Role |
 |---|---|---|
@@ -13,7 +15,8 @@ Shots: 01 Photo ID, 02 Sound ID, 03 Life list. Two versions for the test; they d
 
 ## What's here
 
-- `<treatment>/<language>/<device>/01-photo-id.png`, `02-sound-id.png`, `03-life-list.png`
+- `<treatment>/<language>/<device>/01-photo-id.png`, `02-sound-id.png`, `03-life-list.png`, `08-community-catalog.png`,
+  `09-stickers.png`, `10-identify-widget.png`
 - **Languages:** `en-US`, `es-MX`, `fr-CA`, `fr-FR`.
 - `_check/contact-sheet-A.png`, `contact-sheet-B.png`: for checking only, **don't upload**.
 
@@ -37,7 +40,7 @@ new set brings more downloads than the old one, and which XP tag converts better
    - Name: "Screenshots 2026-12 new set, XP tag".
    - Treatments: **2** (A and B). Traffic split evenly, unless you prefer otherwise.
    - Localizations: **English (U.S.), Spanish (Mexico), French (Canada)**, the live NA ones today.
-2. **For each treatment and each localization,** upload the three files (in order 01, 02, 03) from that folder into the tabs above.
+2. **For each treatment and each localization,** upload the files in number order from that folder into the tabs above.
 3. **Submit the test for review.** Treatments go through App Review, and the test starts once they're approved.
 
 **Or skip the test** and put treatment A straight on the product page with the next version (5.10.0).

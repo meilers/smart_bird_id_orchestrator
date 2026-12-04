@@ -229,3 +229,9 @@ gets its own clause.
   our databases. Deleted information can be recovered for up to 7 days, for safety, and is then gone." Owner's call; the §7
   text above stays until then.
 
+
+### 4g. Final text (2026-12-04)
+
+Owner: PITR yes (7 days, all four, after 12-23) and the 7-day §7 line. Cloud `0d727cc`: India's photos and sounds are in
+`ASIA-SOUTH1` (Mumbai). The ready-to-publish policy with §6, §7 and §10 is `store-listings/privacy-policy-2026-12.md`; it
+replaces §4c's texts. The §2 table's other additions (§1, §2, §11) are not in it (not in the owner's scope).

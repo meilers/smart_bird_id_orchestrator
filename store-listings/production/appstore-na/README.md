@@ -1,9 +1,9 @@
-# Smart Bird ID (NA): App Store screenshots 1–3 and 8–10
+# Smart Bird ID (NA): App Store screenshots 1–4 and 8–10
 
 Store, 2026-12-03. Made with `tools/render_production.py`; words in `tools/shot_text.py`. **You upload; Store never signs in.**
 
-Shots: 01 Photo ID, 02 Sound ID, 03 Life list, 08 Community catalog, 09 Stickers, 10 Identify widget (exported 2026-12-04,
-240 files). **Shots 04–07 are added once their photos are bought** (`stock-photos.md`, status section); then re-export and upload
+Shots: 01 Photo ID, 02 Sound ID, 03 Life list, 04 Bird page (American Goldfinch, owner's photo), 08 Community catalog,
+09 Stickers, 10 Identify widget (exported 2026-12-04, 280 files). **Shots 05–07 are added once their photos are in** (`stock-photos.md`, status section); then re-export and upload
 all 10 in order. Two versions for the test; they differ only in shot 3's XP tag:
 
 | Folder | Shot 3's "+100 XP · New species" | Role |

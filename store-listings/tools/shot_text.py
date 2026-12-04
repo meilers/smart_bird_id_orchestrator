@@ -87,7 +87,7 @@ MORE = {
     'en-US': {4: ('Every bird,', 'up close.'), 5: ("See who's", 'around you.'), 6: ('Level up', 'every outing.'),
               7: ('Learn as', 'you play.'), 8: ("The community's", 'best shots.'), 9: ('Collect', 'every bird.'),
               10: ('Identify in', 'one tap.'),
-              'goldfinch': 'American Goldfinch', 'hornero': 'Rufous Hornero', 'bluebird': 'Eastern Bluebird',
+              'goldfinch': 'American Goldfinch', 'robin': 'American Robin', 'bluebird': 'Eastern Bluebird',
               'waxwing': 'Cedar Waxwing', 'bunting': 'Painted Bunting', 'oriole': 'Baltimore Oriole',
               'finch': 'House Finch', 'c_sound': 'Sound ID', 'c_photo': 'Photo ID',
               'media': 'Sounds · Photos · Videos', 'garden': 'Backyard birds near you', 'level': 'Level 17',
@@ -97,7 +97,7 @@ MORE = {
     'es-MX': {4: ('Cada ave,', 'de cerca.'), 5: ('Descubre quién', 'anda cerca.'), 6: ('Sube de nivel', 'en cada salida.'),
               7: ('Aprende', 'jugando.'), 8: ('Lo mejor', 'de la comunidad.'), 9: ('Colecciona', 'cada ave.'),
               10: ('Identifica', 'en un toque.'),
-              'goldfinch': 'Jilguerito Canario', 'hornero': 'Hornero Común', 'bluebird': 'Azulejo Garganta Canela',
+              'goldfinch': 'Jilguerito Canario', 'robin': 'Mirlo Primavera', 'bluebird': 'Azulejo Garganta Canela',
               'waxwing': 'Chinito', 'bunting': 'Colorín Sietecolores', 'oriole': 'Calandria de Baltimore',
               'finch': 'Pinzón Mexicano', 'c_sound': 'Identificación por sonido', 'c_photo': 'Identificación por foto',
               'media': 'Sonidos · Fotos · Videos', 'garden': 'Aves de jardín cerca de ti', 'level': 'Nivel 17',
@@ -107,7 +107,7 @@ MORE = {
     'fr-CA': {4: ('Chaque oiseau,', 'de près.'), 5: ('Voyez qui', 'vit près de vous.'), 6: ('Progressez', 'à chaque sortie.'),
               7: ('Apprenez', 'en jouant.'), 8: ('Le meilleur', 'de la communauté.'), 9: ('Collectionnez', 'chaque oiseau.'),
               10: ('Identifiez', 'en un geste.'),
-              'goldfinch': 'Chardonneret jaune', 'hornero': 'Fournier roux', 'bluebird': 'Merlebleu de l’Est',
+              'goldfinch': 'Chardonneret jaune', 'robin': 'Merle d’Amérique', 'bluebird': 'Merlebleu de l’Est',
               'waxwing': 'Jaseur d’Amérique', 'bunting': 'Passerin nonpareil', 'oriole': 'Oriole de Baltimore',
               'finch': 'Roselin familier', 'c_sound': 'Identification sonore', 'c_photo': 'Identification photo',
               'media': 'Sons · Photos · Vidéos', 'garden': 'Oiseaux du jardin près de chez vous', 'level': 'Niveau 17',
@@ -123,6 +123,6 @@ for _l, _d in MORE.items():
 def cards_all(lang):
     t = TEXT[lang]
     c = cards(lang)
-    c.update({4: (t['goldfinch'], t['media']), 5: (t['hornero'], t['garden']), 6: (t['level'], t['xpnext']),
+    c.update({4: (t['goldfinch'], t['media']), 5: (t['robin'], t['garden']), 6: (t['level'], t['xpnext']),
               7: (t['waxwing'], t['correct']), 8: (t['community'], t['medal']), 9: (t['bunting'], t['collected'])})
     return c

@@ -34,7 +34,7 @@ folder stays out of git, because the licence covers our use, not redistribution.
 | Shot | Bird (scientific name) | Pose | Search terms |
 |---|---|---|---|
 | 4 Every bird, up close | American Goldfinch, adult male, breeding (*Spinus tristis*) | Perched, full body, bright yellow | "american goldfinch male perched" |
-| 5 See who's around you | Rufous Hornero (*Furnarius rufus*) = #4 below, **or** a US backyard bird (owner's choice) | Perched, full body | "rufous hornero" |
+| 5 See who's around you | American Robin, adult (*Turdus migratorius*), owner's choice 2026-12-04 (replaces the Rufous Hornero) | Perched on grass or a branch, full body, orange breast | "american robin perched", "american robin lawn" |
 | 6 Level up every outing | Eastern Bluebird, adult male (*Sialia sialis*) | Perched, full body, blue back and orange breast | "eastern bluebird male perched" |
 | 7 Learn as you play | Cedar Waxwing (*Bombycilla cedrorum*) | Perched, full body, crest and yellow tail tip | "cedar waxwing perched" |
 
@@ -51,7 +51,7 @@ singer.
 | 1 | NA | **Hero** (Photo ID, shot 1) | Northern Cardinal, adult male (*Cardinalis cardinalis*) | In flight, wings spread, side view; or perched, full body, crest up | "northern cardinal male flying", "cardinal in flight isolated", "male cardinal perched branch" |
 | 2 | NA | **Singer** (Sound ID, shot 2) | Black-capped Chickadee (*Poecile atricapillus*) | Perched on a mossy or conifer branch, **bill open (singing)** | "black-capped chickadee singing", "chickadee calling branch" |
 | 3 | NA | Extra (bird page / thumbnail) | Blue Jay (*Cyanocitta cristata*) | Perched, full body, crest visible | "blue jay perched" |
-| 4 | NA | Extra (world shot 4) | Rufous Hornero (*Furnarius rufus*), Argentina's national bird | Perched, full body | "rufous hornero", "hornero bird" |
+| 4 | NA | ~~Extra (world shot 4)~~ **Not needed** (owner chose the American Robin, 2026-12-04) | Rufous Hornero (*Furnarius rufus*), Argentina's national bird | Perched, full body | "rufous hornero", "hornero bird" |
 | 5 | EU | **Hero** | European Robin (*Erithacus rubecula*) | Perched, full body, orange breast toward camera; or in flight | "european robin perched", "robin erithacus rubecula flying" |
 | 6 | EU | **Singer** | Common Blackbird, adult male (*Turdus merula*) | Perched, bill open, singing | "blackbird singing male turdus merula" |
 | 7 | EU | Extra | Eurasian Blue Tit (*Cyanistes caeruleus*) | Perched, full body | "blue tit perched branch" |

@@ -62,7 +62,7 @@ CARDS = {  # shot: (name, tag, tag colour). Facts only: no buttons anywhere (own
     2: ('Black-capped Chickadee', 'Fee-bee song', SONG),   # the app's sound-type pill (voctype.fee-bee_song); song colour #2E7D32 (voctype_display.json palette)
     6: ('Level 17', '205 XP to level 18', BLUE),          # profileV3.level + xpToNext; Android 3.17.0 demo capture 2026-12-04
     4: ('American Goldfinch', 'Sounds · Photos · Videos', BLUE),   # the bird page's three buttons
-    5: ('Rufous Hornero', 'Backyard birds near you', BLUE),        # garden.title (NA: backyard)
+    5: ('American Robin', 'Backyard birds near you', BLUE),        # garden.title (NA: backyard)
     7: ('Cedar Waxwing', 'Correct!', GREEN),                       # photoQuiz.question.feedback.correct
     8: ('From the community', 'Medal', '#B07A00'),                 # n5 catalog.section.community + catalog.level.medal
     9: ('Painted Bunting', 'Collected', BLUE),
@@ -234,7 +234,7 @@ BG_COLOR = {1: ('#3A78E8', '#0A1A55'),     # icon royal blue (owner 2026-12-03; 
             2: ('#F7D58C', '#A8611E'),     # golden morning: the black cap and grey wings stand out
             3: ('#FFD2AE', '#C9703F'),     # bright peach/amber: opposite the jay's blue, lighter than the branch
             31: ('#FFD2AE', '#C9703F'),
-            5: ('#3A78E8', '#0A1A55'),     # royal blue: hornero
+            5: ('#3A78E8', '#0A1A55'),     # royal blue: robin
             9: ('#3A78E8', '#0A1A55'),     # royal blue: stickers
             10: ('#3A3A3C', '#0B0B0D'),
             4: ('#E4F6FF', '#4FBDF2'), 6: ('#FFF0C4', '#F0BE62'), 7: ('#E4F6FF', '#4FBDF2'), 8: ('#FFDCD0', '#F47E64')}   # light: BG_LIGHT wins    # icon black: the widget
@@ -252,7 +252,7 @@ SHOTS = {
              bscale={'appstore-iphone-6.9': 1.74, 'appstore-ipad-13': 2.30, 'play-phone': 1.97, 'play-tablet': 2.13, 'appstore-duo-inner': 1.95, 'appstore-duo-outer': 2.10},
              tint='sepia(.25) saturate(1.1) hue-rotate(-12deg) brightness(1.08)', glow=1.6),    # PPO test variant for shot 3
     4: dict(line1='Every bird,', line2='up close.', free=lambda key, c: photo_pending(key, c, 'American Goldfinch')),
-    5: dict(line1="See who's", line2='around you.', free=lambda key, c: photo_pending(key, c, 'Rufous Hornero')),
+    5: dict(line1="See who's", line2='around you.', free=lambda key, c: photo_pending(key, c, 'American Robin')),
     7: dict(line1='Learn as', line2='you play.', free=lambda key, c: photo_pending(key, c, 'Cedar Waxwing')),
     8: dict(line1="The community's", line2='best shots.', free=lambda key, c: catalog_tiles(key, c)),
     10: dict(line1='Identify in', line2='one tap.', free=lambda key, c: identify_widget(key, c), nocard=True),

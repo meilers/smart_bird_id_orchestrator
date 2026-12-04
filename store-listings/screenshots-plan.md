@@ -381,7 +381,7 @@ iPhone, iPad, Duo inner and outer. Previews: `mockups/set-1-10/sheet-<lang>-<siz
 | # | Headline (en-US) | Visual | Card / tag | Background |
 |---|---|---|---|---|
 | 4 | EVERY BIRD, / UP CLOSE. | American Goldfinch (**photo to buy**) | American Goldfinch / Sounds · Photos · Videos (the bird page's three buttons) | sky blue, light |
-| 5 | SEE WHO'S / AROUND YOU. | Rufous Hornero (**photo to buy**) | Rufous Hornero / Backyard birds near you (`garden.title`, free list) | royal blue |
+| 5 | SEE WHO'S / AROUND YOU. | American Robin (**photo to buy**; owner 2026-12-04) | American Robin / Backyard birds near you (`garden.title`, free list) | royal blue |
 | 6 | LEVEL UP / EVERY OUTING. | Eastern Bluebird (**photo to buy**) | Level 17 / 205 XP to level 18 (Android 3.17.0 demo, §18) | yellow, light |
 | 7 | LEARN AS / YOU PLAY. | Cedar Waxwing (**photo to buy**) | Cedar Waxwing / Correct! (green) | sky blue, light |
 | 8 | THE COMMUNITY'S / BEST SHOTS. | 3 catalog tiles (our cardinal, chickadee, jay) with the gold medal icon | From the community / Medal | coral, light |
@@ -399,7 +399,7 @@ iPhone, iPad, Duo inner and outer. Previews: `mockups/set-1-10/sheet-<lang>-<siz
     **Owner, 2026-12-03: on for everyone in 5.10.0.** So shots 3 and 6 stand. Someone must still turn it on (Remote Config or the
     default) before 5.10.0 goes live; the orchestrator owns that.
   - Shot 8 needs the catalog (`feature/n5-bird-catalog`) in 5.10.0; otherwise drop it.
-  - Shot 5's Rufous Hornero is an Argentine bird on the NA store; a US backyard bird is the alternative.
+  - Shot 5: **American Robin** (owner, 2026-12-04), replacing the Argentine Rufous Hornero.
 - **Previews:** `tools/render_preview_sheets.py <lang> <size>` remakes any sheet in `mockups/set-1-10/` (2026-12-04; works on
   the MacBook Pro too).
 

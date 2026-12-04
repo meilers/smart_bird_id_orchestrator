@@ -148,22 +148,28 @@ sauvegarde est stockée %1$s." (French carries the preposition, as NA's "aux Ét
 
 ### 4c. Privacy policy: lines now wrong or incomplete
 
-The live policy (smartbirdid.com/privacy/, effective October 30, 2026, read again 2026-12-03) is one policy for every edition.
+The live policy (smartbirdid.com/privacy/, effective October 30, 2026, read again 2026-12-04) is one policy for every edition.
+
+**Updated 2026-12-04 with the owner's privacy reads:** databases NA United States (`nam5`), UK & Europe European Union (`eur3`),
+Australia Sydney, India Mumbai (`asia-south1`); no backups or exports in any project; deleted data is gone from the database
+within 1 hour; logs are kept 30 days and aren't stored in one region; AU's background functions run in Hong Kong until January.
+**Not yet:** Cloud's answer on the non-regional buckets. Until it comes, nothing here says "stored only in" or "never leaves".
 
 | Section | What's wrong | New text |
 |---|---|---|
-| **§10 International Users** | Names Canada only. Each edition stores data in its own place, and some processing happens elsewhere. | "Where your information is stored depends on your edition of the app: the North America edition stores it in the United States, the UK & Europe edition in the European Union, and the Australia edition in Australia. Some processing happens elsewhere: photo identification sends the photo and an approximate location to Google and OpenAI (see section 6); in the Australia edition, notifications, the checks that remove exact locations from posts, account deletion and some requests from the app (such as signing in and older photo identification) are handled in Hong Kong; and sign-in, notifications and server logs use Google services that aren't tied to one country. We and our service providers may also process information in Canada and other countries where we operate, which may have different data protection laws from yours. When you create an account or start a backup, we ask you to agree to this." |
-| **§6 AI Features** | "rounded to about 11 km" is true north–south only. 0.1° is about 8 km east–west at 45° and about 5.5 km at 60° (most of the UK and Europe edition). Old iOS (5.1.6 and earlier) sends a town, state and country instead of coordinates. | Replace with: "…an approximate location, rounded to about a tenth of a degree (about 11 km north to south, and less east to west). Older versions of the app send the nearest town or region instead." |
-| **§7 Data Retention** | Says nothing about server logs. Cloud: logs carry account ids (never photos or coordinates). How long they're kept is owner read 3. | Once read 3 is done: "Our server logs may include your account ID, but not your photos or locations. They are kept for [N] days." |
+| **§10 International Users** | Names Canada only. Each edition keeps its databases in its own place, and some processing happens elsewhere. | "Where your information is stored depends on your edition of the app. Our databases are in the United States for the North America edition, in the European Union for the UK & Europe edition, in Australia for the Australia edition, and in India for the India edition. Some processing happens elsewhere: sign-in is handled in the United States; photo identification sends the photo and an approximate location to Google and OpenAI (see section 6); in the Australia edition, notifications, the checks that remove exact locations from posts, account deletion and some requests from the app (such as signing in and older photo identification) are handled in Hong Kong; and notifications and server logs use Google services that aren't stored in one country. We and our service providers may also process information in Canada and other countries where we operate, which may have different data protection laws from yours. When you create an account or start a backup, we ask you to agree to this." |
+| **§6 AI Features** | "rounded to about 11 km" is true north–south only. 0.1° is about 8 km east–west at 45° and about 5.5 km at 60° (most of the UK and Europe edition). Old iOS (5.1.6 and earlier) sends a town, state and country instead of coordinates. | Replace with: "…an approximate location, rounded to about a tenth of a degree (about 11 km north to south, and less east to west). Older versions of the app send the nearest town or region instead." The privacy reads add nothing to §6 itself: where these requests run is §10's job (it points back here). |
+| **§7 Data Retention** | Says nothing about backups or server logs. Reads: no backups or exports anywhere; deleted data gone from the database within 1 hour; logs kept 30 days. Cloud r765: logs carry account IDs, never photos or coordinates. | Keep the live "erased from our servers within 30 days" (it still holds: the 1 hour is the database only, and Storage files aren't in the reads). Add after it: "We don't keep backups or exports of our databases, so deleted information is gone from them within an hour and can't be restored. Our server logs may include your account ID, but not your photos or locations. They are kept for 30 days." |
 
 **Not changed:** §5 already names Firebase and Google; §6's "no name, email or account ID" is true (Cloud r765).
 
 **Gaps:**
-- **India edition:** its storage wasn't read (Cloud r765: "IN asia-south1, storage not read"). The §10 text leaves it out. If the
-  India edition is still live when the policy is published, it needs its own clause.
+- **India edition:** its database is in Mumbai (read 2026-12-04), and §10 now names it. **But the iOS India edition's
+  sign-up line and backup sheet both say "the United States"** (`USStorageConsentStrings.place` falls to `.unitedStates` for IN).
+  Its Storage bucket location isn't in the reads, so the India line waits with the non-regional buckets (§4d).
 - **iOS:** the EU and AU editions need the same sheet in their 19 locales; only en, es and fr are written here.
-- **Owner reads 1–3** (Cloud r765): which Photo ID providers are live per project (the orchestrator says both), backups and
-  point-in-time recovery, log bucket locations and retention.
+- **Owner reads 2–3 done** (2026-12-04): no backups or exports; logs 30 days, not regional. **Still open:** Cloud's answer on the
+  non-regional buckets (before any "stored only in").
 
 ### 4d. N9 sign-up line, UK & Europe and Australia editions (Store, 2026-12-04)
 
@@ -181,6 +187,12 @@ gets its own clause.
   - **Android:** `us_storage_consent` overridden in `src/eu/res/values{,-es,-fr}/` and `src/au/res/values{,-es,-fr}/`, as
     `strings_backup_place.xml` already is. Android es keeps its NA wording "guardas"; iOS es keeps "guardes".
 - AI-written (Claude), for the owner's approval. NA is unchanged.
+- **Privacy reads (2026-12-04) confirm it; no word changes.** EU `eur3` and AU Sydney are where the databases are. The line
+  says "stored in", never "only" or "never leaves", so it doesn't wait on Cloud's non-regional buckets answer. If that answer
+  shows Journal photos or sounds in a bucket outside the area, the line has to change.
+- **India (iOS only), drafted, not ready:** "By continuing, you agree that the birds you save, with their photos, sounds and
+  places, are stored in India, and that sign-in is handled in the United States." Its database is in Mumbai, but its Storage
+  location isn't read; it waits for Cloud's bucket answer. Translations follow once it's confirmed.
 
 ### 4e. Australia: Hong Kong processing vs the live policy (Store, 2026-12-04)
 

@@ -39,7 +39,7 @@ def outline(path):
     return rings
 
 
-def draw(pack, world, code, month, out, size=1200, ss=2):
+def draw(pack, world, code, month, out, size=1200, ss=2, aspect=1.0, margin=1.12):
     cells = RangePack(pack).cells(code)
     polys = []
     for cell, (mask, _) in cells.items():
@@ -47,20 +47,20 @@ def draw(pack, world, code, month, out, size=1200, ss=2):
         polys.append(([(mx(lng), my(lat)) for lat, lng in b], bool(mask & (1 << (month - 1)))))
     xs = [x for p, _ in polys for x, _ in p]; ys = [y for p, _ in polys for _, y in p]
     cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
-    span = max(max(xs) - min(xs), max(ys) - min(ys)) * 1.12          # square view on the range, a small margin
-    x0, y0 = cx - span / 2, cy - span / 2
-    S = size * ss; f = lambda p: ((p[0] - x0) / span * S, (p[1] - y0) / span * S)
-    im = Image.new('RGB', (S, S), OCEAN); d = ImageDraw.Draw(im)
+    span = max(max(xs) - min(xs), (max(ys) - min(ys)) * aspect) * margin   # view width on the range (height = width / aspect)
+    x0, y0 = cx - span / 2, cy - span / aspect / 2
+    S = size * ss; Sh = round(S / aspect); f = lambda p: ((p[0] - x0) / span * S, (p[1] - y0) / span * S)
+    im = Image.new('RGB', (S, Sh), OCEAN); d = ImageDraw.Draw(im)
     for ring in outline(world):
         if max(x for x, _ in ring) < x0 or min(x for x, _ in ring) > x0 + span: continue
         d.polygon([f(p) for p in ring], fill=LAND, outline=COAST, width=max(1, round(1.2 * ss)))
     for strong in (False, True):
-        layer = Image.new('RGBA', (S, S), (0, 0, 0, 0)); ld = ImageDraw.Draw(layer)
+        layer = Image.new('RGBA', (S, Sh), (0, 0, 0, 0)); ld = ImageDraw.Draw(layer)
         for p, s in polys:
             if s == strong: ld.polygon([f(q) for q in p], fill=GREEN + (255,))
         a = layer.getchannel('A').point(lambda v: round(v * (0xC8 if strong else 0x55) / 255)); layer.putalpha(a)
         im.paste(layer, (0, 0), layer)
-    im.resize((size, size), Image.LANCZOS).save(out)
+    im.resize((size, round(size / aspect)), Image.LANCZOS).save(out)
     return len(cells)
 
 

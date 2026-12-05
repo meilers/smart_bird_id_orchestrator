@@ -1,8 +1,9 @@
 """Build shot 4's tile pictures into photos/ (gitignored). Sources are the app's own files and the owner's photos.
 
-  Sounds:    spectrogram of the app's "Spinus tristis - Song #1.m4a" (iOS release/5.10.0, Common/Resources/Songs)
-  Photos:    the owner's american-goldfinch-bark-perch-8k.png (head and body), on a soft green
-  Videos:    the owner's american-goldfinch-in-flight-8k.png, on a sky gradient (the play button is drawn by render_shots)
+  Sounds:    spectrogram of three notes of the app's "Spinus tristis - Song #1.m4a" (iOS release/5.10.0, Common/Resources/Songs);
+             render_shots adds the app's sound-type pill (voctype.song)
+  Photos:    a 2x2 gallery of the owner's four goldfinch photos (master, bark perch, in flight, rear view)
+  Videos:    the owner's rear view as a paused frame (render_shots draws the play button and the progress bar)
   Range map: the app's range pack + world_land_50m.bin, drawn as the app's card does, June (tools/range_tile.py)
 
 Usage: python3 tools/make_tiles.py [ios repo] [downloads]   (defaults: ~/Developer/Sobremesa/SmartBirdID/smart_bird_id_ios, ~/Downloads)
@@ -36,16 +37,36 @@ def main(ios, dl):
     song = show(P + 'Resources/Songs/Spinus tristis/Spinus tristis - Song #1.m4a', os.path.join(tmp, 'song.m4a'))
     wav = os.path.join(tmp, 'song.wav')
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', song, '-ac', '1', '-ar', '22050', wav], check=True)
-    spectro_tile.draw(wav, os.path.join(PH, 'tile-sound-amegfi.png'), 900)
-    range_tile.draw(pack, world, 'amegfi', 6, os.path.join(PH, 'tile-range-amegfi.png'), 1200)
-    im = Image.open(os.path.join(dl, 'american-goldfinch-bark-perch-8k.png')); W, H = im.size
-    c = im.crop((0, int(H * .02), int(W * .80), int(H * .02) + int(W * .80))).resize((900, 900), Image.LANCZOS)
-    bg = grad(900, (196, 222, 170), (120, 160, 98)).filter(ImageFilter.GaussianBlur(20)); bg.paste(c, (0, 0), c)
-    bg.save(os.path.join(PH, 'tile-photo-amegfi.png'))
-    im = Image.open(os.path.join(dl, 'american-goldfinch-in-flight-8k.png')); im = im.crop(im.getchannel('A').getbbox())
-    s = 900 / max(im.size) * .98; im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
-    bg = grad(900, (150, 200, 236), (214, 234, 246)); bg.paste(im, ((900 - im.width) // 2, (900 - im.height) // 2 + 30), im)
-    bg.save(os.path.join(PH, 'tile-video-amegfi.png'))
+    A = 1000 / 720                                   # the picture's shape in a tile (render_shots: tile width x 0.72)
+    spectro_tile.draw(wav, os.path.join(PH, 'tile-sound-amegfi.png'), 1000, t0=.245, t1=.64, fmin=2000, fmax=6200, aspect=A)
+    range_tile.draw(pack, world, 'amegfi', 6, os.path.join(PH, 'tile-range-amegfi.png'), 1200, aspect=A, margin=1.04)
+
+    def cut(name):
+        im = Image.open(os.path.join(dl, name)); return im.crop(im.getchannel('A').point(lambda v: 255 if v > 20 else 0).getbbox())
+
+    def on(im, w, h, top, bot, fill=.9, dy=0):
+        """A cutout centred on a soft gradient of w x h, scaled to fill `fill` of the tighter side."""
+        s_ = min(w * fill / im.width, h * fill / im.height); im = im.resize((round(im.width * s_), round(im.height * s_)), Image.LANCZOS)
+        bg = grad(max(w, h), top, bot).resize((w, h)); bg.paste(im, ((w - im.width) // 2, (h - im.height) // 2 + dy), im); return bg
+
+    def cover(im, w, h, top, bot, y=0.0):
+        """A cutout scaled to the frame's width (its branch runs off both sides), the window starting at `y` of its height."""
+        s_ = w / im.width; im = im.resize((w, round(im.height * s_)), Image.LANCZOS)
+        bg = grad(max(w, h), top, bot).resize((w, h)); bg.paste(im, (0, -round(y * im.height)), im); return bg
+
+    # Photos: a 2x2 gallery of the owner's four goldfinch photos
+    W_, H_, g = 1000, 720, 10
+    cw, chh = (W_ - g) // 2, (H_ - g) // 2
+    cells = [on(cut('american-goldfinch-master-8k.png'), cw, chh, (170, 214, 240), (108, 180, 228), 1.0, 10),
+             on(cut('american-goldfinch-bark-perch-8k.png'), cw, chh, (196, 222, 170), (120, 160, 98), .96, 8),
+             on(cut('american-goldfinch-in-flight-8k.png'), cw, chh, (150, 200, 236), (214, 234, 246), .96),
+             cover(cut('american-goldfinch-rear-view-8k.png'), cw, chh, (236, 222, 190), (205, 182, 140), -.05)]
+    sheet = Image.new('RGB', (W_, H_), 'white')
+    for i, c in enumerate(cells):
+        sheet.paste(c, ((i % 2) * (cw + g), (i // 2) * (chh + g)))
+    sheet.save(os.path.join(PH, 'tile-photo-amegfi.png'))
+    # Videos: the rear view as a paused frame (render_shots draws the play button and the progress bar)
+    cover(cut('american-goldfinch-rear-view-8k.png'), W_, H_, (205, 228, 190), (140, 178, 120), -.05).save(os.path.join(PH, 'tile-video-amegfi.png'))
     print('tiles written to', PH)
 
 

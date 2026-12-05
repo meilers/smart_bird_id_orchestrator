@@ -363,17 +363,25 @@ def page(n, key, c):
             y = y0 + i * (ts + g)
             tile = (f'position:absolute;left:{x:.0f}px;top:{y:.0f}px;width:{ts:.0f}px;height:{ts:.0f}px;background:#fff;overflow:hidden;'
                     f'border-radius:{ts*.16:.0f}px;box-shadow:0 {16*k:.0f}px {40*k:.0f}px rgba(0,0,0,.22);box-sizing:border-box;')
-            lab = f'font:700 {ts*.115:.0f}px/1.05 {ff};color:#000;text-align:center;white-space:normal'
+            lab = f'font:800 {ts*.138:.0f}px/1.02 {ff};color:#000;text-align:center;white-space:normal;letter-spacing:-.01em'
             if icon in imgs:                     # real content: the picture on top, the app's word below
                 ih_ = ts * .72
-                play = (f'<div style="position:absolute;left:50%;top:{ih_/2:.0f}px;width:{ts*.26:.0f}px;height:{ts*.26:.0f}px;'
-                        f'transform:translate(-50%,-50%);border-radius:50%;background:rgba(0,0,0,.45);'
-                        f'border:{max(3, 4*k):.0f}px solid rgba(255,255,255,.95);box-sizing:border-box">'
-                        f'<div style="position:absolute;left:54%;top:50%;transform:translate(-50%,-50%);width:0;height:0;'
-                        f'border-left:{ts*.085:.0f}px solid #fff;border-top:{ts*.055:.0f}px solid transparent;'
-                        f'border-bottom:{ts*.055:.0f}px solid transparent"></div></div>') if icon == 'videos' else ''
+                extra = ''
+                if icon == 'videos':             # a paused video: small play button bottom-left, a progress bar along the bottom
+                    pb = ts * .2
+                    extra = (f'<div style="position:absolute;left:{ts*.06:.0f}px;top:{ih_ - pb - ts*.08:.0f}px;width:{pb:.0f}px;height:{pb:.0f}px;'
+                             f'border-radius:50%;background:rgba(0,0,0,.5);border:{max(3, 4*k):.0f}px solid rgba(255,255,255,.95);box-sizing:border-box">'
+                             f'<div style="position:absolute;left:56%;top:50%;transform:translate(-50%,-50%);width:0;height:0;'
+                             f'border-left:{pb*.32:.0f}px solid #fff;border-top:{pb*.2:.0f}px solid transparent;'
+                             f'border-bottom:{pb*.2:.0f}px solid transparent"></div></div>'
+                             f'<div style="position:absolute;left:0;right:0;top:{ih_ - ts*.035:.0f}px;height:{ts*.035:.0f}px;background:rgba(255,255,255,.55)">'
+                             f'<div style="width:38%;height:100%;background:#0A84FF"></div></div>')
+                if icon == 'sounds':             # the app's sound-type pill (voctype.song, song green), top-left
+                    extra = (f'<div style="position:absolute;left:{ts*.06:.0f}px;top:{ts*.06:.0f}px;font:700 {ts*.1:.0f}px/1 {ff};color:{SONG};'
+                             f'background:rgba(46,125,50,.13);border-radius:{ts*.1:.0f}px;padding:{ts*.03:.0f}px {ts*.06:.0f}px">'
+                             f'{shot_text.song_pill(LANG or "en-US")}</div>')
                 body += (f'<div style="{tile}"><img src="../../photos/{imgs[icon]}" style="position:absolute;left:0;top:0;'
-                         f'width:{ts:.0f}px;height:{ih_:.0f}px;object-fit:cover">{play}'
+                         f'width:{ts:.0f}px;height:{ih_:.0f}px;object-fit:cover">{extra}'
                          f'<div style="position:absolute;left:{ts*.05:.0f}px;right:{ts*.05:.0f}px;top:{ih_:.0f}px;bottom:0;display:flex;'
                          f'align-items:center;justify-content:center;{lab}">{label}</div></div>')
             else:                                # icon only

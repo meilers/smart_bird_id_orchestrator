@@ -137,3 +137,9 @@ def tiles(lang):
          'fr-CA': ('Sons', 'Photos', 'Vidéos', 'Carte de répartition'),
          'fr-FR': ('Sons', 'Photos', 'Vidéos', 'Carte de répartition')}[lang]
     return list(zip(('sounds', 'photos', 'videos', 'range'), w))
+
+
+def song_pill(lang):
+    """Shot 4's Sounds tile: the app's sound-type pill for a song (_perch/voctype_display.json voctype.song: en "song",
+    es "canto", fr "chant"), sentence-cased as the app's pills are."""
+    return {'en-US': 'Song', 'es-MX': 'Canto', 'fr-CA': 'Chant', 'fr-FR': 'Chant'}[lang]

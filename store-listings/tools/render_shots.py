@@ -70,6 +70,13 @@ CARDS = {  # shot: (name, tag, tag colour). Facts only: no buttons anywhere (own
 
 
 XP_FILLED = False      # owner chose the tinted tag (same style as cards 1 and 2), 2026-12-03; True = the app's filled XP chip
+TILE_BIRD_W, TILE_BIRD_X, TILE_W = 1.45, .37, .23   # shot 4 tiles: bird width and body position (x frame), tile size cap (x frame)
+TILE_ICONS = {   # simple line icons in the accent blue (SF Symbols-like): speaker, photo, play, map
+    'sounds': '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19.5 5.5a9 9 0 0 1 0 13"/>',
+    'photos': '<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5.5-5.5L5 20"/>',
+    'videos': '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M10 9l5 3-5 3z"/>',
+    'range': '<path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5"/><path d="M15 6.5V20"/>',
+}
 TAG_PX = 64            # card tag size at k=1; was 46, owner "bigger tags" 2026-12-03
 
 
@@ -287,12 +294,16 @@ def page(n, key, c):
         btop = max(c['bt'], c['ht'] + 2 * c['hs'] + round(40 * k)) if 'bscale' in sh else c['bt']
         bwpx = c['bw'] * sc
         iw, ih = Image.open(os.path.join(PH, img)).size
+        if sh.get('tiles'):                      # shot 4 with tiles: a smaller bird on the left, the tiles column on the right
+            bwpx = min(TILE_BIRD_W * W, (H - c['cb'] - card_h(k) - c['ht'] - 2 * c['hs'] * 1.1 - 40 * k) * iw / ih)
         if 'bscale' in sh:                       # centre the bird between the headline and the card
             top_ = c['ht'] + 2 * c['hs'] * 1.1 + 40 * k; bot_ = H - c['cb'] - card_h(k) + 30 * k + (110 * k if sh.get('stack') else 0)   # shot 3: tail tucks behind the stack
             if 'stack' in sh and bwpx * ih / iw > bot_ - top_:   # shrink to fit above the stack
                 bwpx = (bot_ - top_) * iw / ih
             btop = max(top_, (top_ + bot_ - bwpx * ih / iw) / 2)
         bl = sh.get('bl', c['bl']); bl = bl.get(key, c['bl']) if isinstance(bl, dict) else bl
+        if sh.get('tiles'):                      # bird body (x .70 of the image) at TILE_BIRD_X of the frame
+            bl = (TILE_BIRD_X * W - .70 * bwpx + bwpx / 2) / W * 100
         if 'anchor' in sh:                       # put the bird (not the image centre) in the middle of the frame
             bl = 50 + (0.5 - sh['anchor']) * bwpx / W * 100
             if W * bl / 100 - bwpx / 2 > 0:      # never let the branch end inside the frame
@@ -337,6 +348,21 @@ def page(n, key, c):
                      f'background:linear-gradient(135deg,#0CA948,#0A84FF);border-radius:{fs:.0f}px;padding:{fs*.30:.0f}px {fs*.52:.0f}px;'
                      f'border:{max(4, 6*k):.0f}px solid rgba(255,255,255,.9);'
                      f'box-shadow:0 {14*k:.0f}px {34*k:.0f}px rgba(0,0,0,.28)">+100 XP</div>')
+    if sh.get('tiles'):                          # the bird page's sections as square tiles, stacked on the right (owner idea 2026-12-05)
+        tt = shot_text.tiles(LANG or 'en-US')
+        top_ = c['ht'] + 2 * c['hs'] * HS_SCALE.get(key, 1) + 90 * k; bot_ = H - c['cb'] - card_h(k) - 60 * k
+        g = 36 * k; n_ = len(tt)
+        ts = min((bot_ - top_ - (n_ - 1) * g) / n_, TILE_W * W)
+        x = W - m - ts; y0 = top_ + (bot_ - top_ - n_ * ts - (n_ - 1) * g) / 2
+        hf = hfont.replace('"', "'"); ff = font.replace('"', "'")
+        for i, (icon, label) in enumerate(tt):
+            y = y0 + i * (ts + g)
+            body += (f'<div style="position:absolute;left:{x:.0f}px;top:{y:.0f}px;width:{ts:.0f}px;height:{ts:.0f}px;background:#fff;'
+                     f'border-radius:{ts*.16:.0f}px;box-shadow:0 {16*k:.0f}px {40*k:.0f}px rgba(0,0,0,.22);display:flex;flex-direction:column;'
+                     f'align-items:center;justify-content:center;gap:{ts*.07:.0f}px;padding:0 {ts*.06:.0f}px;box-sizing:border-box">'
+                     f'<svg width="{ts*.36:.0f}" height="{ts*.36:.0f}" viewBox="0 0 24 24" fill="none" stroke="#0A84FF" stroke-width="2" '
+                     f'stroke-linecap="round" stroke-linejoin="round">{TILE_ICONS[icon]}</svg>'
+                     f'<div style="font:700 {ts*.13:.0f}px/1.08 {ff};color:#000;text-align:center">{label}</div></div>')
     if sh.get('corners'):
         corner = round(96 * min(k, 1.15)); stroke = round(12 * min(k, 1.15)); rad = round(28 * min(k, 1.15))
         cs = f'position:absolute;width:{corner}px;height:{corner}px;border:0 solid rgba(255,255,255,.92);'

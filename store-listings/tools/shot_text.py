@@ -127,3 +127,13 @@ def cards_all(lang):
     c.update({4: (t['goldfinch'], t['media']), 5: (t['robin'], t['garden']), 6: (t['level'], t['xpnext']),
               7: (t['waxwing'], t['correct']), 8: (t['community'], t['medal']), 9: (t['bunting'], t['collected'])})
     return c
+
+
+def tiles(lang):
+    """Shot 4 tiles: the bird page's sections (iOS 5.10.0 BirdViewController: Sounds / Photos / Videos buttons, Range map card).
+    Words: Localizable sounds / images / videos, LocalizableNew rangeMap.title."""
+    w = {'en-US': ('Sounds', 'Photos', 'Videos', 'Range map'),
+         'es-MX': ('Sonidos', 'Fotos', 'Videos', 'Mapa de distribución'),
+         'fr-CA': ('Sons', 'Photos', 'Vidéos', 'Carte de répartition'),
+         'fr-FR': ('Sons', 'Photos', 'Vidéos', 'Carte de répartition')}[lang]
+    return list(zip(('sounds', 'photos', 'videos', 'range'), w))

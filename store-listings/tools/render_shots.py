@@ -97,11 +97,17 @@ def std_card(n, k, font, notag=False):
 .ct{{font:800 {96*k}px/1.05 {font};color:#000;letter-spacing:-.015em;white-space:nowrap}}
 .tg{{display:inline-block;white-space:nowrap;margin-top:{22*k}px;font:700 {TAG_PX*k}px/1 {font};color:{col};background:{tagbg};
   border-radius:{60*k}px;padding:{18*k}px {34*k}px}}
-</style><div class="ct">{name}</div>{'' if notag else f'<div class="tg">{tag}</div>'}
+</style><div class="ct">{name}</div>{'' if notag else f'<div class="tg">{tag}</div>'}{lvl_bar(k) if n == 6 and 6 in MOCK else ''}
 <script>(function(){{var t=document.querySelector('.ct'),w=t.parentNode.clientWidth-{120*k},s=Math.min(1,w/t.scrollWidth);
 if(s<1)t.style.fontSize=({96*k}*s)+'px';
 var g=document.querySelector('.tg');if(g){{var gw=g.parentNode.clientWidth-{120*k},gs=Math.min(1,gw/g.scrollWidth);
 if(gs<1)g.style.fontSize=({TAG_PX*k}*gs)+'px';}}}})();</script>"""
+
+
+def lvl_bar(k):
+    """Shot 6 mock: the level bar, 295 of level 17's 500 XP (6,045 / 6,250 XP; +500 per level past 10), in the XP chip's colours."""
+    return (f'<div style="margin-top:{30*k:.0f}px;height:{30*k:.0f}px;border-radius:{15*k:.0f}px;background:rgba(0,0,0,.08);overflow:hidden">'
+            f'<div style="width:59%;height:100%;border-radius:{15*k:.0f}px;background:linear-gradient(90deg,#0CA948,#0A84FF)"></div></div>')
 
 
 def card_h(k):
@@ -185,6 +191,19 @@ def catalog_tiles(key, c):
     th = max(bw * 1.05, 2 * sw + gap) if bw * 1.05 < ah else ah
     bw = min(bw, th / 1.05); x0 = (W - (bw + gap + sw)) / 2; y0 = top + (ah - th) / 2
     sh_ = 2 * sw + gap
+    if 8 in MOCK:                               # mock: one bird's catalog (the app's grid is per species), the owner's four goldfinch photos, 2x2
+        sz = min((aw - gap) / 2, (ah - gap) / 2); sh_ = min(sz * 1.25, (ah - gap) / 2)   # portrait tiles where the frame is tall
+        x0 = (W - 2 * sz - gap) / 2; y0 = top + (ah - 2 * sh_ - gap) / 2
+        cells = [('cat-amegfi-flight.png', 0, 0, True), ('cat-amegfi-bark.png', 1, 0, False), ('cat-amegfi-master.png', 0, 1, False), ('cat-amegfi-rear.png', 1, 1, True)]
+        out = []
+        for img, cx, cy, medal in cells:
+            x, y, md = x0 + cx * (sz + gap), y0 + cy * (sh_ + gap), max(80 * k, sz * .15)
+            out.append(f'<div style="position:absolute;left:{x:.0f}px;top:{y:.0f}px;width:{sz:.0f}px;height:{sh_:.0f}px;border-radius:{40*k:.0f}px;'
+                       f'overflow:hidden;box-shadow:0 {24*k:.0f}px {60*k:.0f}px rgba(0,0,0,.30)"><img src="../../photos/{img}" style="width:100%;height:100%;object-fit:cover">'
+                       + (f'<div style="position:absolute;right:{20*k:.0f}px;top:{20*k:.0f}px;width:{md:.0f}px;height:{md:.0f}px;border-radius:50%;'
+                          f'background:rgba(255,255,255,.92);padding:{md*.12:.0f}px;box-sizing:border-box;box-shadow:0 {4*k:.0f}px {12*k:.0f}px rgba(0,0,0,.25)">'
+                          f'{MEDAL_SVG}</div>' if medal else '') + '</div>')
+        return ''.join(out)
     tiles = [('na-hero-northern-cardinal.webp', x0, y0, bw, th, (.5, .45)),
              ('na-singer-black-capped-chickadee.webp', x0 + bw + gap, y0 + (th - sh_) / 2, sw, sw, (.5, .5)),
              ('na-life-blue-jay.webp', x0 + bw + gap, y0 + (th - sh_) / 2 + sw + gap, sw, sw, (.44, .45))]
@@ -220,6 +239,7 @@ def identify_widget(key, c):
     cs = ww * .26                                                          # the two iOS 18 Controls below it
     blk = wh + 90 * k + cs + 150 * k
     x0 = (W - ww) / 2; y0 = top + (bottom - top - blk) / 2
+    if 10 in MOCK: y0 = top + 30 * k             # mock: widget and controls at the top of a home screen, the wallpaper's bird below
     u = ww / 338                                                          # 1 widget point
     pad, gap = 16 * u, 10 * u
     tw = (ww - 2 * pad - 2 * gap) / 3; th = wh - 2 * pad - 30 * u - 10 * u
@@ -240,15 +260,21 @@ def identify_widget(key, c):
     for i, (name, lab, col) in enumerate((('sound', t['c_sound'], '#0CA948'), ('photo', t['c_photo'], '#0A84FF'))):
         cx = W / 2 + (i - .5) * (cs + ww * .22) - cs / 2; cy = y0 + wh + 90 * k
         ctl += (f'<div style="position:absolute;left:{cx:.0f}px;top:{cy:.0f}px;width:{cs:.0f}px;height:{cs:.0f}px;border-radius:50%;'
-                f'background:rgba(255,255,255,.18);backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:center;'
+                f'background:{"rgba(0,0,0,.32)" if 10 in MOCK else "rgba(255,255,255,.18)"};backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:center;'
                 f'box-shadow:0 {20*k:.0f}px {60*k:.0f}px rgba(0,0,0,.45)">{svg(name, "#fff", cs*.42)}</div>'
                 f'<div style="position:absolute;left:{cx - cs*.4:.0f}px;width:{cs*1.8:.0f}px;top:{cy + cs + 26*k:.0f}px;text-align:center;'
-                f'font:600 {44*k:.0f}px/1.15 {font};color:#fff">{lab}</div>')
-    return (f'<div style="position:absolute;left:{x0:.0f}px;top:{y0:.0f}px;width:{ww:.0f}px;height:{wh:.0f}px;border-radius:{22*u:.0f}px;'
+                f'font:600 {44*k:.0f}px/1.15 {font};color:#fff;text-shadow:0 {2*k:.0f}px {10*k:.0f}px rgba(0,0,0,{.55 if 10 in MOCK else 0})">{lab}</div>')
+    bird = ''
+    if 10 in MOCK:                               # mock: the owner's goldfinch in flight fills the home screen below the controls
+        bt = y0 + wh + 90 * k + cs + 26 * k + 120 * k; bw_ = min(W * .98, (H - bt - 40 * k) * 2400 / 1581)
+        bird = (f'<img src="../../photos/fly-amegfi.png" style="position:absolute;left:{(W - bw_) / 2:.0f}px;top:{bt:.0f}px;width:{bw_:.0f}px;'
+                f'filter:drop-shadow(0 {30*k:.0f}px {50*k:.0f}px rgba(0,40,80,.25))">')
+    return bird + (f'<div style="position:absolute;left:{x0:.0f}px;top:{y0:.0f}px;width:{ww:.0f}px;height:{wh:.0f}px;border-radius:{22*u:.0f}px;'
             f'background:#fff;box-shadow:0 {30*k:.0f}px {90*k:.0f}px rgba(0,0,0,.55)">{head}{tiles}</div>{ctl}')
 
 
 CORNERS = True
+MOCK = set()   # mock-ups awaiting the owner's go (2026-12-05): {6, 8, 10}; the export never sets it
 # Clean colour backgrounds (owner 2026-12-03: birds don't pop on the shared olive photo). Set BG_MODE='color' to use them.
 # (centre, edge) per shot: the hue opposite the bird, light behind it, deeper at the edges.
 BG_MODE = 'color'      # owner chose colour 2026-12-03; None = old woodland photo
@@ -473,7 +499,9 @@ def page(n, key, c):
     if dark:
         ba = (0, 0, 0)
     hcol, hacc, hsh = (DARK_INK, DARK_ACCENT, 'none') if dark else ('#fff', ACCENT, '0 4px 24px rgba(0,0,0,.25)')
-    if BG_MODE == 'color' and n in BG_COLOR:
+    if n == 10 and 10 in MOCK:                   # mock: a home screen; the wallpaper is the owner's goldfinch in flight
+        bgcss = ".bg{position:absolute;inset:0;background:linear-gradient(180deg,#60AAE2 0%,#C8E4F6 100%)}"
+    elif BG_MODE == 'color' and n in BG_COLOR:
         c0, c1 = BG_LIGHT[n][:2] if light else BG_COLOR[n]
         bgcss = (f".bg{{{{position:absolute;inset:0;background:radial-gradient(ellipse {W*.95:.0f}px {H*.62:.0f}px at {spot[0]:.0f}px {spot[1]:.0f}px,"
                  f"{c0} 0%,{c1} 100%)}}}}"

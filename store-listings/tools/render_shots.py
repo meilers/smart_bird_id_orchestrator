@@ -274,7 +274,7 @@ def identify_widget(key, c):
 
 
 CORNERS = True
-MOCK = set()   # mock-ups awaiting the owner's go (2026-12-05): {6, 8, 10}; the export never sets it
+MOCK = {6, 8}   # owner 2026-12-05: shot 6's level bar and shot 8's one-bird catalog are in; 10 (home screen) stays a mock-up
 # Clean colour backgrounds (owner 2026-12-03: birds don't pop on the shared olive photo). Set BG_MODE='color' to use them.
 # (centre, edge) per shot: the hue opposite the bird, light behind it, deeper at the edges.
 BG_MODE = 'color'      # owner chose colour 2026-12-03; None = old woodland photo

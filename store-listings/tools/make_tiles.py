@@ -1,4 +1,4 @@
-"""Build shot 4's tile pictures into photos/ (gitignored). Sources are the app's own files and the owner's photos.
+"""Build shot 4's tile pictures and shot 8's catalog tiles into photos/ (gitignored). Sources are the app's own files and the owner's photos.
 
   Sounds:    spectrogram of three notes of the app's "Spinus tristis - Song #1.m4a" (iOS release/5.10.0, Common/Resources/Songs),
              thick strokes so it reads at App Store size
@@ -67,6 +67,14 @@ def main(ios, dl):
     sheet.save(os.path.join(PH, 'tile-photo-amegfi.png'))
     # Videos: the rear view as a paused frame (render_shots draws the play button and the progress bar)
     cover(cut('american-goldfinch-rear-view-8k.png'), W_, H_, (205, 228, 190), (140, 178, 120), -.05).save(os.path.join(PH, 'tile-video-amegfi.png'))
+    # Shot 8: one bird's community catalog, the owner's four goldfinch photos as square tiles (owner 2026-12-05)
+    S = 1100
+    on(cut('american-goldfinch-in-flight-8k.png'), S, S, (150, 200, 236), (214, 234, 246), .98).save(os.path.join(PH, 'cat-amegfi-flight.png'))
+    on(cut('american-goldfinch-bark-perch-8k.png'), S, S, (196, 222, 170), (120, 160, 98), 1.0, 30).save(os.path.join(PH, 'cat-amegfi-bark.png'))
+    cover(cut('american-goldfinch-rear-view-8k.png'), S, S, (236, 222, 190), (205, 182, 140), .02).save(os.path.join(PH, 'cat-amegfi-rear.png'))
+    on(cut('american-goldfinch-master-8k.png'), S, S, (170, 214, 240), (108, 180, 228), 1.05, 40).save(os.path.join(PH, 'cat-amegfi-master.png'))
+    # Shot 10 mock-up only (not approved): the goldfinch in flight for the home screen
+    fl = cut('american-goldfinch-in-flight-8k.png'); fl.resize((2400, round(fl.height * 2400 / fl.width)), Image.LANCZOS).save(os.path.join(PH, 'fly-amegfi.png'))
     print('tiles written to', PH)
 
 

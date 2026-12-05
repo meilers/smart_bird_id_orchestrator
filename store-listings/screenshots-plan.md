@@ -391,7 +391,7 @@ iPhone, iPad, Duo inner and outer. Previews: `mockups/set-1-10/sheet-<lang>-<siz
 | # | Headline (en-US) | Visual | Card / tag | Background |
 |---|---|---|---|---|
 | 4 | EVERY BIRD, / UP CLOSE. | American Goldfinch (**photo to buy**) | American Goldfinch / Sounds · Photos · Videos (the bird page's three buttons) | sky blue, light |
-| 5 | SEE WHO'S / AROUND YOU. | American Robin (the owner's own 8K cut-out, 2026-12-05; standing, toes on the card's top edge) | American Robin / Backyard birds near you (`garden.title`, free list) | royal blue |
+| 5 | SEE WHO'S / AROUND YOU. | American Robin (the owner's own 8K cut-out, 2026-12-05; standing on "near you" pulse rings, a blue map pin by its head) | American Robin / Backyard birds near you (`garden.title`, free list) | royal blue |
 | 6 | LEVEL UP / EVERY OUTING. | Red-winged Blackbird in flight (owner's photo) | Level 17 / 205 XP to level 18 (Android 3.17.0 demo, §18) | yellow, light |
 | 7 | LEARN AS / YOU PLAY. | Cedar Waxwing (**photo to buy**) | Cedar Waxwing / Correct! (green) | sky blue, light |
 | 8 | THE COMMUNITY'S / BEST SHOTS. | 3 catalog tiles (our cardinal, chickadee, jay) with the gold medal icon | From the community / Medal | coral, light |

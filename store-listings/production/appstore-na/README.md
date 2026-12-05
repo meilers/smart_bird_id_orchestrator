@@ -1,23 +1,20 @@
-# Smart Bird ID (NA): App Store screenshots 1–4 and 8–10
+# Smart Bird ID (NA): App Store screenshots 1–4, 6 and 8–10
 
 Store, 2026-12-03. Made with `tools/render_production.py`; words in `tools/shot_text.py`. **You upload; Store never signs in.**
 
-Shots: 01 Photo ID, 02 Sound ID, 03 Life list, 04 Bird page (American Goldfinch, owner's photo), 08 Community catalog,
-09 Stickers, 10 Identify widget (exported 2026-12-04, 280 files). **Shots 05–07 are added once their photos are in** (`stock-photos.md`, status section); then re-export and upload
+Shots: 01 Photo ID, 02 Sound ID, 03 Life list, 04 Bird page (American Goldfinch, owner's photo), 06 Level (Red-winged
+Blackbird in flight, owner's photo), 08 Community catalog, 09 Stickers, 10 Identify widget (160 files). **Shots 05 and 07 are
+added once their photos are in** (`stock-photos.md`, status section); then re-export and upload
 all 10 in order.
 
-**Upload `treatment-A-xp-tinted/` (owner, 2026-12-05). No test.** B is kept only for reference; don't upload it.
-
-| Folder | Shot 3's "+100 XP · New species" | Role |
-|---|---|---|
-| `treatment-A-xp-tinted/` | light tinted tag, like the other cards | **Upload this** |
-| `treatment-B-xp-filled/` | the app's filled green→blue XP badge | Not used (the test was dropped, owner 2026-12-05) |
+**Upload the `upload/` folder.** One set, no test (owner, 2026-12-05). Shot 3 has the app's "+100 XP" badge floating by the
+Blue Jay, and its card says "Bird #85 on your life list" (owner, 2026-12-05). The earlier A/B folders are gone.
 
 (The "Every bird. Free. / No ads." variant was dropped, owner 2026-12-03.)
 
 ## What's here
 
-- `<treatment>/<language>/<device>/01-photo-id.png`, `02-sound-id.png`, `03-life-list.png`, `04-bird-page.png`, `08-community-catalog.png`,
+- `upload/<language>/<device>/01-photo-id.png`, `02-sound-id.png`, `03-life-list.png`, `04-bird-page.png`, `06-level.png`, `08-community-catalog.png`,
   `09-stickers.png`, `10-identify-widget.png`
 - **Languages:** `en-US`, `es-MX`, `fr-CA`, `fr-FR`.
 - `_check/`: contact sheets and previews, for checking only, **don't upload**.
@@ -39,7 +36,7 @@ all 10 in order.
 
 1. In the 5.10.0 version page, for each localization (**English (U.S.), Spanish (Mexico), French (Canada), French (France)**),
    delete the old screenshots in each tab above.
-2. Upload the files from `treatment-A-xp-tinted/<language>/<device>/` in number order.
+2. Upload the files from `upload/<language>/<device>/` in number order.
 3. Submit with 5.10.0. The screenshots go live when 5.10.0 does.
 
 - **`fr-FR`** is new with 5.10.0 (`console-steps.md` §1).
@@ -64,6 +61,8 @@ all 10 in order.
 - **"Adult male":** the app's Macho adulto / Mâle adulte.
 - **Sound type (shot 2):** the app's sound-type pill, "Fee-bee song" / "Canto fee-bee" / "Chant fee-bee" (the chickadee's
   song). The app shows no confidence word in Sound ID, so there's none on the card.
-- **XP (shot 3):** the app's XP badge, "+100 XP · New species" / "+100 XP · Especie nueva" / "+100 XP · Nouvelle espèce".
+- **Shot 3:** the app's XP chip "+100 XP" (profileV3.xpGain; 100 = ProfileV3Rules.xpNewSpecies), floating by the bird; the card
+  is the app's life-list line, "Bird #85 on your life list" / "Ave n.º 85 de tu lista de vida" / "Oiseau nº 85 de votre liste à vie"
+  (saved.progress.lifeList; **85 is a demo number, to check against the 5.10.0 demo data**).
   A new species earns 100 XP in the app.
 - **fr-FR** differs only in shot 3: "CRÉEZ VOTRE / LISTE À VIE."

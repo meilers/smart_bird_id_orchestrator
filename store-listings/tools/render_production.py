@@ -2,9 +2,8 @@
 
 Usage: python3 tools/render_production.py
 Output: production/appstore-na/
-  treatment-A-xp-tinted/<locale>/<device>/01-photo-id.png, 02-sound-id.png, 03-life-list.png
-  treatment-B-xp-filled/<locale>/<device>/...   same shots 1-2; shot 3's XP tag as the app's filled chip
-  _check/contact-sheet-A.png, contact-sheet-B.png   (not for upload)
+  upload/<locale>/<device>/01-photo-id.png ... 10-identify-widget.png
+  _check/contact-sheet.png, overview-iphone-<locale>.png   (not for upload)
 Devices (Apple spec read 2026-12-03): iPhone 6.3" 1206x2622 = REQUIRED (Dynamic Island, medium); iPhone 6.9" 1320x2868 =
 optional (large); iPad 13" 2064x2752 = required. iPhone Duo inner 2007x2853 + outer 1398x2034 (badge "made for iPhone Duo").
 Every file: exact size, RGB (no alpha), PNG.
@@ -23,7 +22,7 @@ NAMES = {1: '01-photo-id', 2: '02-sound-id', 3: '03-life-list', 4: '04-bird-page
          7: '07-academy-quiz', 8: '08-community-catalog', 9: '09-stickers', 10: '10-identify-widget'}
 PENDING = {5, 7}   # photos not bought yet (placeholders never ship); remove a number when its photo is in photos/
 NAMES = {n: v for n, v in NAMES.items() if n not in PENDING}
-TREATMENTS = {'treatment-A-xp-tinted': False, 'treatment-B-xp-filled': True}   # value = R.XP_FILLED for shot 3
+TREATMENTS = {'upload': False}   # one set (owner 2026-12-05: no test; shot 3's XP floats by the bird). Value = R.XP_FILLED (unused now)
 OUT = os.path.join(R.ROOT, 'production', 'appstore-na')
 
 
@@ -38,7 +37,7 @@ def save(png, key, dev):
 
 def main():
     # clear only what this script makes (and older layouts); README.md stays
-    for d in list(TREATMENTS) + LANGS + ['_check', '_renders', 'treatment-A-life-list', 'treatment-B-free']:
+    for d in list(TREATMENTS) + LANGS + ['_check', '_renders', 'treatment-A-life-list', 'treatment-B-free', 'treatment-A-xp-tinted', 'treatment-B-xp-filled']:
         shutil.rmtree(os.path.join(OUT, d), ignore_errors=True)
     report = []
     for lang in LANGS:
@@ -78,7 +77,13 @@ def main():
         sheet = Image.new('RGB', (max(r.width for r in rows), 720 * len(rows)), 'white')
         for i, r in enumerate(rows):
             sheet.paste(r, (0, 720 * i))
-        sheet.save(os.path.join(chk, f'contact-sheet-{t.split("-")[1]}.png'))
+        sheet.save(os.path.join(chk, 'contact-sheet.png'))
+    for lang in LANGS:                                                   # one small iPhone row per language, for a quick look
+        ims = [Image.open(os.path.join(OUT, list(TREATMENTS)[0], lang, SMALL, f'{NAMES[n]}.png')).resize((396, 860)) for n in NAMES]
+        row = Image.new('RGB', (len(ims) * 412 + 16, 892), 'white')
+        for i, im in enumerate(ims):
+            row.paste(im, (16 + i * 412, 16))
+        row.save(os.path.join(chk, f'overview-iphone-{lang}.png'))
     print('\n'.join(report))
 
 

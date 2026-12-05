@@ -246,6 +246,7 @@ SHOTS = {
             bscale={'appstore-iphone-6.9': .90, 'appstore-ipad-13': .99, 'play-phone': .87, 'play-tablet': .99, 'appstore-duo-inner': .99, 'appstore-duo-outer': .99}, head=(.30, .22),
             tint='hue-rotate(2deg) saturate(.98) brightness(1.14)', glow=1.9),                   # bright spring
     3: dict(line1='Build your', line2='life list.', stack=['Black-capped Chickadee', 'Northern Cardinal'], bird='na-life-blue-jay.webp', anchor=.44, head=(.45, .30),
+            xpfloat=(.74, .0),   # owner 2026-12-05: the app's +100 XP chip floats above-right of the jay
             bscale={'appstore-iphone-6.9': 2.10, 'appstore-ipad-13': 2.40, 'play-phone': 2.20, 'play-tablet': 2.30, 'appstore-duo-inner': 2.40, 'appstore-duo-outer': 2.40},   # capped by fit-above-stack
             tint='sepia(.25) saturate(1.1) hue-rotate(-12deg) brightness(1.08)', glow=1.6),     # warm, so the blue pops
     31: dict(line1='Every bird. Free.', line2='No ads.', bird='na-life-blue-jay.webp', anchor=.44, head=(.45, .30),

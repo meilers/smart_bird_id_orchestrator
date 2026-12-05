@@ -15,7 +15,8 @@ Sources:
 LIFE = 85 is a DEMO count until the Dec 7 capture.
 """
 LIFE = 85
-XP_TAG = True    # owner chose the XP badge on shot 3, 2026-12-03 (shot 3 tag: the app's XP line, not the life-list line)
+XP_TAG = False   # owner 2026-12-05: '+100 XP' floats by the bird (render_shots xpfloat); the card shows the life-list line again
+                 # (was True from 2026-12-03: the card's tag was the app's XP line)
 
 TEXT = {
     'en-US': {

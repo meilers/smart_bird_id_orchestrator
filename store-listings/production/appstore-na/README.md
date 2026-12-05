@@ -2,7 +2,8 @@
 
 Store, 2026-12-03. Made with `tools/render_production.py`; words in `tools/shot_text.py`. **You upload; Store never signs in.**
 
-Shots: 01 Photo ID, 02 Sound ID, 03 Life list, 04 Bird page (American Goldfinch, owner's photo), 06 Level (Red-winged
+Shots: 01 Photo ID, 02 Sound ID, 03 Life list, 04 Bird page (American Goldfinch, owner's photo, with Sounds / Photos / Videos /
+Range map tiles), 06 Level (Red-winged
 Blackbird in flight, owner's photo), 08 Community catalog, 09 Stickers, 10 Identify widget (160 files). **Shots 05 and 07 are
 added once their photos are in** (`stock-photos.md`, status section); then re-export and upload
 all 10 in order.

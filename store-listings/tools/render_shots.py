@@ -70,7 +70,7 @@ CARDS = {  # shot: (name, tag, tag colour). Facts only: no buttons anywhere (own
 
 
 XP_FILLED = False      # owner chose the tinted tag (same style as cards 1 and 2), 2026-12-03; True = the app's filled XP chip
-TILE_BIRD_W, TILE_BIRD_X, TILE_W = 1.45, .37, .23   # shot 4 tiles: bird width and body position (x frame), tile size cap (x frame)
+TILE_BIRD_W, TILE_BIRD_X, TILE_W = 1.35, .34, .29   # shot 4 tiles: bird width and body position (x frame), tile size cap (x frame)
 TILE_ICONS = {   # simple line icons in the accent blue (SF Symbols-like): speaker, photo, play, map
     'sounds': '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19.5 5.5a9 9 0 0 1 0 13"/>',
     'photos': '<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5.5-5.5L5 20"/>',
@@ -80,7 +80,7 @@ TILE_ICONS = {   # simple line icons in the accent blue (SF Symbols-like): speak
 TAG_PX = 64            # card tag size at k=1; was 46, owner "bigger tags" 2026-12-03
 
 
-def std_card(n, k, font):
+def std_card(n, k, font, notag=False):
     name, tag, col, *extra = CARDS[n]
     if LANG:
         name, tag = shot_text.cards_all(LANG)[n]
@@ -97,11 +97,11 @@ def std_card(n, k, font):
 .ct{{font:800 {96*k}px/1.05 {font};color:#000;letter-spacing:-.015em;white-space:nowrap}}
 .tg{{display:inline-block;white-space:nowrap;margin-top:{22*k}px;font:700 {TAG_PX*k}px/1 {font};color:{col};background:{tagbg};
   border-radius:{60*k}px;padding:{18*k}px {34*k}px}}
-</style><div class="ct">{name}</div><div class="tg">{tag}</div>
+</style><div class="ct">{name}</div>{'' if notag else f'<div class="tg">{tag}</div>'}
 <script>(function(){{var t=document.querySelector('.ct'),w=t.parentNode.clientWidth-{120*k},s=Math.min(1,w/t.scrollWidth);
 if(s<1)t.style.fontSize=({96*k}*s)+'px';
-var g=document.querySelector('.tg'),gw=g.parentNode.clientWidth-{120*k},gs=Math.min(1,gw/g.scrollWidth);
-if(gs<1)g.style.fontSize=({TAG_PX*k}*gs)+'px';}})();</script>"""
+var g=document.querySelector('.tg');if(g){{var gw=g.parentNode.clientWidth-{120*k},gs=Math.min(1,gw/g.scrollWidth);
+if(gs<1)g.style.fontSize=({TAG_PX*k}*gs)+'px';}}}})();</script>"""
 
 
 def card_h(k):
@@ -260,6 +260,8 @@ SHOTS = {
              bscale={'appstore-iphone-6.9': 1.74, 'appstore-ipad-13': 2.30, 'play-phone': 1.97, 'play-tablet': 2.13, 'appstore-duo-inner': 1.95, 'appstore-duo-outer': 2.10},
              tint='sepia(.25) saturate(1.1) hue-rotate(-12deg) brightness(1.08)', glow=1.6),    # PPO test variant for shot 3
     4: dict(line1='Every bird,', line2='up close.', bird='na-extra-american-goldfinch.webp', head=(.70, .16),   # owner's photo 2026-12-04
+            notag=True, tiles={'sounds': 'tile-sound-amegfi.png', 'photos': 'tile-photo-amegfi.png', 'videos': 'tile-video-amegfi.png',
+                               'range': 'tile-range-amegfi.png'},   # owner 2026-12-05: the bird page's sections as tiles; name-only card (tools/make_tiles.py)
             bscale={'appstore-iphone-6.9': 1.58, 'appstore-ipad-13': 1.804, 'appstore-duo-inner': 1.748, 'appstore-duo-outer': 1.718, 'play-phone': 1.889, 'play-tablet': 1.845},   # bird 1.7 x frame width, or less so the whole photo fits between headline and card
             bl={'appstore-iphone-6.9': 30.99, 'appstore-ipad-13': 23.08, 'appstore-duo-inner': 24.69, 'appstore-duo-outer': 25.51, 'play-phone': 30.68, 'play-tablet': 27.36}),   # tail tip (x .353 of the image) 6% from the left edge; the hook runs off both sides
     5: dict(line1="See who's", line2='around you.', free=lambda key, c: photo_pending(key, c, 'American Robin')),
@@ -283,6 +285,7 @@ def page(n, key, c):
             sh['stack'] = shot_text.stack(LANG)
     W, H, m, k = c['W'], c['H'], c['m'], c['k']
     bg = background(key, W, H)
+    ch = card_h(k) - ((22 + 36 + TAG_PX) * k if sh.get('notag') else 0)   # a name-only card is one tag shorter
     font = c['font']
     hfont = IOS_FONT if 'appstore' in key else font
     card_w = f"width:{c['cw']}px;" if c['cw'] else f"right:{m}px;"
@@ -295,9 +298,9 @@ def page(n, key, c):
         bwpx = c['bw'] * sc
         iw, ih = Image.open(os.path.join(PH, img)).size
         if sh.get('tiles'):                      # shot 4 with tiles: a smaller bird on the left, the tiles column on the right
-            bwpx = min(TILE_BIRD_W * W, (H - c['cb'] - card_h(k) - c['ht'] - 2 * c['hs'] * 1.1 - 40 * k) * iw / ih)
+            bwpx = min(TILE_BIRD_W * W, (H - c['cb'] - ch - c['ht'] - 2 * c['hs'] * 1.1 - 40 * k) * iw / ih)
         if 'bscale' in sh:                       # centre the bird between the headline and the card
-            top_ = c['ht'] + 2 * c['hs'] * 1.1 + 40 * k; bot_ = H - c['cb'] - card_h(k) + 30 * k + (110 * k if sh.get('stack') else 0)   # shot 3: tail tucks behind the stack
+            top_ = c['ht'] + 2 * c['hs'] * 1.1 + 40 * k; bot_ = H - c['cb'] - ch + 30 * k + (110 * k if sh.get('stack') else 0)   # shot 3: tail tucks behind the stack
             if 'stack' in sh and bwpx * ih / iw > bot_ - top_:   # shrink to fit above the stack
                 bwpx = (bot_ - top_) * iw / ih
             btop = max(top_, (top_ + bot_ - bwpx * ih / iw) / 2)
@@ -350,19 +353,35 @@ def page(n, key, c):
                      f'box-shadow:0 {14*k:.0f}px {34*k:.0f}px rgba(0,0,0,.28)">+100 XP</div>')
     if sh.get('tiles'):                          # the bird page's sections as square tiles, stacked on the right (owner idea 2026-12-05)
         tt = shot_text.tiles(LANG or 'en-US')
-        top_ = c['ht'] + 2 * c['hs'] * HS_SCALE.get(key, 1) + 90 * k; bot_ = H - c['cb'] - card_h(k) - 60 * k
+        top_ = c['ht'] + 2 * c['hs'] * HS_SCALE.get(key, 1) + 90 * k; bot_ = H - c['cb'] - ch - 60 * k
         g = 36 * k; n_ = len(tt)
         ts = min((bot_ - top_ - (n_ - 1) * g) / n_, TILE_W * W)
         x = W - m - ts; y0 = top_ + (bot_ - top_ - n_ * ts - (n_ - 1) * g) / 2
         hf = hfont.replace('"', "'"); ff = font.replace('"', "'")
+        imgs = sh['tiles'] if isinstance(sh['tiles'], dict) else {}
         for i, (icon, label) in enumerate(tt):
             y = y0 + i * (ts + g)
-            body += (f'<div style="position:absolute;left:{x:.0f}px;top:{y:.0f}px;width:{ts:.0f}px;height:{ts:.0f}px;background:#fff;'
-                     f'border-radius:{ts*.16:.0f}px;box-shadow:0 {16*k:.0f}px {40*k:.0f}px rgba(0,0,0,.22);display:flex;flex-direction:column;'
-                     f'align-items:center;justify-content:center;gap:{ts*.07:.0f}px;padding:0 {ts*.06:.0f}px;box-sizing:border-box">'
-                     f'<svg width="{ts*.36:.0f}" height="{ts*.36:.0f}" viewBox="0 0 24 24" fill="none" stroke="#0A84FF" stroke-width="2" '
-                     f'stroke-linecap="round" stroke-linejoin="round">{TILE_ICONS[icon]}</svg>'
-                     f'<div style="font:700 {ts*.13:.0f}px/1.08 {ff};color:#000;text-align:center">{label}</div></div>')
+            tile = (f'position:absolute;left:{x:.0f}px;top:{y:.0f}px;width:{ts:.0f}px;height:{ts:.0f}px;background:#fff;overflow:hidden;'
+                    f'border-radius:{ts*.16:.0f}px;box-shadow:0 {16*k:.0f}px {40*k:.0f}px rgba(0,0,0,.22);box-sizing:border-box;')
+            lab = f'font:700 {ts*.115:.0f}px/1.05 {ff};color:#000;text-align:center;white-space:normal'
+            if icon in imgs:                     # real content: the picture on top, the app's word below
+                ih_ = ts * .72
+                play = (f'<div style="position:absolute;left:50%;top:{ih_/2:.0f}px;width:{ts*.26:.0f}px;height:{ts*.26:.0f}px;'
+                        f'transform:translate(-50%,-50%);border-radius:50%;background:rgba(0,0,0,.45);'
+                        f'border:{max(3, 4*k):.0f}px solid rgba(255,255,255,.95);box-sizing:border-box">'
+                        f'<div style="position:absolute;left:54%;top:50%;transform:translate(-50%,-50%);width:0;height:0;'
+                        f'border-left:{ts*.085:.0f}px solid #fff;border-top:{ts*.055:.0f}px solid transparent;'
+                        f'border-bottom:{ts*.055:.0f}px solid transparent"></div></div>') if icon == 'videos' else ''
+                body += (f'<div style="{tile}"><img src="../../photos/{imgs[icon]}" style="position:absolute;left:0;top:0;'
+                         f'width:{ts:.0f}px;height:{ih_:.0f}px;object-fit:cover">{play}'
+                         f'<div style="position:absolute;left:{ts*.05:.0f}px;right:{ts*.05:.0f}px;top:{ih_:.0f}px;bottom:0;display:flex;'
+                         f'align-items:center;justify-content:center;{lab}">{label}</div></div>')
+            else:                                # icon only
+                body += (f'<div style="{tile}display:flex;flex-direction:column;align-items:center;justify-content:center;'
+                         f'gap:{ts*.07:.0f}px;padding:0 {ts*.06:.0f}px">'
+                         f'<svg width="{ts*.36:.0f}" height="{ts*.36:.0f}" viewBox="0 0 24 24" fill="none" stroke="#0A84FF" stroke-width="2" '
+                         f'stroke-linecap="round" stroke-linejoin="round">{TILE_ICONS[icon]}</svg>'
+                         f'<div style="{lab}">{label}</div></div>')
     if sh.get('corners'):
         corner = round(96 * min(k, 1.15)); stroke = round(12 * min(k, 1.15)); rad = round(28 * min(k, 1.15))
         cs = f'position:absolute;width:{corner}px;height:{corner}px;border:0 solid rgba(255,255,255,.92);'
@@ -381,7 +400,7 @@ def page(n, key, c):
                      f'box-shadow:0 {12*k}px {40*k}px rgba(0,0,0,.25);padding:{22*k}px {60*k-inset}px;'
                      f'font-weight:700;font-size:{44*k}px;color:rgba(60,60,67,{.85 - i*.15:.2f});white-space:nowrap">{nm}</div>')
     if not sh.get('nocard'):
-        body += f'<div class="card">{std_card(n, k, font)}</div>'
+        body += f'<div class="card">{std_card(n, k, font, sh.get('notag'))}</div>'
     if sh.get('free'):
         body += sh['free'](key, dict(c, light=BG_MODE == 'color' and LIGHT and n in BG_LIGHT))
     if sh.get('panel'):

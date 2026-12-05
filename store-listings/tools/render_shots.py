@@ -133,6 +133,33 @@ def sticker_fan(key, c):
     return ''.join(out)
 
 
+QUIZ_POS = (0, 3, 1, 2)    # grid slots (row-major) for answers 0..3: the right one first, top-left
+
+
+def quiz_h(k):
+    return (2 * 50 + 66 * 1.1 + 34 + 2 * 150 + 26) * k
+
+
+def quiz_panel(key, c):
+    """Shot 7. The app's quiz: its question and four answers, the right one green with a tick (owner idea 2026-12-05)."""
+    W, H, m, k = c['W'], c['H'], c['m'], c['k']
+    q, ans = shot_text.QUIZ[LANG or 'en-US']
+    pw = c['cw'] or (W - 2 * m); font = c['font'].replace('"', "'")
+    tick = (f'<svg width="{54*k:.0f}" height="{54*k:.0f}" viewBox="0 0 24 24" style="flex:none"><circle cx="12" cy="12" r="12" fill="#fff"/>'
+            f'<path d="M6.8 12.4l3.4 3.4 7-7.4" stroke="#0CA948" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+    cells = [''] * 4
+    for i, a in enumerate(ans):
+        ok = i == 0
+        st = ('background:#0CA948;color:#fff;box-shadow:0 ' + f'{10*k:.0f}px {24*k:.0f}px rgba(12,169,72,.35)') if ok else 'background:#F2F2F7;color:#1C1C1E'
+        cells[QUIZ_POS[i]] = (f'<div style="{st};border-radius:{34*k:.0f}px;height:{150*k:.0f}px;display:flex;align-items:center;justify-content:center;'
+                              f'gap:{16*k:.0f}px;padding:0 {24*k:.0f}px;box-sizing:border-box;font:{800 if ok else 700} {46*k:.0f}px/1.05 {font};'
+                              f'text-align:center;letter-spacing:-.01em">{tick if ok else ""}<span>{a}</span></div>')
+    return (f'<div style="position:absolute;left:{m}px;width:{pw}px;bottom:{c["cb"]}px;box-sizing:border-box;background:#fff;'
+            f'border-radius:{60*k:.0f}px;padding:{50*k:.0f}px;box-shadow:0 {30*k:.0f}px {80*k:.0f}px rgba(0,0,0,.35)">'
+            f'<div style="font:800 {66*k:.0f}px/1.1 {font};color:#000;letter-spacing:-.015em;margin-bottom:{34*k:.0f}px">{q}</div>'
+            f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:{26*k:.0f}px">{"".join(cells)}</div></div>')
+
+
 def photo_pending(key, c, label):
     """Placeholder where a not-yet-bought photo goes. Never ships."""
     W, H, k = c['W'], c['H'], c['k']
@@ -266,7 +293,9 @@ SHOTS = {
             bl={'appstore-iphone-6.9': 30.99, 'appstore-ipad-13': 23.08, 'appstore-duo-inner': 24.69, 'appstore-duo-outer': 25.51, 'play-phone': 30.68, 'play-tablet': 27.36}),   # tail tip (x .353 of the image) 6% from the left edge; the hook runs off both sides
     5: dict(line1="See who's", line2='around you.', bird='na-extra-american-robin.webp', head=(.45, .12),   # owner's photo 2026-12-05 (8K cut-out)
             stand=.62, pin=(.55, 1.08, .16), bl={'appstore-iphone-6.9': 50, 'appstore-ipad-13': 50, 'appstore-duo-inner': 50, 'appstore-duo-outer': 50, 'play-phone': 50, 'play-tablet': 50}),
-    7: dict(line1='Learn as', line2='you play.', free=lambda key, c: photo_pending(key, c, 'Cedar Waxwing')),
+    7: dict(line1='Learn as', line2='you play.', bird='na-extra-cedar-waxwing.webp', head=(.70, .14),   # owner's photo 2026-12-05 (8K cut-out)
+            stand=1.0, quiz=True, fade=True, nocard=True, free=lambda key, c: quiz_panel(key, c),
+            bl={'appstore-iphone-6.9': 50, 'appstore-ipad-13': 50, 'appstore-duo-inner': 50, 'appstore-duo-outer': 50, 'play-phone': 50, 'play-tablet': 50}),
     8: dict(line1="The community's", line2='best shots.', free=lambda key, c: catalog_tiles(key, c)),
     10: dict(line1='Identify in', line2='one tap.', free=lambda key, c: identify_widget(key, c), nocard=True),
     6: dict(line1='Level up', line2='every outing.', bird='na-extra-red-winged-blackbird.webp', head=(.15, .72),   # owner's photo 2026-12-05, replaces the bluebird
@@ -287,6 +316,7 @@ def page(n, key, c):
     W, H, m, k = c['W'], c['H'], c['m'], c['k']
     bg = background(key, W, H)
     ch = card_h(k) - ((22 + 36 + TAG_PX) * k if sh.get('notag') else 0)   # a name-only card is one tag shorter
+    if sh.get('quiz'): ch = quiz_h(k)                                    # shot 7: the quiz panel stands where the card goes
     font = c['font']
     hfont = IOS_FONT if 'appstore' in key else font
     card_w = f"width:{c['cw']}px;" if c['cw'] else f"right:{m}px;"
@@ -308,6 +338,7 @@ def page(n, key, c):
         if sh.get('stand'):                      # a standing bird (shot 5 robin): as tall as fits, its toes on the card's top edge
             top_ = c['ht'] + 2 * c['hs'] * HS_SCALE.get(key, 1) * 1.1 + 60 * k; bot_ = H - c['cb'] - ch + 8 * k
             if sh.get('pin'): bot_ -= 150 * k    # room under the toes for the "near you" rings
+            if sh.get('quiz'): bot_ -= 40 * k    # the tail tip clears the quiz panel
             bwpx = min(sh['stand'] * W, (bot_ - top_) * iw / ih); btop = bot_ - bwpx * ih / iw
         bl = sh.get('bl', c['bl']); bl = bl.get(key, c['bl']) if isinstance(bl, dict) else bl
         if sh.get('tiles'):                      # bird body (x .70 of the image) at TILE_BIRD_X of the frame
@@ -318,7 +349,9 @@ def page(n, key, c):
                 bl = bwpx / 2 / W * 100
         hx, hy = sh.get('head', (.5, .5))                                       # light centred on the bird (or its head)
         spot = (W * bl / 100 - bwpx / 2 + hx * bwpx, btop + hy * bwpx * ih / iw, bwpx * (.5 if 'head' in sh else .62))
-        body += f'<img class="bird" style="width:{bwpx}px;top:{btop}px;left:{bl}%" src="../../photos/{img}">'
+        fade = (';-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)'   # the branch ends fade out
+                if sh.get('fade') else '')
+        body += f'<img class="bird" style="width:{bwpx}px;top:{btop}px;left:{bl}%{fade}" src="../../photos/{img}">'
         if sh.get('check'):                                                     # white-stroke check in a circle
             cx_, cy_, r_ = sh['check']
             x0 = W * bl / 100 - bwpx / 2; cxp = x0 + cx_ * bwpx; cyp = btop + cy_ * bwpx * ih / iw; rp = r_ * bwpx

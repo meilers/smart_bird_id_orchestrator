@@ -127,6 +127,14 @@ FORM_AMEGFI = {'en-US': 'Adult male, breeding', 'es-MX': 'Macho adulto, reproduc
                'fr-CA': 'Mâle adulte, nuptial', 'fr-FR': 'Mâle adulte, nuptial'}
 
 
+# Shot 7 quiz panel: the app's own question (quiz.question.title; es-419 has none, so the app falls back to es) and the bird
+# list's names (smartbirdid.sqlite3 comNameEn / EsMx / FrCa / Fr), release/5.10.0. Answer 0 is right. Owner 2026-12-05.
+QUIZ = {'en-US': ('What bird is this?', ['Cedar Waxwing', 'Bohemian Waxwing', 'Tufted Titmouse', 'Northern Cardinal']),
+        'es-MX': ('¿Qué ave es ésta?', ['Chinito', 'Ampelis Europeo', 'Herrerillo Bicolor', 'Cardenal Rojo']),
+        'fr-CA': ('Quel est cet oiseau?', ['Jaseur d’Amérique', 'Jaseur boréal', 'Mésange bicolore', 'Cardinal rouge']),
+        'fr-FR': ('Quel est cet oiseau?', ['Jaseur d’Amérique', 'Jaseur boréal', 'Mésange bicolore', 'Cardinal rouge'])}
+
+
 def cards_all(lang):
     t = TEXT[lang]
     c = cards(lang)

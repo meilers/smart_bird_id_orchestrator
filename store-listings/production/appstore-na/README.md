@@ -1,12 +1,11 @@
-# Smart Bird ID (NA): App Store screenshots 1–6 and 8–10
+# Smart Bird ID (NA): App Store screenshots 1–10
 
 Store, 2026-12-03. Made with `tools/render_production.py`; words in `tools/shot_text.py`. **You upload; Store never signs in.**
 
 Shots: 01 Photo ID, 02 Sound ID, 03 Life list, 04 Bird page (American Goldfinch, owner's photo, with Sounds / Photos / Videos /
 Range map tiles; card "Adult male, breeding"), 05 Backyard birds (American Robin, owner's photo, on "near you" rings with a map pin), 06 Level (Red-winged
-Blackbird in flight, owner's photo), 08 Community catalog, 09 Stickers, 10 Identify widget (180 files). **Shot 07 is
-added once its photo is in** (`stock-photos.md`, status section); then re-export and upload
-all 10 in order.
+Blackbird in flight, owner's photo), 07 Quiz (Cedar Waxwing, owner's photo, with the app's quiz panel), 08 Community catalog,
+09 Stickers, 10 Identify widget (200 files). **All 10 are in**; upload them in order.
 
 **Upload the `upload/` folder.** One set, no test (owner, 2026-12-05). Shot 3 has the app's "+100 XP" badge floating by the
 Blue Jay, and its card says "New species" (owner, 2026-12-05). The earlier A/B folders are gone.

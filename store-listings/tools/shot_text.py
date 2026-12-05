@@ -15,8 +15,8 @@ Sources:
 LIFE = 85 is a DEMO count until the Dec 7 capture.
 """
 LIFE = 85
-XP_TAG = False   # owner 2026-12-05: '+100 XP' floats by the bird (render_shots xpfloat); the card shows the life-list line again
-                 # (was True from 2026-12-03: the card's tag was the app's XP line)
+XP_TAG = False   # owner 2026-12-05: '+100 XP' floats by the bird (render_shots xpfloat); the card's tag is 'New species' alone
+                 # (was True from 2026-12-03: the card's tag was the app's whole XP line). The life-list line is no longer used.
 
 TEXT = {
     'en-US': {
@@ -61,7 +61,7 @@ TEXT = {
 
 def cards(lang):
     t = TEXT[lang]
-    return {1: (t['cardinal'], t['adult_male']), 2: (t['chickadee'], t['song']), 3: (t['jay'], t['xp'] if XP_TAG else t['life']),
+    return {1: (t['cardinal'], t['adult_male']), 2: (t['chickadee'], t['song']), 3: (t['jay'], t['xp'] if XP_TAG else t['xp'].split(' · ', 1)[1]),   # owner 2026-12-05: 'New species' (profileV3.newSpeciesSingle)
             31: (t['jay'], t['page'])}
 
 

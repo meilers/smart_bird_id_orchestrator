@@ -56,7 +56,7 @@ def ring_visual(k, level=12, progress=.82):
 
 
 CARDS = {  # shot: (name, tag, tag colour). Facts only: no buttons anywhere (owner 2026-12-03).
-    3: ('Blue Jay', 'Bird #85 on your life list', BLUE, 'check'),   # check after the name = saved (SoundIDv2View.swift:1326)
+    3: ('Blue Jay', 'New species', BLUE, 'check'),   # check after the name = saved (SoundIDv2View.swift:1326)
     31: ('Blue Jay', 'Photos · Sounds · Range map', BLUE),    # PPO variant B: bird page sections   # saved.progress.lifeList; 85 = DEMO until Dec 7
     1: ('Northern Cardinal', 'Adult male', BLUE),
     2: ('Black-capped Chickadee', 'Fee-bee song', SONG),   # the app's sound-type pill (voctype.fee-bee_song); song colour #2E7D32 (voctype_display.json palette)

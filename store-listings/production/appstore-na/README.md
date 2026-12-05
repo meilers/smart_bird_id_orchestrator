@@ -8,7 +8,7 @@ added once their photos are in** (`stock-photos.md`, status section); then re-ex
 all 10 in order.
 
 **Upload the `upload/` folder.** One set, no test (owner, 2026-12-05). Shot 3 has the app's "+100 XP" badge floating by the
-Blue Jay, and its card says "Bird #85 on your life list" (owner, 2026-12-05). The earlier A/B folders are gone.
+Blue Jay, and its card says "New species" (owner, 2026-12-05). The earlier A/B folders are gone.
 
 (The "Every bird. Free. / No ads." variant was dropped, owner 2026-12-03.)
 
@@ -61,8 +61,7 @@ Blue Jay, and its card says "Bird #85 on your life list" (owner, 2026-12-05). Th
 - **"Adult male":** the app's Macho adulto / Mâle adulte.
 - **Sound type (shot 2):** the app's sound-type pill, "Fee-bee song" / "Canto fee-bee" / "Chant fee-bee" (the chickadee's
   song). The app shows no confidence word in Sound ID, so there's none on the card.
-- **Shot 3:** the app's XP chip "+100 XP" (profileV3.xpGain; 100 = ProfileV3Rules.xpNewSpecies), floating by the bird; the card
-  is the app's life-list line, "Bird #85 on your life list" / "Ave n.º 85 de tu lista de vida" / "Oiseau nº 85 de votre liste à vie"
-  (saved.progress.lifeList; **85 is a demo number, to check against the 5.10.0 demo data**).
+- **Shot 3:** the app's XP chip "+100 XP" (profileV3.xpGain; 100 = ProfileV3Rules.xpNewSpecies), floating by the bird; the card's
+  tag is "New species" / "Especie nueva" / "Nouvelle espèce" (profileV3.newSpeciesSingle).
   A new species earns 100 XP in the app.
 - **fr-FR** differs only in shot 3: "CRÉEZ VOTRE / LISTE À VIE."

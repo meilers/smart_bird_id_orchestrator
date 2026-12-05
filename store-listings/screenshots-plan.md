@@ -367,7 +367,7 @@ Renders: `mockups/shot1/`, `shot2/`, `shot3/` (all four sizes); search view: `mo
   text (`PV3Tier.flight`, ProfileV3Delight.swift). The green check after the name stays. **XP ships in 5.10.0: these
   screenshots go live with 5.10.0 or later, never on 5.9.0.** Mock: `mockups/shot3-lifelist-vs-xp.png`.
 - **Shot 3 XP floats by the bird (owner, 2026-12-05).** The app's filled "+100 XP" chip sits above-right of the Blue Jay, like
-  the corners on shot 1 and the waves on shot 2; the card goes back to "Bird #85 on your life list". Replaces the two
+  the corners on shot 1 and the waves on shot 2; the card's tag is "New species" (owner preferred it to the life-list line). Replaces the two
   treatments below; production is one `upload/` set.
 - **Shot 3 XP tag tinted, not filled (owner, 2026-12-03).** The filled green→blue chip looked like a button and broke the card
   system. Now the usual tinted tag in blue, "+100 XP · New species" (`XP_FILLED = False`), like "Adult male" on shot 1. Mock:

@@ -368,7 +368,8 @@ Renders: `mockups/shot1/`, `shot2/`, `shot3/` (all four sizes); search view: `mo
   screenshots go live with 5.10.0 or later, never on 5.9.0.** Mock: `mockups/shot3-lifelist-vs-xp.png`.
 - **Shot 4 tiles (owner, 2026-12-05).** Four square tiles stacked right of the goldfinch: the bird page's sections (iOS
   5.10.0 `BirdViewController`: Sounds / Photos / Videos buttons, the Range map card), each with real content (owner's improvements, same day): three notes of
-  the app's bundled "Spinus tristis - Song #1" as a spectrogram with the app's "Song" pill; a 2x2 gallery of the owner's four
+  the app's bundled "Spinus tristis - Song #1" as a bold spectrogram (the "Song" pill was dropped: unreadable at App Store
+  size); a 2x2 gallery of the owner's four
   goldfinch photos; the owner's rear view as a paused video (small play button, progress bar); and the goldfinch's range map drawn from the app's range pack and land outline as the app's card draws it (June). Words:
   Localizable sounds / images / videos, LocalizableNew rangeMap.title. The card shows the name only. `tools/make_tiles.py`.
 - **Shot 3 XP floats by the bird (owner, 2026-12-05).** The app's filled "+100 XP" chip sits above-right of the Blue Jay, like

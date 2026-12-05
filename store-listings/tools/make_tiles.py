@@ -1,7 +1,7 @@
 """Build shot 4's tile pictures into photos/ (gitignored). Sources are the app's own files and the owner's photos.
 
-  Sounds:    spectrogram of three notes of the app's "Spinus tristis - Song #1.m4a" (iOS release/5.10.0, Common/Resources/Songs);
-             render_shots adds the app's sound-type pill (voctype.song)
+  Sounds:    spectrogram of three notes of the app's "Spinus tristis - Song #1.m4a" (iOS release/5.10.0, Common/Resources/Songs),
+             thick strokes so it reads at App Store size
   Photos:    a 2x2 gallery of the owner's four goldfinch photos (master, bark perch, in flight, rear view)
   Videos:    the owner's rear view as a paused frame (render_shots draws the play button and the progress bar)
   Range map: the app's range pack + world_land_50m.bin, drawn as the app's card does, June (tools/range_tile.py)
@@ -38,7 +38,7 @@ def main(ios, dl):
     wav = os.path.join(tmp, 'song.wav')
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', song, '-ac', '1', '-ar', '22050', wav], check=True)
     A = 1000 / 720                                   # the picture's shape in a tile (render_shots: tile width x 0.72)
-    spectro_tile.draw(wav, os.path.join(PH, 'tile-sound-amegfi.png'), 1000, t0=.245, t1=.64, fmin=2000, fmax=6200, aspect=A)
+    spectro_tile.draw(wav, os.path.join(PH, 'tile-sound-amegfi.png'), 1000, t0=.245, t1=.64, fmin=2000, fmax=6200, aspect=A, color=(0x06, 0x4F, 0xC4), bold=9, rng=30, gamma=.5)
     range_tile.draw(pack, world, 'amegfi', 6, os.path.join(PH, 'tile-range-amegfi.png'), 1200, aspect=A, margin=1.04)
 
     def cut(name):

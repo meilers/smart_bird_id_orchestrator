@@ -376,10 +376,7 @@ def page(n, key, c):
                              f'border-bottom:{pb*.2:.0f}px solid transparent"></div></div>'
                              f'<div style="position:absolute;left:0;right:0;top:{ih_ - ts*.035:.0f}px;height:{ts*.035:.0f}px;background:rgba(255,255,255,.55)">'
                              f'<div style="width:38%;height:100%;background:#0A84FF"></div></div>')
-                if icon == 'sounds':             # the app's sound-type pill (voctype.song, song green), top-left
-                    extra = (f'<div style="position:absolute;left:{ts*.06:.0f}px;top:{ts*.06:.0f}px;font:700 {ts*.1:.0f}px/1 {ff};color:{SONG};'
-                             f'background:rgba(46,125,50,.13);border-radius:{ts*.1:.0f}px;padding:{ts*.03:.0f}px {ts*.06:.0f}px">'
-                             f'{shot_text.song_pill(LANG or "en-US")}</div>')
+                # (the Sounds tile's 'Song' pill was dropped, owner 2026-12-05: unreadable at App Store size)
                 body += (f'<div style="{tile}"><img src="../../photos/{imgs[icon]}" style="position:absolute;left:0;top:0;'
                          f'width:{ts:.0f}px;height:{ih_:.0f}px;object-fit:cover">{extra}'
                          f'<div style="position:absolute;left:{ts*.05:.0f}px;right:{ts*.05:.0f}px;top:{ih_:.0f}px;bottom:0;display:flex;'

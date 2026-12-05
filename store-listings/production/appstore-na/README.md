@@ -4,21 +4,23 @@ Store, 2026-12-03. Made with `tools/render_production.py`; words in `tools/shot_
 
 Shots: 01 Photo ID, 02 Sound ID, 03 Life list, 04 Bird page (American Goldfinch, owner's photo), 08 Community catalog,
 09 Stickers, 10 Identify widget (exported 2026-12-04, 280 files). **Shots 05–07 are added once their photos are in** (`stock-photos.md`, status section); then re-export and upload
-all 10 in order. Two versions for the test; they differ only in shot 3's XP tag:
+all 10 in order.
+
+**Upload `treatment-A-xp-tinted/` (owner, 2026-12-05). No test.** B is kept only for reference; don't upload it.
 
 | Folder | Shot 3's "+100 XP · New species" | Role |
 |---|---|---|
-| `treatment-A-xp-tinted/` | light tinted tag, like the other cards | Treatment A (recommended) |
-| `treatment-B-xp-filled/` | the app's filled green→blue XP badge | Treatment B |
+| `treatment-A-xp-tinted/` | light tinted tag, like the other cards | **Upload this** |
+| `treatment-B-xp-filled/` | the app's filled green→blue XP badge | Not used (the test was dropped, owner 2026-12-05) |
 
 (The "Every bird. Free. / No ads." variant was dropped, owner 2026-12-03.)
 
 ## What's here
 
-- `<treatment>/<language>/<device>/01-photo-id.png`, `02-sound-id.png`, `03-life-list.png`, `08-community-catalog.png`,
+- `<treatment>/<language>/<device>/01-photo-id.png`, `02-sound-id.png`, `03-life-list.png`, `04-bird-page.png`, `08-community-catalog.png`,
   `09-stickers.png`, `10-identify-widget.png`
 - **Languages:** `en-US`, `es-MX`, `fr-CA`, `fr-FR`.
-- `_check/contact-sheet-A.png`, `contact-sheet-B.png`: for checking only, **don't upload**.
+- `_check/`: contact sheets and previews, for checking only, **don't upload**.
 
 | Device folder | App Store Connect tab | Upload |
 |---|---|---|
@@ -33,19 +35,14 @@ all 10 in order. Two versions for the test; they differ only in shot 3's XP tag:
 
 ## How to use them
 
-**A Product Page Optimization test with two treatments** (A and B) against the screenshots live today. It tells you whether the
-new set brings more downloads than the old one, and which XP tag converts better.
+**Straight onto the product page with 5.10.0, no Product Page Optimization test** (owner, 2026-12-05).
 
-1. **Product Page Optimization → Create test.**
-   - Name: "Screenshots 2026-12 new set, XP tag".
-   - Treatments: **2** (A and B). Traffic split evenly, unless you prefer otherwise.
-   - Localizations: **English (U.S.), Spanish (Mexico), French (Canada)**, the live NA ones today.
-2. **For each treatment and each localization,** upload the files in number order from that folder into the tabs above.
-3. **Submit the test for review.** Treatments go through App Review, and the test starts once they're approved.
+1. In the 5.10.0 version page, for each localization (**English (U.S.), Spanish (Mexico), French (Canada), French (France)**),
+   delete the old screenshots in each tab above.
+2. Upload the files from `treatment-A-xp-tinted/<language>/<device>/` in number order.
+3. Submit with 5.10.0. The screenshots go live when 5.10.0 does.
 
-**Or skip the test** and put treatment A straight on the product page with the next version (5.10.0).
-
-- **`fr-FR`** is new with 5.10.0 (`console-steps.md` §1): upload it with that version, not to a test.
+- **`fr-FR`** is new with 5.10.0 (`console-steps.md` §1).
 
 ## Before you start: check these
 
@@ -53,10 +50,6 @@ new set brings more downloads than the old one, and which XP tag converts better
   editorial-only, not AI). They're the only stock in these images.
 - **XP arrives with 5.10.0.** Shot 3 shows XP, so these screenshots must go live with 5.10.0 or later, never while
   5.9.0 is the live version.
-- **The 5.10.0 release (planned around Dec 8)** may interact with a running test. Store hasn't checked Apple's current rule on
-  whether submitting or releasing a new version stops a test. Check App Store Connect Help ("Product page optimization") first,
-  or start the test after 5.10.0 is live.
-- **Results:** let it run until App Store Connect reports a result with confidence.
 
 ## Words used (from the app where possible)
 

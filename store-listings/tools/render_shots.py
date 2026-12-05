@@ -264,7 +264,8 @@ SHOTS = {
                                'range': 'tile-range-amegfi.png'},   # owner 2026-12-05: the bird page's sections as tiles; name-only card (tools/make_tiles.py)
             bscale={'appstore-iphone-6.9': 1.58, 'appstore-ipad-13': 1.804, 'appstore-duo-inner': 1.748, 'appstore-duo-outer': 1.718, 'play-phone': 1.889, 'play-tablet': 1.845},   # bird 1.7 x frame width, or less so the whole photo fits between headline and card
             bl={'appstore-iphone-6.9': 30.99, 'appstore-ipad-13': 23.08, 'appstore-duo-inner': 24.69, 'appstore-duo-outer': 25.51, 'play-phone': 30.68, 'play-tablet': 27.36}),   # tail tip (x .353 of the image) 6% from the left edge; the hook runs off both sides
-    5: dict(line1="See who's", line2='around you.', free=lambda key, c: photo_pending(key, c, 'American Robin')),
+    5: dict(line1="See who's", line2='around you.', bird='na-extra-american-robin.webp', head=(.45, .12),   # owner's photo 2026-12-05 (8K cut-out)
+            stand=.62, bl={'appstore-iphone-6.9': 50, 'appstore-ipad-13': 50, 'appstore-duo-inner': 50, 'appstore-duo-outer': 50, 'play-phone': 50, 'play-tablet': 50}),
     7: dict(line1='Learn as', line2='you play.', free=lambda key, c: photo_pending(key, c, 'Cedar Waxwing')),
     8: dict(line1="The community's", line2='best shots.', free=lambda key, c: catalog_tiles(key, c)),
     10: dict(line1='Identify in', line2='one tap.', free=lambda key, c: identify_widget(key, c), nocard=True),
@@ -304,6 +305,9 @@ def page(n, key, c):
             if 'stack' in sh and bwpx * ih / iw > bot_ - top_:   # shrink to fit above the stack
                 bwpx = (bot_ - top_) * iw / ih
             btop = max(top_, (top_ + bot_ - bwpx * ih / iw) / 2)
+        if sh.get('stand'):                      # a standing bird (shot 5 robin): as tall as fits, its toes on the card's top edge
+            top_ = c['ht'] + 2 * c['hs'] * HS_SCALE.get(key, 1) * 1.1 + 60 * k; bot_ = H - c['cb'] - ch + 8 * k
+            bwpx = min(sh['stand'] * W, (bot_ - top_) * iw / ih); btop = bot_ - bwpx * ih / iw
         bl = sh.get('bl', c['bl']); bl = bl.get(key, c['bl']) if isinstance(bl, dict) else bl
         if sh.get('tiles'):                      # bird body (x .70 of the image) at TILE_BIRD_X of the frame
             bl = (TILE_BIRD_X * W - .70 * bwpx + bwpx / 2) / W * 100

@@ -260,7 +260,7 @@ SHOTS = {
              bscale={'appstore-iphone-6.9': 1.74, 'appstore-ipad-13': 2.30, 'play-phone': 1.97, 'play-tablet': 2.13, 'appstore-duo-inner': 1.95, 'appstore-duo-outer': 2.10},
              tint='sepia(.25) saturate(1.1) hue-rotate(-12deg) brightness(1.08)', glow=1.6),    # PPO test variant for shot 3
     4: dict(line1='Every bird,', line2='up close.', bird='na-extra-american-goldfinch.webp', head=(.70, .16),   # owner's photo 2026-12-04
-            notag=True, tiles={'sounds': 'tile-sound-amegfi.png', 'photos': 'tile-photo-amegfi.png', 'videos': 'tile-video-amegfi.png',
+            tiles={'sounds': 'tile-sound-amegfi.png', 'photos': 'tile-photo-amegfi.png', 'videos': 'tile-video-amegfi.png',
                                'range': 'tile-range-amegfi.png'},   # owner 2026-12-05: the bird page's sections as tiles; name-only card (tools/make_tiles.py)
             bscale={'appstore-iphone-6.9': 1.58, 'appstore-ipad-13': 1.804, 'appstore-duo-inner': 1.748, 'appstore-duo-outer': 1.718, 'play-phone': 1.889, 'play-tablet': 1.845},   # bird 1.7 x frame width, or less so the whole photo fits between headline and card
             bl={'appstore-iphone-6.9': 30.99, 'appstore-ipad-13': 23.08, 'appstore-duo-inner': 24.69, 'appstore-duo-outer': 25.51, 'play-phone': 30.68, 'play-tablet': 27.36}),   # tail tip (x .353 of the image) 6% from the left edge; the hook runs off both sides

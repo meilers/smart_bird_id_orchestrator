@@ -121,10 +121,16 @@ for _l, _d in MORE.items():
     TEXT[_l].update(_d)
 
 
+# Shot 4 tag: the app's own form label for the goldfinch's breeding male (BirdFormChoiceLabel.compose: base
+# formchoice.base.adult_male + ", " + formchoice.extra.breeding, sbid_supplements.json on release/5.10.0). Owner 2026-12-05.
+FORM_AMEGFI = {'en-US': 'Adult male, breeding', 'es-MX': 'Macho adulto, reproductivo',
+               'fr-CA': 'Mâle adulte, nuptial', 'fr-FR': 'Mâle adulte, nuptial'}
+
+
 def cards_all(lang):
     t = TEXT[lang]
     c = cards(lang)
-    c.update({4: (t['goldfinch'], t['media']), 5: (t['robin'], t['garden']), 6: (t['level'], t['xpnext']),
+    c.update({4: (t['goldfinch'], FORM_AMEGFI[lang]), 5: (t['robin'], t['garden']), 6: (t['level'], t['xpnext']),
               7: (t['waxwing'], t['correct']), 8: (t['community'], t['medal']), 9: (t['bunting'], t['collected'])})
     return c
 

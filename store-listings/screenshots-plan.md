@@ -371,7 +371,7 @@ Renders: `mockups/shot1/`, `shot2/`, `shot3/` (all four sizes); search view: `mo
   the app's bundled "Spinus tristis - Song #1" as a bold spectrogram (the "Song" pill was dropped: unreadable at App Store
   size); a 2x2 gallery of the owner's four
   goldfinch photos; the owner's rear view as a paused video (small play button, progress bar); and the goldfinch's range map drawn from the app's range pack and land outline as the app's card draws it (June). Words:
-  Localizable sounds / images / videos, LocalizableNew rangeMap.title. The card shows the name only. `tools/make_tiles.py`.
+  Localizable sounds / images / videos, LocalizableNew rangeMap.title. The card tag is the app's own form label "Adult male, breeding" / "Macho adulto, reproductivo" / "Mâle adulte, nuptial" (owner 2026-12-05). `tools/make_tiles.py`.
 - **Shot 3 XP floats by the bird (owner, 2026-12-05).** The app's filled "+100 XP" chip sits above-right of the Blue Jay, like
   the corners on shot 1 and the waves on shot 2; the card's tag is "New species" (owner preferred it to the life-list line). Replaces the two
   treatments below; production is one `upload/` set.

@@ -324,6 +324,18 @@ def page(n, key, c):
                              f'stroke="{wcol(i)}" stroke-width="{st}" fill="none" stroke-linecap="round"/>')
             body += (f'<svg style="position:absolute;inset:0;filter:drop-shadow(0 0 {10*k:.0f}px rgba(90,45,0,{0 if light_w else .45}))" '
                      f'width="{W}" height="{H}">{"".join(paths)}</svg>')
+        if sh.get('xpfloat'):                                                   # the app's XP chip floating by the bird (owner idea 2026-12-05)
+            fx, fy = sh['xpfloat']
+            x0 = W * bl / 100 - bwpx / 2
+            xc = x0 + fx * bwpx; yc = btop + fy * bwpx * ih / iw
+            fs = 92 * k
+            xc = min(xc, W - m - fs * 2.4)                                       # keep the chip (about 4.8 x fs wide) inside the margin
+            hf = hfont.replace('"', "'")
+            body += (f'<div style="position:absolute;left:{xc:.0f}px;top:{yc:.0f}px;transform:translate(-50%,-50%) rotate(-5deg);'
+                     f'white-space:nowrap;font:800 {fs:.0f}px/1 {hf};color:#fff;letter-spacing:-.01em;'
+                     f'background:linear-gradient(135deg,#0CA948,#0A84FF);border-radius:{fs:.0f}px;padding:{fs*.30:.0f}px {fs*.52:.0f}px;'
+                     f'border:{max(4, 6*k):.0f}px solid rgba(255,255,255,.9);'
+                     f'box-shadow:0 {14*k:.0f}px {34*k:.0f}px rgba(0,0,0,.28)">+100 XP</div>')
     if sh.get('corners'):
         corner = round(96 * min(k, 1.15)); stroke = round(12 * min(k, 1.15)); rad = round(28 * min(k, 1.15))
         cs = f'position:absolute;width:{corner}px;height:{corner}px;border:0 solid rgba(255,255,255,.92);'

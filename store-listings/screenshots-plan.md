@@ -208,7 +208,7 @@ or the sticker fan.
 - 3: Blue Jay.
 - 4: American Goldfinch + American Robin + Baltimore Oriole thumbnails.
 - 5: Rufous Hornero.
-- 6: **Eastern Bluebird** (in flight, owner 2026-12-05, to break up the perched birds of shots 2–5 and 7; placeholder until bought).
+- 6: **Red-winged Blackbird**, adult male in flight (owner's photo 2026-12-05, replaces the bluebird; breaks up the perched birds of shots 2–5 and 7).
 - 7: 3 catalog tiles from those already bought.
 - 8: Cedar Waxwing.
 - 10: dark mode of shot 3's bird page (Blue Jay).
@@ -383,7 +383,7 @@ iPhone, iPad, Duo inner and outer. Previews: `mockups/set-1-10/sheet-<lang>-<siz
 |---|---|---|---|---|
 | 4 | EVERY BIRD, / UP CLOSE. | American Goldfinch (**photo to buy**) | American Goldfinch / Sounds · Photos · Videos (the bird page's three buttons) | sky blue, light |
 | 5 | SEE WHO'S / AROUND YOU. | American Robin (**photo to buy**; owner 2026-12-04) | American Robin / Backyard birds near you (`garden.title`, free list) | royal blue |
-| 6 | LEVEL UP / EVERY OUTING. | Eastern Bluebird in flight (**photo to buy**) | Level 17 / 205 XP to level 18 (Android 3.17.0 demo, §18) | yellow, light |
+| 6 | LEVEL UP / EVERY OUTING. | Red-winged Blackbird in flight (owner's photo) | Level 17 / 205 XP to level 18 (Android 3.17.0 demo, §18) | yellow, light |
 | 7 | LEARN AS / YOU PLAY. | Cedar Waxwing (**photo to buy**) | Cedar Waxwing / Correct! (green) | sky blue, light |
 | 8 | THE COMMUNITY'S / BEST SHOTS. | 3 catalog tiles (our cardinal, chickadee, jay) with the gold medal icon | From the community / Medal | coral, light |
 | 9 | COLLECT / EVERY BIRD. | sticker fan: Baltimore Oriole, Painted Bunting, House Finch (finch replaces the goldfinch, shot 4's bird) | Painted Bunting / Collected | royal blue |

@@ -258,7 +258,9 @@ SHOTS = {
     7: dict(line1='Learn as', line2='you play.', free=lambda key, c: photo_pending(key, c, 'Cedar Waxwing')),
     8: dict(line1="The community's", line2='best shots.', free=lambda key, c: catalog_tiles(key, c)),
     10: dict(line1='Identify in', line2='one tap.', free=lambda key, c: identify_widget(key, c), nocard=True),
-    6: dict(line1='Level up', line2='every outing.', free=lambda key, c: photo_pending(key, c, 'Eastern Bluebird'),
+    6: dict(line1='Level up', line2='every outing.', bird='na-extra-red-winged-blackbird.webp', head=(.15, .72),   # owner's photo 2026-12-05, replaces the bluebird
+            bscale={'appstore-iphone-6.9': 0.892, 'appstore-ipad-13': 1.347, 'appstore-duo-inner': 1.305, 'appstore-duo-outer': 1.243, 'play-phone': 1.08, 'play-tablet': 1.219},   # 96% of frame width, or less so the whole bird fits between headline and card
+            bl={'appstore-iphone-6.9': 50, 'appstore-ipad-13': 50, 'appstore-duo-inner': 50, 'appstore-duo-outer': 50, 'play-phone': 50, 'play-tablet': 50},
             tint='sepia(.35) saturate(1.2) hue-rotate(-18deg) brightness(.95)'),                  # golden
     9: dict(line1='Collect', line2='every bird.', free=sticker_fan,
             tint='brightness(.62) saturate(.9)'),                                                  # deep forest

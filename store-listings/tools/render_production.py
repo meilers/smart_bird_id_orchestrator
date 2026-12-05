@@ -21,7 +21,7 @@ DEVICES = {'appstore-iphone-6.9': 'iphone-6.9in-1320x2868', 'appstore-ipad-13': 
 SMALL = 'iphone-6.3in-1206x2622'
 NAMES = {1: '01-photo-id', 2: '02-sound-id', 3: '03-life-list', 4: '04-bird-page', 5: '05-backyard-near-you', 6: '06-level',
          7: '07-academy-quiz', 8: '08-community-catalog', 9: '09-stickers', 10: '10-identify-widget'}
-PENDING = {5, 6, 7}   # photos not bought yet (placeholders never ship); remove a number when its photo is in photos/
+PENDING = {5, 7}   # photos not bought yet (placeholders never ship); remove a number when its photo is in photos/
 NAMES = {n: v for n, v in NAMES.items() if n not in PENDING}
 TREATMENTS = {'treatment-A-xp-tinted': False, 'treatment-B-xp-filled': True}   # value = R.XP_FILLED for shot 3
 OUT = os.path.join(R.ROOT, 'production', 'appstore-na')

@@ -35,7 +35,7 @@ folder stays out of git, because the licence covers our use, not redistribution.
 |---|---|---|---|
 | 4 Every bird, up close | American Goldfinch, adult male, breeding (*Spinus tristis*) | Perched, full body, bright yellow | "american goldfinch male perched" |
 | 5 See who's around you | American Robin, adult (*Turdus migratorius*), owner's choice 2026-12-04 (replaces the Rufous Hornero) | Perched on grass or a branch, full body, orange breast | "american robin perched", "american robin lawn" |
-| 6 Level up every outing | Eastern Bluebird, adult male (*Sialia sialis*) | **In flight** (owner, 2026-12-05): side or three-quarter view, wings up or half open (not fully spread flat, which makes the bird small in a tall frame), blue back and orange breast both visible, facing left, sharp, no cut-off wing tips, plain background | "eastern bluebird male flying" |
+| 6 Level up every outing | ~~Eastern Bluebird~~ **Red-winged Blackbird, adult male, in flight: owner's photo (2026-12-05), not to buy** | Side view, wings raised, facing left, cut out | — |
 | 7 Learn as you play | Cedar Waxwing (*Bombycilla cedrorum*) | Perched, full body, crest and yellow tail tip | "cedar waxwing perched" |
 
 **Not needed for Dec 8–9:** #5–16 (EU, AU, IN). Their App Store sets aren't built yet, so their old screenshots stay; buy these

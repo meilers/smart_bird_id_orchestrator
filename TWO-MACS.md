@@ -17,8 +17,19 @@ Owner's decision, 2026-12-04: Smart Bird ID runs on the **Mac Studio at home** a
 3. Store pushes `store-listings/`.
 4. Anything not in git that changed since the last switch is copied by hand: Android `_perch/` models, `store-listings/photos/`, `production/` screenshots, `~/.android/debug.keystore`.
 
+## Which Mac am I on?
+
+Never trust a conversation's memory for this: Migration Assistant copied the Mac Studio's conversations to the MacBook Pro, so a resumed session can believe it's on the wrong Mac. Check:
+
+```bash
+scutil --get ComputerName   # "MacBook Pro" or the Mac Studio's name
+```
+
+Each Mac also has a `~/.claude/CLAUDE.md` (not in git) that names it. The MacBook Pro's was written 2026-12-06; the Mac Studio's still needs to be created there.
+
 ## Arriving on a Mac
 
+0. Confirm which Mac this is (above).
 1. In each repo **and each worktree a session uses**: `git fetch`, then `git pull --rebase`. A worktree that has local changes or commits not on origin is a stale copy from the other Mac: stop and report it, never reset it.
 2. The owner pastes a catch-up line into each session: "You're on the <Mac> now. Pull first, then read your notes."
 3. The orchestrator reads HANDOFF.md from its last line.

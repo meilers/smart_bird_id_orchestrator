@@ -127,9 +127,21 @@ const pb=back(seg(8.9,9.3)); S('cardBt',{opacity:cl(seg(8.9,9.05)),transform:`sc
 
 
 def shot(html, t, png, prof):
-    subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
-                    f'--user-data-dir={prof}', '--allow-file-access-from-files', f'--window-size={W},{H}',
-                    f'--screenshot={png}', f'file://{html}#t={t:.4f}'], check=True, capture_output=True, timeout=180)
+    """Headless Chrome sometimes exits non-zero at shutdown after writing the file (exit 21 seen 2026-12-06): judge the
+    PNG, not the exit code, and retry up to 3 times (as render_shots.chrome does)."""
+    from PIL import Image
+    for _ in range(3):
+        if os.path.exists(png): os.remove(png)
+        r = subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
+                            f'--user-data-dir={prof}', '--allow-file-access-from-files', f'--window-size={W},{H}',
+                            f'--screenshot={png}', f'file://{html}#t={t:.4f}'], capture_output=True, timeout=180)
+        try:
+            with Image.open(png) as im:
+                im.load()
+                if im.size == (W, H): return
+        except Exception:
+            pass
+    raise RuntimeError(f'Chrome failed 3 times at t={t:.4f} (exit {r.returncode}): {r.stderr[-300:]}')
 
 
 def main(args):

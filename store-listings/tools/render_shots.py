@@ -271,7 +271,7 @@ def identify_widget(key, c):
     top = c['ht'] + 2 * c['hs'] * 1.1 + 60 * k; bottom = H - c['cb']
     ww = min(W - 2 * m, (bottom - top) * 1.2); wh = ww / 2.14            # systemMedium proportions
     cs = ww * .26                                                          # the two iOS 18 Controls below it
-    blk = wh + 90 * k + cs + 150 * k
+    blk = wh if not CONTROLS10 else wh + 90 * k + cs + 150 * k     # no Controls: the widget alone, centred
     x0 = (W - ww) / 2; y0 = top + (bottom - top - blk) / 2
     if 10 in MOCK: y0 = top + 30 * k             # mock: widget and controls at the top of a home screen, the wallpaper's bird below
     u = ww / 338                                                          # 1 widget point
@@ -291,7 +291,7 @@ def identify_widget(key, c):
             f'<div style="position:absolute;right:{pad:.0f}px;top:{pad:.0f}px;width:{26*u:.0f}px;height:{26*u:.0f}px;border-radius:50%;background:#EEEEF2;'
             f'display:flex;align-items:center;justify-content:center">{svg("add", "#1C1C1E", 16*u)}</div>')
     ctl = ''
-    for i, (name, lab, col) in enumerate((('sound', t['c_sound'], '#0CA948'), ('photo', t['c_photo'], '#0A84FF'))):
+    for i, (name, lab, col) in ([] if not CONTROLS10 else enumerate((('sound', t['c_sound'], '#0CA948'), ('photo', t['c_photo'], '#0A84FF')))):
         cx = W / 2 + (i - .5) * (cs + ww * .22) - cs / 2; cy = y0 + wh + 90 * k
         ctl += (f'<div style="position:absolute;left:{cx:.0f}px;top:{cy:.0f}px;width:{cs:.0f}px;height:{cs:.0f}px;border-radius:50%;'
                 f'background:{"rgba(0,0,0,.32)" if 10 in MOCK else "rgba(255,255,255,.18)"};backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:center;'
@@ -308,6 +308,7 @@ def identify_widget(key, c):
 
 
 CORNERS = True
+CONTROLS10 = False   # owner 2026-12-05: no Sound ID / Photo ID Controls under the widget (they read as stray buttons out of context)
 SHARE8 = True   # owner 2026-12-05: shot 8 sells getting featured: "Share your best shots", the featured photo as a big hero
 MOCK = {6, 8}   # owner 2026-12-05: shot 6's level bar and shot 8's one-bird catalog are in; 10 (home screen) stays a mock-up
 # Clean colour backgrounds (owner 2026-12-03: birds don't pop on the shared olive photo). Set BG_MODE='color' to use them.

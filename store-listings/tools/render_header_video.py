@@ -93,7 +93,9 @@ const back=(x)=>{const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2
 const S=(id,o)=>{const e=document.getElementById(id);for(const k in o)e.style[k]=o[k]};
 // background: A blue -> B gold (5.2-6.0) -> blue (11.2-12)
 const toB=io(seg(5.2,6.0)), toA=io(seg(11.2,12.0));
-S('bgB',{opacity:toB*(1-toA)});
+// a soft wipe, not a crossfade (blue and gold mix to grey): gold sweeps in from the right, then blue from the left
+const WW=__W__, X=t<8?WW+400-(WW+800)*toB:-400+(WW+800)*toA, m=`linear-gradient(90deg,transparent ${(X-300).toFixed(0)}px,#000 ${(X+300).toFixed(0)}px)`;
+S('bgB',{webkitMaskImage:m,maskImage:m});
 // scene A: the cardinal glides in from the left and down, slows, settles (0-2.2)
 const g=out(seg(0.0,2.2)), aOut=io(seg(5.0,5.7));
 S('cardinal',{opacity:cl(t/0.5)*(1-aOut),transform:`translate(${(-900*(1-g)-140*aOut).toFixed(1)}px,${(160*Math.pow(1-g,2)).toFixed(1)}px) rotate(${(-8*(1-g)).toFixed(2)}deg) scale(${(0.82+0.18*g).toFixed(4)})`});
@@ -118,7 +120,7 @@ for(let i=0;i<3;i++){const p=Math.max(bump(t-7.0-i*.08),bump(t-7.65-i*.08)), st=
 // the card (8.6-9.1), its pill (8.9-9.3)
 const cb=out(seg(8.6,9.1)); S('cardB',{opacity:cb*(1-bOut),transform:`translateY(${(70*(1-cb)).toFixed(1)}px)`});
 const pb=back(seg(8.9,9.3)); S('cardBt',{opacity:cl(seg(8.9,9.05)),transform:`scale(${(0.6+0.4*pb).toFixed(4)})`,transformOrigin:'left center'});
-""".replace('__T__', str(T))
+""".replace('__T__', str(T)).replace('__W__', str(W))
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head><body>{body}'
             f'<script>{js}</script></body></html>')
 

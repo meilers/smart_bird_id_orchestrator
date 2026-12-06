@@ -348,7 +348,7 @@ BG_COLOR = {1: ('#3A78E8', '#0A1A55'),     # icon royal blue (owner 2026-12-03; 
 SHOTS = {
     1: dict(line1='Species. Sex. Age.', line2='Instantly.', bird=True, corners=True,
             tint='sepia(.18) saturate(1.1) hue-rotate(-8deg)'),                                   # warm
-    2: dict(line1='Know exactly', line2='what you heard.', bird=SINGER, bl=62.5, waves=(.073, .208),  # bill tip in the cutout
+    2: dict(line1='Know exactly', line2='what you heard.', spectro='spec-bkcchi.png', bird=SINGER, bl=62.5, waves=(.073, .208),  # bill tip in the cutout
             bscale={'appstore-iphone-6.9': .90, 'appstore-ipad-13': .99, 'play-phone': .87, 'play-tablet': .99, 'appstore-duo-inner': .99, 'appstore-duo-outer': .99}, head=(.30, .22),
             tint='hue-rotate(2deg) saturate(.98) brightness(1.14)', glow=1.9),                   # bright spring
     3: dict(line1='Build your', line2='life list.', stack=['Black-capped Chickadee', 'Northern Cardinal'], bird='na-life-blue-jay.webp', anchor=.44, head=(.45, .30),
@@ -379,6 +379,98 @@ SHOTS = {
 }
 
 
+# ---------- shot 10: the Birding Journey ----------
+JOURNEY10 = True   # owner 2026-12-05: shot 10 shows the stats (Birding Journey + one Smart Bird ID+ card), not the widget
+# Demo numbers that follow BirdingJourney.swift's rules: 214 species = 200th milestone passed, next 250 (36 to go, bar 14/50);
+# the last 12 months are Jan-Dec 2026 (December current, darker); 31 lifers this year = the dots' months' lifers summed.
+J_LIFE, J_YEAR, J_NEW, J_SIGHTINGS = 214, 96, 31, 1873
+J_MONTHS = [22, 31, 58, 96, 124, 71, 44, 39, 67, 52, 28, 9]          # sightings per month
+J_LIFERS = [2, 0, 3, 6, 9, 2, 0, 1, 5, 3, 0, 0]                       # sums to J_NEW
+J_THIS = [14, 18, 31, 48, 62, 40, 29, 27, 41, 33, 19, 7]              # species per month, 2026 (max <= J_YEAR)
+J_LAST = [11, 15, 24, 39, 51, 37, 22, 25, 36, 30, 17, 13]             # 2025
+assert sum(J_LIFERS) == J_NEW and max(J_THIS) <= J_YEAR
+
+
+def journey_panel(key, c):
+    """Shot 10. BirdingJourneyView (header, "Milestones and firsts", "The last 12 months" with JourneyMonthsChart) on the
+    grouped background, and ProfileV3StatsView's "Species by month" card layered over its foot. Built in iOS points, scaled."""
+    W, H, m, k = c['W'], c['H'], c['m'], c['k']
+    j = shot_text.JOURNEY[LANG or 'en-US']; font = c['font'].replace('"', "'")
+    serif = SERIF.replace('"', "'")
+    num = lambda v: f'{v:,}'.replace(',', j['sep'])
+    sec, lab, g3 = 'rgba(60,60,67,.6)', '#000', '#C7C7CC'
+    PW = 390                                                    # one iPhone screen, points
+    # --- the Journey screen (fixed heights so the stack's height is known) ---
+    nav = (f'<div style="height:44px;display:flex;align-items:center;justify-content:center;font:600 17px {font};color:{lab}">'
+           f'{j["title"]}</div>')
+    big = ''.join(f'<div style="flex:1"><div style="font:400 34px/41px {serif};color:{lab}">{num(v)}</div>'
+                  f'<div style="font:400 15px/20px {font};color:{sec}">{t_}</div></div>'
+                  for v, t_ in ((J_LIFE, j['life']), (J_YEAR, j['year']), (J_NEW, j['new'])))
+    nxt = 250
+    header = (f'<div style="height:186px">'
+              f'<div style="font:500 15px/20px {font};color:{sec}">{j["since"]}</div>'
+              f'<div style="display:flex;margin-top:10px;height:63px">{big}</div>'
+              f'<div style="margin-top:10px;font:400 15px/20px {font};color:{sec}">{j["sightings"].format(n=num(J_SIGHTINGS))}</div>'
+              f'<div style="margin-top:18px;font:400 17px/22px {font};color:{lab}">{j["next"].format(n=nxt - J_LIFE, m=num(nxt))}</div>'
+              f'<div style="margin-top:8px;height:3px;border-radius:2px;background:rgba(120,120,128,.2)">'
+              f'<div style="width:{(J_LIFE - 200) / (nxt - 200) * 100:.0f}%;height:3px;border-radius:2px;background:{sec}"></div></div></div>')
+    chev = (f'<svg width="13" height="13" viewBox="0 0 24 24" style="flex:none;margin-top:6px"><path d="M5 9l7 7 7-7" fill="none" '
+            f'stroke="{sec}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+    def section(title, summary, extra='', h=73):
+        return (f'<div style="height:{h - 28}px;padding:14px;background:#fff;border-radius:14px;box-shadow:inset 0 0 0 .5px rgba(60,60,67,.29);'
+                f'margin-top:12px"><div style="display:flex;justify-content:space-between"><div>'
+                f'<div style="font:400 20px/25px {serif};color:{lab}">{title}</div>'
+                f'<div style="margin-top:3px;font:400 15px/20px {font};color:{sec};white-space:nowrap">{summary}</div></div>{chev}</div>{extra}</div>')
+    sc = max(10, max(J_MONTHS))
+    bars = ''.join(f'<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px">'
+                   f'<div style="width:4px;height:4px;border-radius:2px;background:{lab};opacity:{1 if J_LIFERS[i] else 0}"></div>'
+                   f'<div style="width:100%;height:{max(3, 90 * v / sc):.1f}px;border-radius:2px;background:{sec if i == 11 else g3}"></div>'
+                   f'<div style="font:400 11px/13px {font};color:{sec}">{j["initials"][i]}</div></div>'
+                   for i, v in enumerate(J_MONTHS))
+    chart = f'<div style="display:flex;gap:6px;height:120px;margin-top:12px;align-items:flex-end">{bars}</div>'
+    screen = (f'<div style="position:absolute;left:0;top:0;width:{PW}px;box-sizing:border-box;padding:0 16px 16px;background:#F2F2F7;'
+              f'border-radius:44px;box-shadow:0 30px 80px rgba(0,0,0,.30);overflow:hidden">{nav}'
+              f'<div style="padding-top:12px">{header}</div>'
+              + section(j['ms_title'], j['ms_sum'].format(n=num(200), b=j['owl']))
+              + section(j['mo_title'], j['mo_sum'].format(s=j['sightings'].format(n=num(sum(J_MONTHS)))), chart, h=73 + 132)
+              + '<div style="height:120px"></div></div>')
+    screen_h = 44 + 12 + 186 + 12 + 73 + 12 + 205 + 120 + 16
+    # --- the Smart Bird ID+ card (ProfileV3StatsView.byMonth): this year in the "sky" gradient, last year systemGray3 ---
+    top_ = max(J_THIS + J_LAST)
+    pairs = ''.join(f'<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">'
+                    f'<div style="height:110px;width:100%;display:flex;align-items:flex-end;gap:1px">'
+                    f'<div style="flex:1;height:{max(3, 110 * a / top_):.1f}px;border-radius:2px;background:{g3}"></div>'
+                    f'<div style="flex:1;height:{max(3, 110 * b / top_):.1f}px;border-radius:2px;background:linear-gradient(135deg,{SKY[0]},{SKY[1]})"></div></div>'
+                    f'<div style="font:400 11px/13px {font};color:{sec}">{j["initials"][i]}</div></div>'
+                    for i, (a, b) in enumerate(zip(J_LAST, J_THIS)))
+    legend = ''.join(f'<span style="display:inline-flex;align-items:center;gap:4px;margin-right:14px">'
+                     f'<span style="width:10px;height:10px;border-radius:2px;background:{bg_}"></span>{y}</span>'
+                     for y, bg_ in (('2026', f'linear-gradient(135deg,{SKY[0]},{SKY[1]})'), ('2025', g3)))
+    CW = PW - 2 * 22
+    plus = (f'<div style="position:absolute;left:22px;top:{screen_h - 128}px;width:{CW}px;box-sizing:border-box;padding:16px;background:#fff;'
+            f'border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.30),0 0 0 .5px rgba(0,0,0,.06)">'
+            f'<div style="display:flex;justify-content:space-between;align-items:center;height:25px">'
+            f'<div style="font:400 20px/25px {serif};color:{lab}">{j["bymonth"]}</div>'
+            f'<div style="font:700 12px/22px {font};color:#fff;background:#0CA948;border-radius:11px;padding:0 9px">Smart Bird ID+</div></div>'
+            f'<div style="display:flex;gap:3px;margin-top:12px">{pairs}</div>'
+            f'<div style="margin-top:8px;font:400 13px/18px {font};color:{sec}">{legend}</div></div>')
+    plus_h = 16 + 25 + 12 + 127 + 8 + 18 + 16
+    total = screen_h - 128 + plus_h
+    # --- fit between the headline and the foot ---
+    t0 = c['ht'] + 2 * c['hs'] * HS_SCALE.get(key, 1) * 1.1 + 70 * k; b0 = H - c['cb']
+    pw = c['cw'] or (W - 2 * m)
+    s = min(pw / PW, (b0 - t0) / total)
+    x = (W - PW * s) / 2; y = t0 + (b0 - t0 - total * s) / 2
+    return (f'<div style="position:absolute;left:{x:.0f}px;top:{y:.0f}px;width:{PW}px;height:{total}px;transform:scale({s:.4f});'
+            f'transform-origin:0 0">{screen}{plus}</div>')
+
+
+SHOTS[10] = dict(line1='See how far', line2='you’ve come.', free=lambda key, c: journey_panel(key, c), nocard=True) if JOURNEY10 else SHOTS[10]
+if JOURNEY10:
+    BG_LIGHT[10] = ('#FFF0C4', '#F0BE62', (0, 0, 0), 1.04)   # icon yellow, so the sky-blue bars pop
+    BG_COLOR[10] = ('#FFF0C4', '#F0BE62')
+
+
 def page(n, key, c):
     sh = dict(SHOTS[n])
     if LANG:
@@ -389,6 +481,8 @@ def page(n, key, c):
         sh['line1'], sh['line2'] = shot_text.SHARE8[LANG or 'en-US']
     if HEAD2 and n in shot_text.HEAD2[LANG or 'en-US']:
         sh['line1'], sh['line2'] = shot_text.HEAD2[LANG or 'en-US'][n]
+    if n == 10 and JOURNEY10:
+        sh['line1'], sh['line2'] = shot_text.JOURNEY_HEAD[LANG or 'en-US']
     nl = 2 + sh['line1'].count('<br>')          # headline lines (shot 1 in the headline mock: three)
     W, H, m, k = c['W'], c['H'], c['m'], c['k']
     bg = background(key, W, H)
@@ -523,6 +617,11 @@ def page(n, key, c):
             y = ft if bw_ == 'top' else fb - corner
             body += (f'<div style="{cs}{pos}:{m}px;top:{y}px;border-{bw_}-width:{stroke}px;border-{pos}-width:{stroke}px;'
                      f'border-{br}-radius:{rad}px"></div>')
+    if sh.get('spectro'):                        # shot 2: the song itself, a white strip above the card (owner 2026-12-05)
+        sw_ = c['cw'] or (W - 2 * m); sh_h = sw_ * .92 / 4.2 / .84
+        body += (f'<div style="position:absolute;left:{m}px;width:{sw_:.0f}px;bottom:{c["cb"] + ch + 36 * k:.0f}px;height:{sh_h:.0f}px;'
+                 f'background:#fff;border-radius:{48*k:.0f}px;box-shadow:0 {24*k:.0f}px {60*k:.0f}px rgba(0,0,0,.28);overflow:hidden">'
+                 f'<img src="../../photos/{sh["spectro"]}" style="position:absolute;left:4%;width:92%;top:8%;height:84%;object-fit:contain"></div>')
     if sh.get('stack'):                          # earlier entries peeking above the card = a list that grows
         cwid = c['cw'] or (W - 2 * m)
         for i, nm in reversed(list(enumerate(sh['stack']))):

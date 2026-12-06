@@ -37,6 +37,12 @@ def main(ios, dl):
     song = show(P + 'Resources/Songs/Spinus tristis/Spinus tristis - Song #1.m4a', os.path.join(tmp, 'song.m4a'))
     wav = os.path.join(tmp, 'song.wav')
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', song, '-ac', '1', '-ar', '22050', wav], check=True)
+    # Shot 2: the chickadee's first "fee-bee" from the app's bundled Song #1, a wide strip (owner 2026-12-05: show the sound)
+    bsong = show(P + 'Resources/Songs/Poecile atricapillus/Poecile atricapillus - Song #1.m4a', os.path.join(tmp, 'bkc.m4a'))
+    bwav = os.path.join(tmp, 'bkc.wav')
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', bsong, '-ac', '1', '-ar', '22050', bwav], check=True)
+    spectro_tile.draw(bwav, os.path.join(PH, 'spec-bkcchi.png'), 2000, t0=.15, t1=1.32, fmin=3250, fmax=4300, aspect=4.2,
+                      color=(0x06, 0x4F, 0xC4), bold=15, rng=30, gamma=.5)
     A = 1000 / 720                                   # the picture's shape in a tile (render_shots: tile width x 0.72)
     spectro_tile.draw(wav, os.path.join(PH, 'tile-sound-amegfi.png'), 1000, t0=.245, t1=.64, fmin=2000, fmax=6200, aspect=A, color=(0x06, 0x4F, 0xC4), bold=9, rng=30, gamma=.5)
     range_tile.draw(pack, world, 'amegfi', 6, os.path.join(PH, 'tile-range-amegfi.png'), 1200, aspect=A, margin=1.04)

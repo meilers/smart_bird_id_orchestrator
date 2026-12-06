@@ -171,3 +171,24 @@ HEAD2 = {'en-US': {1: ('Species.<br>Sex. Age.', 'Instantly.'), 2: ('Know what', 
          'es-MX': {1: ('Especie.<br>Sexo. Edad.', 'Al instante.'), 2: ('Sabe qué', 'escuchaste.'), 4: ('Todas las aves.', 'Gratis.'), 5: ('¿Quién está en', 'tu jardín?'), 7: ('Reconoce', 'más aves.')},
          'fr-CA': {1: ('Espèce.<br>Sexe. Âge.', 'En un instant.'), 2: ('Sachez', 'qui chante.'), 8: ('Partagez vos', 'belles photos.'), 4: ('Tous les oiseaux.', 'Gratuit.'), 5: ('Qui est dans', 'votre cour?'), 7: ('Reconnaissez', 'plus d’oiseaux.')},
          'fr-FR': {1: ('Espèce.<br>Sexe. Âge.', 'En un instant.'), 2: ('Sachez', 'qui chante.'), 8: ('Partagez vos', 'belles photos.'), 4: ('Tous les oiseaux.', 'Gratuit.'), 5: ('Qui est dans', 'votre jardin\u202f?'), 7: ('Reconnaissez', 'plus d’oiseaux.')}}
+
+# Shot 10, owner 2026-12-05: the Birding Journey (free) and one Smart Bird ID+ stats card replace the widget.
+# Strings are the app's own (LocalizableNew.xcstrings, origin/release/5.10.0; es-MX shows es-419, fr-FR shows fr).
+JOURNEY_HEAD = {'en-US': ('See how far', 'you’ve come.'), 'es-MX': ('Mira cuánto', 'has avanzado.'),
+                'fr-CA': ('Voyez le chemin', 'parcouru.'), 'fr-FR': ('Voyez le chemin', 'parcouru.')}
+_JFR = dict(title='Parcours d’observation', since='Vous observez les oiseaux depuis avril 2023', life='Liste à vie', year='Cette année',
+            new='Nouvelles cette année', sightings='{n} observations', next='Encore {n} espèces pour atteindre {m}',
+            ms_title='Jalons et premières fois', ms_sum='Dernier : {n} espèces · {b}', mo_title='Les 12 derniers mois',
+            mo_sum='{s} au cours des 12 derniers mois', bymonth='Espèces par mois', owl='Harfang des neiges',
+            initials='JFMAMJJASOND', sep=' ')
+JOURNEY = {
+    'en-US': dict(title='Birding Journey', since='Birding since April 2023', life='Life list', year='This year', new='New this year',
+                  sightings='{n} sightings', next='{n} more species to reach {m}', ms_title='Milestones and firsts',
+                  ms_sum='Latest: {n} species · {b}', mo_title='The last 12 months', mo_sum='{s} in the last 12 months',
+                  bymonth='Species by month', owl='Snowy Owl', initials='JFMAMJJASOND', sep=','),
+    'es-MX': dict(title='Mi recorrido de aves', since='Observando aves desde abril de 2023', life='Lista de vida', year='Este año',
+                  new='Nuevas este año', sightings='{n} avistamientos', next='{n} especies más para llegar a {m}',
+                  ms_title='Hitos y primeras veces', ms_sum='Último: {n} especies · {b}', mo_title='Los últimos 12 meses',
+                  mo_sum='{s} en los últimos 12 meses', bymonth='Especies por mes', owl='Búho Nival', initials='EFMAMJJASOND', sep=','),
+    'fr-CA': _JFR, 'fr-FR': _JFR,
+}

@@ -84,6 +84,10 @@ def std_card(n, k, font, notag=False):
     name, tag, col, *extra = CARDS[n]
     if LANG:
         name, tag = shot_text.cards_all(LANG)[n]
+    if n == 8 and SHARE8:                     # the award itself on the card: star.fill + Featured, in the badge's gold
+        d = TAG_PX * k * .95; col = '#B07A00'
+        tag = (f'<svg style="display:inline-block;vertical-align:-{d*.1:.0f}px;margin-right:{14*k:.0f}px" width="{d:.0f}" height="{d:.0f}" '
+               f'viewBox="0 0 24 24"><path d="{STAR_PATH}" fill="#EDB321"/></svg>' + shot_text.TEXT[LANG or 'en-US']['featured'])
     if 'check' in extra:                      # checkmark.circle.fill after the name, as the app shows a saved bird
         d = 78 * k
         name += (f'<svg style="display:inline-block;vertical-align:-{d*.12:.0f}px;margin-left:{22*k}px" width="{d:.0f}" height="{d:.0f}" '
@@ -201,6 +205,17 @@ def catalog_tiles(key, c):
     sh_ = 2 * sw + gap
     if 8 in MOCK:                               # mock: one bird's catalog (the app's grid is per species), the owner's four goldfinch photos, 2x2
         top -= 30 * k; bottom += 30 * k; ah = bottom - top   # bigger grid (owner 2026-12-05)
+        if SHARE8:                              # mock: the featured photo as a big hero, the other three in a row below (owner 2026-12-05)
+            sm = (aw - 2 * gap) / 3; hh = min(ah - gap - sm, aw * 1.1); y0 = top + (ah - hh - gap - sm) / 2; x0 = m
+            shade = f'box-shadow:0 {24*k:.0f}px {60*k:.0f}px rgba(0,0,0,.30)'
+            out = [f'<div style="position:absolute;left:{x0:.0f}px;top:{y0:.0f}px;width:{aw:.0f}px;height:{hh:.0f}px;border-radius:{48*k:.0f}px;'
+                   f'overflow:hidden;{shade};background:linear-gradient(180deg,#96C8EC,#D6EAF6)">'
+                   f'<img src="../../photos/fly-amegfi.png" style="position:absolute;left:5%;top:8%;width:90%;height:84%;object-fit:contain">'
+                   + featured_pill(k, max(aw * .05, 48 * k)) + '</div>']
+            for i, img in enumerate(('cat-amegfi-bark-sq.png', 'cat-amegfi-master-sq.png', 'cat-amegfi-rear-sq.png')):
+                out.append(f'<div style="position:absolute;left:{x0 + i * (sm + gap):.0f}px;top:{y0 + hh + gap:.0f}px;width:{sm:.0f}px;height:{sm:.0f}px;'
+                           f'border-radius:{36*k:.0f}px;overflow:hidden;{shade}"><img src="../../photos/{img}" style="width:100%;height:100%;object-fit:cover"></div>')
+            return ''.join(out)
         sz = min((aw - gap) / 2, (ah - gap) / 2); sh_ = min(sz * 1.4, (ah - gap) / 2)   # portrait tiles (1 : 1.4, as make_tiles cuts them) where the frame is tall
         x0 = (W - 2 * sz - gap) / 2; y0 = top + (ah - 2 * sh_ - gap) / 2
         cells = [('cat-amegfi-flight.png', 0, 0, True), ('cat-amegfi-bark.png', 1, 0, False), ('cat-amegfi-master.png', 0, 1, False), ('cat-amegfi-rear.png', 1, 1, False)]
@@ -281,6 +296,7 @@ def identify_widget(key, c):
 
 
 CORNERS = True
+SHARE8 = os.environ.get('SBID_SHARE8') == '1'   # mock (owner 2026-12-05): shot 8 sells getting featured; the export never sets it
 MOCK = {6, 8}   # owner 2026-12-05: shot 6's level bar and shot 8's one-bird catalog are in; 10 (home screen) stays a mock-up
 # Clean colour backgrounds (owner 2026-12-03: birds don't pop on the shared olive photo). Set BG_MODE='color' to use them.
 # (centre, edge) per shot: the hue opposite the bird, light behind it, deeper at the edges.
@@ -346,6 +362,8 @@ def page(n, key, c):
         sh['line1'], sh['line2'] = shot_text.TEXT[LANG][n]
         if sh.get('stack'):
             sh['stack'] = shot_text.stack(LANG)
+    if n == 8 and SHARE8:
+        sh['line1'], sh['line2'] = shot_text.SHARE8[LANG or 'en-US']
     W, H, m, k = c['W'], c['H'], c['m'], c['k']
     bg = background(key, W, H)
     ch = card_h(k) - ((22 + 36 + TAG_PX) * k if sh.get('notag') else 0)   # a name-only card is one tag shorter

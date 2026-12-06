@@ -158,3 +158,8 @@ def song_pill(lang):
     """Shot 4's Sounds tile: the app's sound-type pill for a song (_perch/voctype_display.json voctype.song: en "song",
     es "canto", fr "chant"), sentence-cased as the app's pills are."""
     return {'en-US': 'Song', 'es-MX': 'Canto', 'fr-CA': 'Chant', 'fr-FR': 'Chant'}[lang]
+
+
+# Shot 8 mock (owner 2026-12-05, not approved yet): sell getting featured, not browsing.
+SHARE8 = {'en-US': ('Share your', 'best shots.'), 'es-MX': ('Comparte tus', 'mejores fotos.'),
+          'fr-CA': ('Partagez vos', 'meilleures photos.'), 'fr-FR': ('Partagez vos', 'meilleures photos.')}

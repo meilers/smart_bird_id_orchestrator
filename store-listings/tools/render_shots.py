@@ -88,7 +88,12 @@ TILE_ICONS = {   # simple line icons in the accent blue (SF Symbols-like): speak
 TAG_PX = 64            # card tag size at k=1; was 46, owner "bigger tags" 2026-12-03
 
 
-def std_card(n, k, font, notag=False):
+CARD_SCALE = {}      # size key -> (name scale, tag scale) shared by every card of a language (owner 2026-12-05: match sizes)
+CARD_FIT = {}        # (shot, size key) -> (name fit, tag fit), filled by measure()
+
+
+def std_card(n, k, font, notag=False, key=None):
+    ns, ts = CARD_SCALE.get(key, (1, 1))
     name, tag, col, *extra = CARDS[n]
     if LANG:
         name, tag = shot_text.cards_all(LANG)[n]
@@ -106,14 +111,14 @@ def std_card(n, k, font, notag=False):
     tagbg = ('linear-gradient(135deg,#0CA948,#0A84FF);color:#fff;box-shadow:0 ' + f'{6*k:.0f}px {16*k:.0f}px rgba(0,0,0,.18)'   # the app's XP chip (PV3Tier.flight)
              if xp else f'rgba({r},{g},{b_},.13)')
     return f"""<style>
-.ct{{font:800 {96*k}px/1.05 {font};color:#000;letter-spacing:-.015em;white-space:nowrap}}
-.tg{{display:inline-block;white-space:nowrap;margin-top:{22*k}px;font:700 {TAG_PX*k}px/1 {font};color:{col};background:{tagbg};
+.ct{{font:800 {96*k*ns}px/1.05 {font};color:#000;letter-spacing:-.015em;white-space:nowrap}}
+.tg{{display:inline-block;white-space:nowrap;margin-top:{22*k}px;font:700 {TAG_PX*k*ts}px/1 {font};color:{col};background:{tagbg};
   border-radius:{60*k}px;padding:{18*k}px {34*k}px}}
 </style><div class="ct">{name}</div>{'' if notag else f'<div class="tg">{tag}</div>'}{lvl_bar(k) if n == 6 and 6 in MOCK else ''}
-<script>(function(){{var t=document.querySelector('.ct'),w=t.parentNode.clientWidth-{120*k},s=Math.min(1,w/t.scrollWidth);
-if(s<1)t.style.fontSize=({96*k}*s)+'px';
-var g=document.querySelector('.tg');if(g){{var gw=g.parentNode.clientWidth-{120*k},gs=Math.min(1,gw/g.scrollWidth);
-if(gs<1)g.style.fontSize=({TAG_PX*k}*gs)+'px';}}}})();</script>"""
+<script>(function(){{var t=document.querySelector('.ct'),w=t.parentNode.clientWidth-{120*k},f=w/t.scrollWidth*{ns},s=Math.min(1,w/t.scrollWidth);
+if(s<1)t.style.fontSize=({96*k*ns}*s)+'px';var gf=1;
+var g=document.querySelector('.tg');if(g){{var gw=g.parentNode.clientWidth-{120*k},gs=Math.min(1,gw/g.scrollWidth);gf=gw/g.scrollWidth*{ts};
+if(gs<1)g.style.fontSize=({TAG_PX*k*ts}*gs)+'px';}}document.body.setAttribute('data-card',f+' '+gf);}})();</script>"""
 
 
 def lvl_bar(k):
@@ -648,7 +653,7 @@ def page(n, key, c):
                      f'box-shadow:0 {12*k}px {40*k}px rgba(0,0,0,.25);padding:{22*k}px {60*k-inset}px;'
                      f'font-weight:700;font-size:{44*k}px;color:rgba(60,60,67,{.85 - i*.15:.2f});white-space:nowrap">{nm}</div>')
     if not sh.get('nocard'):
-        body += f'<div class="card">{std_card(n, k, font, sh.get('notag'))}</div>'
+        body += f'<div class="card">{std_card(n, k, font, sh.get('notag'), key)}</div>'
     if sh.get('free'):
         body += sh['free'](key, dict(c, light=BG_MODE == 'color' and LIGHT and n in BG_LIGHT))
     if sh.get('panel'):
@@ -713,7 +718,7 @@ def chrome(cmd, ok, before=None, tries=3):
 def measure(n, key):
     """How much shot n's headline must shrink to fit at this size (1 = fits), measured in Chrome."""
     import re
-    c = dict(SIZES[key]); saved = HS_SCALE.pop(key, None)
+    c = dict(SIZES[key]); saved = HS_SCALE.pop(key, None); saved_c = CARD_SCALE.pop(key, None)
     if HEAD2:
         c['hs'] = c['hs'] * 1.25
     out = os.path.join(ROOT, 'mockups', f'shot{n}'); html = os.path.join(out, f'na-{key}-{LANG or "en"}-measure.html')
@@ -722,6 +727,9 @@ def measure(n, key):
                   '--dump-dom', f'file://{html}'], lambda r: 'data-fit="' in r.stdout).stdout
     os.remove(html)
     if saved is not None: HS_SCALE[key] = saved
+    if saved_c is not None: CARD_SCALE[key] = saved_c
+    mc = re.search(r'data-card="([0-9.e-]+) ([0-9.e-]+)"', dom)
+    if mc: CARD_FIT[(n, key)] = (float(mc.group(1)), float(mc.group(2)))
     return min(1.0, float(re.search(r'data-fit="([0-9.]+)"', dom).group(1)))
 
 

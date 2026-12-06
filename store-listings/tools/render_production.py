@@ -45,8 +45,11 @@ def main():
     for lang in LANGS:
         R.LANG = lang
         for key, dev in DEVICES.items():
-            R.HS_SCALE.clear()
+            R.HS_SCALE.clear(); R.CARD_SCALE.clear(); R.CARD_FIT.clear()
             R.HS_SCALE[key] = min(R.measure(n, key) for n in NAMES)      # one headline size across the language's shots
+            fits = [R.CARD_FIT[(n, key)] for n in NAMES if (n, key) in R.CARD_FIT]   # one card-name and one tag size, too
+            R.CARD_SCALE[key] = (min(1.0, *(f[0] for f in fits)), min(1.0, *(f[1] for f in fits)))
+            print(f'{lang:6} {dev:28} card name {R.CARD_SCALE[key][0]:.3f}  tag {R.CARD_SCALE[key][1]:.3f}')
             for t, filled in TREATMENTS.items():
                 R.XP_FILLED = filled
                 for n in NAMES:

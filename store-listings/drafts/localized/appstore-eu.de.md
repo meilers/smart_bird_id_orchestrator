@@ -7,10 +7,10 @@ AI translation of the approved English master (drafts/appstore-eu.md). Store, ge
 | Name | Smart Bird ID: Vögel erkennen | 29 / 30 |
 | Subtitle | Vogel-ID per Foto und Gesang | 28 / 30 |
 | Promotional text (until Jan 15) | Neu: Dunkelmodus, XP und Level sowie Dein Vogeljahr: dein Jahr in fünf Karten, bis 15. Januar. Vögel per Foto oder Gesang bestimmen, kostenlos und ohne Werbung. | 160 / 170 |
-| Promotional text (from Jan 15) | Bestimme die Vögel Großbritanniens und Europas per Foto oder Gesang, kostenlos und ohne Werbung. Sammle XP, steig im Level auf, werde vorgestellt und sammle Medaillen. | 167 / 170 |
+| Promotional text (from Jan 15) | Bestimme die Vögel Großbritanniens und Europas per Foto oder Gesang, kostenlos und ohne Werbung. Sammle XP, steig im Level auf und werde von unserem Team vorgestellt. | 166 / 170 |
 | Keywords | Vogelstimmen,Vogelbestimmung,Vogelbeobachtung,Gartenvögel,Vogelruf,Quiz,Rotkehlchen,Futterhaus | 95 / 100 bytes |
 
-## Description (2580 / 4000)
+## Description (2549 / 4000)
 
 ```text
 Vögel per Foto oder Gesang bestimmen. Kostenlos und ohne Werbung.
@@ -45,11 +45,11 @@ SPIELEND LERNEN
 DIE COMMUNITY
 • Sieh Fotos, Videos und Töne, die Vogelbeobachter in deiner Nähe teilen.
 • Jede Vogelseite hat einen Katalog mit den besten Fotos, Videos und Tönen der Community.
-• Teile deine mit dem Smart Bird ID-Team: Wir zeigen vielleicht unsere Favoriten mit Namensnennung. Werde vorgestellt und sammle Medaillen, und sammle dafür auch XP.
+• Teile deine mit dem Smart Bird ID-Team: Wir zeigen vielleicht unsere Favoriten mit Namensnennung. Werde vorgestellt und sammle dafür XP.
 
 SMART BIRD ID+
 • Teile deine Entdeckungen mit der Community
-• Werde vorgestellt und sammle Medaillen
+• Werde von unserem Team vorgestellt
 • Die Akademie: extra Quizze, Spiele & Kurse
 • Deine Statistiken: Jahr für Jahr, Arten pro Monat, die Ersten der Saison
 • Sichere & synchronisiere deine Sichtungen auf all deinen Geräten, dazu Vogel-Alarme in der Nähe

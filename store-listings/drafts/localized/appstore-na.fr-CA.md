@@ -7,10 +7,10 @@ AI translation of the approved English master (drafts/appstore-na.md). Store, ge
 | Name | Smart Bird ID: Quel oiseau? | 27 / 30 |
 | Subtitle | Identifiez par chant ou photo | 29 / 30 |
 | Promotional text (until Jan 15) | Nouveau : mode sombre, XP et niveaux, et Votre année en oiseaux en cinq cartes, jusqu'au 15 janvier. Identifiez les oiseaux par photo ou chant, gratuit et sans pub. | 164 / 170 |
-| Promotional text (from Jan 15) | Identifiez les oiseaux par photo ou chant, gratuit et sans pub. Gagnez des XP, montez de niveau, soyez mis en avant et gagnez des médailles avec la communauté. | 159 / 170 |
+| Promotional text (from Jan 15) | Identifiez les oiseaux par photo ou chant, gratuit et sans pub. Gagnez des XP, montez de niveau et soyez mis en avant par notre équipe. | 135 / 170 |
 | Keywords | observation,cri,gazouillis,guide,cour,jardin,mangeoire,liste de vie,nature,faune,quiz,paruline | 94 / 100 bytes |
 
-## Description (2813 / 4000)
+## Description (2782 / 4000)
 
 ```text
 Identifiez les oiseaux par photo ou par leur chant. Gratuit, sans publicité.
@@ -45,11 +45,11 @@ APPRENEZ EN JOUANT
 LA COMMUNAUTÉ
 • Voyez les photos, vidéos et sons partagés par les observateurs d'oiseaux près de chez vous.
 • Chaque fiche d'oiseau a un catalogue des meilleures photos, vidéos et sons de la communauté.
-• Partagez les vôtres avec l'équipe de Smart Bird ID : nous pourrions mettre nos préférés en vedette avec mention du crédit. Soyez mis en avant et gagnez des médailles, avec des XP à la clé.
+• Partagez les vôtres avec l'équipe de Smart Bird ID : nous pourrions mettre nos préférés en vedette avec mention du crédit. Soyez mis en avant, avec des XP à la clé.
 
 SMART BIRD ID+
 • Partagez vos découvertes avec la communauté
-• Soyez mis en avant et gagnez des médailles
+• Soyez mis en avant par notre équipe
 • L'Académie : quiz, jeux et cours en plus
 • Vos statistiques : d'une année à l'autre, espèces par mois, dates des premiers de la saison
 • Sauvegardez et synchronisez vos observations sur vos appareils, plus des alertes d'oiseaux à proximité

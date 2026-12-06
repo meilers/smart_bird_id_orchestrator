@@ -7,10 +7,10 @@ AI translation of the approved English master (drafts/appstore-eu.md). Store, ge
 | Name | Smart Bird ID: Herken vogels | 28 / 30 |
 | Subtitle | Vogelgeluid en foto herkennen | 29 / 30 |
 | Promotional text (until Jan 15) | Nieuw: donkere modus, XP en niveaus, en Jouw vogeljaar: je jaar in vijf kaarten, tot 15 januari. Herken vogels aan een foto of hun zang, gratis en zonder advertenties. | 167 / 170 |
-| Promotional text (from Jan 15) | Herken de vogels van het Verenigd Koninkrijk en Europa aan foto of zang, gratis en zonder advertenties. Verdien XP, stijg in niveau, word uitgelicht en verdien medailles. | 170 / 170 |
+| Promotional text (from Jan 15) | Herken de vogels van het Verenigd Koninkrijk en Europa aan foto of zang, gratis en zonder advertenties. Verdien XP, stijg in niveau en word uitgelicht door ons team. | 165 / 170 |
 | Keywords | vogelgeluiden,vogelzang,vogelaar,vogelen,tuinvogels,vogelgids,voederhuisje,natuur,quiz,roodborst | 96 / 100 bytes |
 
-## Description (2473 / 4000)
+## Description (2440 / 4000)
 
 ```text
 Herken vogels aan een foto of aan hun zang. Gratis en zonder advertenties.
@@ -45,11 +45,11 @@ LEER AL SPELEND
 DE COMMUNITY
 • Zie foto's, video's en geluiden die vogelaars bij jou in de buurt delen.
 • Elke vogelpagina heeft een catalogus met de beste foto's, video's en geluiden van de community.
-• Deel de jouwe met het Smart Bird ID-team: we kunnen favorieten met naamsvermelding uitlichten. Word uitgelicht en verdien medailles, en verdien er ook XP mee.
+• Deel de jouwe met het Smart Bird ID-team: we kunnen favorieten met naamsvermelding uitlichten. Word uitgelicht en verdien er XP mee.
 
 SMART BIRD ID+
 • Deel je ontdekkingen met de community
-• Word uitgelicht en verdien medailles
+• Word uitgelicht door ons team
 • De Academie: extra quizzen, spellen en cursussen
 • Je statistieken: jaar na jaar, soorten per maand, de eerste van het seizoen
 • Maak een back-up van je waarnemingen en synchroniseer ze op al je apparaten, plus meldingen van vogels in de buurt

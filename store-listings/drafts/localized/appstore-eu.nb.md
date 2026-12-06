@@ -7,10 +7,10 @@ AI translation of the approved English master (drafts/appstore-eu.md). Store, ge
 | Name | Smart Bird ID: Hvilken fugl? | 28 / 30 |
 | Subtitle | Gjenkjenn fugler: sang & bilde | 30 / 30 |
 | Promotional text (until Jan 15) | Nytt: mørk modus, XP og nivåer, og Fugleåret ditt: året ditt i fem kort, til 15. januar. Gjenkjenn fugler på bilde eller sang, gratis og uten reklame. | 150 / 170 |
-| Promotional text (from Jan 15) | Gjenkjenn fuglene i Storbritannia og Europa på bilde eller sang, gratis og uten reklame. Tjen XP, gå opp i nivå, bli fremhevet og vinn medaljer. | 144 / 170 |
+| Promotional text (from Jan 15) | Gjenkjenn fuglene i Storbritannia og Europa på bilde eller sang, gratis og uten reklame. Tjen XP, gå opp i nivå og bli fremhevet av teamet vårt. | 144 / 170 |
 | Keywords | fuglekikking,fuglesang,fuglelyd,felthåndbok,hage,fuglebrett,artsliste,natur,dyr,quiz,rødstrupe | 96 / 100 bytes |
 
-## Description (2235 / 4000)
+## Description (2215 / 4000)
 
 ```text
 Gjenkjenn fugler på bilde eller sang. Gratis og uten reklame.
@@ -45,11 +45,11 @@ LÆR MENS DU LEKER
 FELLESSKAPET
 • Se bilder, videoer og lyder som fuglekikkere i nærheten har delt.
 • Hver fugleside har en katalog med fellesskapets beste bilder, videoer og lyder.
-• Del dine med Smart Bird ID-teamet: vi kan fremheve favoritter med kreditering. Bli fremhevet og vinn medaljer, og tjen XP for dem.
+• Del dine med Smart Bird ID-teamet: vi kan fremheve favoritter med kreditering. Bli fremhevet og tjen XP for det.
 
 SMART BIRD ID+
 • Del oppdagelsene dine med fellesskapet
-• Bli fremhevet og vinn medaljer
+• Bli fremhevet av teamet vårt
 • Akademiet: ekstra quiz, spill og kurs
 • Statistikken din: år for år, arter per måned, sesongens første funn
 • Sikkerhetskopier og synkroniser observasjonene dine på alle enhetene dine, og varsler om fugler i nærheten

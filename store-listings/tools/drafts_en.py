@@ -50,11 +50,11 @@ LEARN AS YOU PLAY
 THE COMMUNITY
 • See photos, videos and sounds shared by birders near you.
 • Every bird page has a catalog of the community's best photos, videos and sounds.
-• Share yours with the Smart Bird ID team: we may feature {favorite} with credit. Get featured & earn medals, and earn XP for them.
+• Share yours with the Smart Bird ID team: we may feature {favorite} with credit. Get featured and earn XP for it.
 
 SMART BIRD ID+
 • Share your discoveries with the community
-• Get featured & earn medals
+• Get featured by our team
 • The Academy: extra quizzes, games & courses
 • Your stats: year over year, species by month, first-of-season dates
 • Back up & sync your sightings across your devices, plus nearby bird alerts{fam}
@@ -101,11 +101,11 @@ LEARN AS YOU PLAY
 THE COMMUNITY
 • See photos, videos and sounds shared by birders near you.
 • Every bird page has a catalog of the community's best photos, videos and sounds.
-• Our team may feature {favorite} with credit. Get featured & earn medals, and earn XP for them.
+• Our team may feature {favorite} with credit. Get featured and earn XP for it.
 
 SMART BIRD ID+
 • Share your discoveries with the community: post, comment and follow
-• Get featured & earn medals
+• Get featured by our team
 • The Academy: extra quizzes, games & courses
 • Your {yard_word} list and your stats
 • The full catalog on every bird page
@@ -122,7 +122,7 @@ LISTINGS = [
       name='Smart Bird ID: Identify Birds',
       subtitle='Bird Song & Photo Identifier',
       promo='New: dark mode, XP and levels, and Year in Birds: your year in five cards, until Jan 15. Identify birds by photo or song, free and with no ads.',
-      promo_after='Identify birds by photo or song, free and with no ads. Earn XP, level up, and get featured & earn medals with the community.',
+      promo_after='Identify birds by photo or song, free and with no ads. Earn XP, level up, and get featured by our team.',
       keywords='birdwatching,birding,call,chirp,field guide,backyard,feeder,life list,nature,wildlife,quiz,warbler',
       description=ios_description(
         "From your backyard to your travels, the field guide follows you and shows the birds that live where you are.",
@@ -133,7 +133,7 @@ LISTINGS = [
       name='Smart Bird ID: Identify Birds',
       subtitle='Bird Song & Photo Identifier',
       promo='New: dark mode, XP and levels, and Year in Birds: your year in five cards, until 15 Jan. Identify birds by photo or song, free and with no ads.',
-      promo_after='Identify the birds of the UK and Europe by photo or song, free and with no ads. Earn XP, level up, and get featured & earn medals.',
+      promo_after='Identify the birds of the UK and Europe by photo or song, free and with no ads. Earn XP, level up, and get featured by our team.',
       keywords='birdwatching,birding,birdsong,call,field guide,garden,feeder,life list,nature,wildlife,quiz,robin',
       description=ios_description(
         "Made for the birds of the UK and Europe: in your garden, on a walk or on holiday, the field guide shows the birds that live where you are.",
@@ -145,7 +145,7 @@ LISTINGS = [
       name='Smart Bird ID: Identify Birds',
       subtitle='Bird Song & Photo Identifier',
       promo='New: dark mode, XP and levels, more birds recognised in Australia and NZ, and Year in Birds: your year in five cards, until 15 Jan.',
-      promo_after='Identify the birds of Australia and New Zealand by photo or song, free and with no ads. Earn XP, level up, get featured & earn medals.',
+      promo_after='Identify the birds of Australia and New Zealand by photo or song, free and with no ads. Earn XP, level up and get featured by our team.',
       keywords='birdwatching,birding,birdsong,call,field guide,backyard,bushwalk,life list,nature,wildlife,parrot',
       description=ios_description(
         "Made for the birds of Australia and New Zealand: in the backyard, on a bushwalk or on a trip, the field guide shows the birds that live where you are.",
@@ -157,7 +157,7 @@ LISTINGS = [
       name='Smart Bird ID: Identify Birds',
       subtitle='Bird Song & Photo Identifier',
       promo='New: dark mode, XP and levels, and Year in Birds: your year in five cards, until 15 Jan. Identify birds by photo or song, free and with no ads.',
-      promo_after='Identify the birds of India by photo or song, free and with no ads. Earn XP, level up, and get featured & earn medals with the community.',
+      promo_after='Identify the birds of India by photo or song, free and with no ads. Earn XP, level up, and get featured by our team.',
       keywords='birdwatching,birding,birdsong,call,field guide,garden,life list,nature,wildlife,quiz,india,parrot',
       description=ios_description(
         "Made for the birds of India: in your garden, a city park or a wetland, the field guide shows the birds that live where you are.",
@@ -200,8 +200,8 @@ CLAIMS = """| Claim | Source |
 | Academy quizzes, games, courses; extra with Smart Bird ID+ | paywall row 5 (iOS `SubscriptionStoreView.swift`), Android `PaywallBenefits.kt` |
 | Catalog on every bird page | **5.10.0 / 3.17.0** (N5): if N5 slips, drop this line and "The full catalog" |
 | "may feature favorites with credit" | app string `community.teamshare.banner.sound.subtitle` |
-| "Get featured & earn medals" | paywall row 4 (owner wording) |
-| XP for medals and featured | **5.10.0 / 3.17.0** (N2): medal 50, featured 100; drop "and earn XP for them" if N2 slips |
+| "Get featured by our team" | paywall row 4, reworded: no award names in store text, the award is renamed after 5.10.0 (orchestrator, 2026-12-05) |
+| XP for being featured | **5.10.0 / 3.17.0** (N2): `ProfileV3Rules.xpFeatured` 100; drop "and earn XP for it" if N2 slips |
 | Stats: year over year, species by month, first-of-season | paywall row 6, shown only with Profile v3 on |
 | Back up & sync, nearby bird alerts (iOS only) | paywall row 7; Android has no backup today |
 | Family up to 6 (iOS only) | `SubscriptionStoreView.swift:220` |

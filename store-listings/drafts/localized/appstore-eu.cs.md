@@ -7,10 +7,10 @@ AI translation of the approved English master (drafts/appstore-eu.md). Store, ge
 | Name | Smart Bird ID: Určování ptáků | 29 / 30 |
 | Subtitle | Podle hlasu i z fotografie | 26 / 30 |
 | Promotional text (until Jan 15) | Novinka: tmavý režim, XP a úrovně a Tvůj rok s ptáky: váš rok v pěti kartách, do 15. ledna. Určujte ptáky z fotky nebo podle hlasu, zdarma a bez reklam. | 152 / 170 |
-| Promotional text (from Jan 15) | Určujte ptáky Velké Británie a Evropy z fotky nebo podle hlasu, zdarma a bez reklam. Získávejte XP a úrovně, zviditelnění a medaile. | 132 / 170 |
+| Promotional text (from Jan 15) | Určujte ptáky Velké Británie a Evropy z fotky nebo podle hlasu, zdarma a bez reklam. Získávejte XP a úrovně a zviditelnění od našeho týmu. | 138 / 170 |
 | Keywords | ptáci,zpěv,atlas,birdwatching,pozorování,zahrada,krmítko,příroda,kvíz,červenka,sýkora | 95 / 100 bytes |
 
-## Description (2288 / 4000)
+## Description (2283 / 4000)
 
 ```text
 Určujte ptáky z fotky nebo podle hlasu. Zdarma a bez reklam.
@@ -45,11 +45,11 @@ UČTE SE HROU
 KOMUNITA
 • Prohlížejte si fotky, videa a zvuky, které sdíleli pozorovatelé ptáků ve vašem okolí.
 • Každá stránka ptáka má katalog nejlepších fotek, videí a zvuků komunity.
-• Sdílejte ty své s týmem Smart Bird ID: naše oblíbené můžeme zveřejnit s uvedením autora. Získejte zviditelnění a medaile a k tomu i XP.
+• Sdílejte ty své s týmem Smart Bird ID: naše oblíbené můžeme zveřejnit s uvedením autora. Získejte zviditelnění a k tomu i XP.
 
 SMART BIRD ID+
 • Sdílejte své objevy s komunitou
-• Získejte zviditelnění a medaile
+• Získejte zviditelnění od našeho týmu
 • Akademie: další kvízy, hry a kurzy
 • Vaše statistiky: rok po roce, druhy podle měsíců, první v sezóně
 • Zálohujte a synchronizujte svá pozorování napříč zařízeními, s upozorněními na ptáky v okolí

@@ -5,10 +5,13 @@ import json, sys, glob, re
 M = json.load(open('drafts/en-masters.json'))
 LIM = {'name': 30, 'subtitle': 30, 'promo': 170, 'promo_after': 170, 'keywords': 100, 'description': 4000,
        'title': 30, 'short': 80, 'full': 4000}
-BANNED = re.compile(r'ornit|expert|experte|esperti|deskundig|ekspert|odborník|especialista', re.I)
+BANNED = re.compile(r'ornit|expert|experte|esperti|deskundig|ekspert|odborník|especialista'
+                    r'|medal|médaille|medaille|medagli|medalj|medail|medale', re.I)   # no award names: Medal is renamed after 5.10.0 (orchestrator, 2026-12-05)
 bad = 0
 for f in sys.argv[1:] or sorted(glob.glob('translations/*.json')):
     t = json.load(open(f))
+    if 'listing' not in t:   # other batches share the folder (n9-*): not store listings
+        continue
     errs = []
     master = M[t['listing']]
     for k in master:

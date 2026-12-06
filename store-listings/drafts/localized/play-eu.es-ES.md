@@ -7,7 +7,7 @@ AI translation of the approved English master (drafts/play-eu.md). Store, genera
 | Title | Smart Bird ID: Identifica aves | 30 / 30 |
 | Short description | Identifica aves por foto y por su canto. Una guía de aves gratis y sin anuncios. | 80 / 80 |
 
-## Full description (2157 / 4000)
+## Full description (2143 / 4000)
 
 ```text
 Identifica aves por foto o por su canto. Gratis y sin anuncios.
@@ -42,11 +42,11 @@ APRENDE JUGANDO
 LA COMUNIDAD
 • Mira fotos, vídeos y sonidos compartidos por observadores de aves cerca de ti.
 • Cada ficha de ave tiene un catálogo con las mejores fotos, vídeos y sonidos de la comunidad.
-• Nuestro equipo podría destacar sus favoritos con crédito. Destaca y gana medallas, y suma XP por ello.
+• Nuestro equipo podría destacar sus favoritos con crédito. Destaca y suma XP por ello.
 
 SMART BIRD ID+
 • Comparte tus descubrimientos con la comunidad: publica, comenta y sigue
-• Destaca y gana medallas
+• Destaca con nuestro equipo
 • La Academia: cuestionarios, juegos y cursos extra
 • Tu lista del jardín y tus estadísticas
 • El catálogo completo en cada ficha de ave

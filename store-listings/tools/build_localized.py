@@ -11,6 +11,8 @@ caps = {k: {'en': v['captions']} for k, v in M.items()}
 index = []
 for f in sorted(glob.glob('translations/*.json')):
     t = json.load(open(f))
+    if 'listing' not in t:   # other batches share the folder (n9-*): not store listings
+        continue
     key, loc = t['listing'], t['locale']
     store = 'App Store' if key.startswith('appstore') else 'Google Play'
     out = [f'# {store}: {key} — {loc}\n', 'AI translation of the approved English master (drafts/'

@@ -9,7 +9,7 @@ Translations follow from this master once the owner OKs it (see README).
 | Title | Smart Bird ID: Identify Birds | 29 / 30 |
 | Short description | Identify birds by photo and birdsong. A free bird guide with no ads. | 68 / 80 |
 
-## Full description (1952 / 4000)
+## Full description (1933 / 4000)
 
 ```text
 Identify birds by photo or by song. Free, with no ads.
@@ -44,11 +44,11 @@ LEARN AS YOU PLAY
 THE COMMUNITY
 • See photos, videos and sounds shared by birders near you.
 • Every bird page has a catalog of the community's best photos, videos and sounds.
-• Our team may feature favourites with credit. Get featured & earn medals, and earn XP for them.
+• Our team may feature favourites with credit. Get featured and earn XP for it.
 
 SMART BIRD ID+
 • Share your discoveries with the community: post, comment and follow
-• Get featured & earn medals
+• Get featured by our team
 • The Academy: extra quizzes, games & courses
 • Your backyard list and your stats
 • The full catalog on every bird page
@@ -81,8 +81,8 @@ Terms of Use: https://smartbirdid.com/terms
 | Academy quizzes, games, courses; extra with Smart Bird ID+ | paywall row 5 (iOS `SubscriptionStoreView.swift`), Android `PaywallBenefits.kt` |
 | Catalog on every bird page | **5.10.0 / 3.17.0** (N5): if N5 slips, drop this line and "The full catalog" |
 | "may feature favorites with credit" | app string `community.teamshare.banner.sound.subtitle` |
-| "Get featured & earn medals" | paywall row 4 (owner wording) |
-| XP for medals and featured | **5.10.0 / 3.17.0** (N2): medal 50, featured 100; drop "and earn XP for them" if N2 slips |
+| "Get featured by our team" | paywall row 4, reworded: no award names in store text, the award is renamed after 5.10.0 (orchestrator, 2026-12-05) |
+| XP for being featured | **5.10.0 / 3.17.0** (N2): `ProfileV3Rules.xpFeatured` 100; drop "and earn XP for it" if N2 slips |
 | Stats: year over year, species by month, first-of-season | paywall row 6, shown only with Profile v3 on |
 | Back up & sync, nearby bird alerts (iOS only) | paywall row 7; Android has no backup today |
 | Family up to 6 (iOS only) | `SubscriptionStoreView.swift:220` |

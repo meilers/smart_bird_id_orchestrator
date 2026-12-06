@@ -7,10 +7,10 @@ AI translation of the approved English master (drafts/appstore-eu.md). Store, ge
 | Name | Smart Bird ID: Birdwatching | 27 / 30 |
 | Subtitle | Riconosci uccelli e canti | 25 / 30 |
 | Promotional text (until Jan 15) | Novità: modalità scura, XP e livelli, e Il tuo anno in uccelli: l'anno in cinque schede, fino al 15 gennaio. Riconosci uccelli da foto o canto, gratis e senza pubblicità. | 170 / 170 |
-| Promotional text (from Jan 15) | Riconosci gli uccelli del Regno Unito e d'Europa da foto o canto, gratis e senza pubblicità. Guadagna XP, sali di livello, fatti notare e guadagna medaglie. | 156 / 170 |
+| Promotional text (from Jan 15) | Riconosci gli uccelli del Regno Unito e d'Europa da foto o canto, gratis e senza pubblicità. Guadagna XP, sali di livello e fatti notare dal nostro team. | 153 / 170 |
 | Keywords | uccello,canto,richiamo,foto,birdwatcher,guida,giardino,mangiatoia,natura,fauna,quiz,pettirosso | 94 / 100 bytes |
 
-## Description (2556 / 4000)
+## Description (2525 / 4000)
 
 ```text
 Riconosci gli uccelli da una foto o dal canto. Gratis e senza pubblicità.
@@ -45,11 +45,11 @@ IMPARA GIOCANDO
 LA COMMUNITY
 • Guarda foto, video e suoni condivisi dai birdwatcher vicino a te.
 • Ogni scheda ha un catalogo con le migliori foto, video e suoni della community.
-• Condividi i tuoi con il team di Smart Bird ID: potremmo mettere in evidenza i nostri preferiti con i crediti. Fatti notare e guadagna medaglie, e guadagna anche XP.
+• Condividi i tuoi con il team di Smart Bird ID: potremmo mettere in evidenza i nostri preferiti con i crediti. Fatti notare e guadagna XP.
 
 SMART BIRD ID+
 • Condividi le tue scoperte con la community
-• Fatti notare e guadagna medaglie
+• Fatti notare dal nostro team
 • L'Accademia: quiz, giochi e corsi extra
 • Le tue statistiche: anno dopo anno, specie per mese, date dei primi della stagione
 • Salva e sincronizza i tuoi avvistamenti su tutti i tuoi dispositivi, più avvisi di uccelli vicini

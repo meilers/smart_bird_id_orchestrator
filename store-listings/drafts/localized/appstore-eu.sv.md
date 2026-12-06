@@ -7,10 +7,10 @@ AI translation of the approved English master (drafts/appstore-eu.md). Store, ge
 | Name | Smart Bird ID: Vilken fågel? | 28 / 30 |
 | Subtitle | Känn igen fåglar: läte & foto | 29 / 30 |
 | Promotional text (until Jan 15) | Nytt: mörkt läge, XP och nivåer, och Ditt fågelår: ditt år i fem kort, till 15 januari. Känn igen fåglar på foto eller läte, gratis och utan annonser. | 150 / 170 |
-| Promotional text (from Jan 15) | Känn igen fåglarna i Storbritannien och Europa på foto eller läte, gratis och utan annonser. Tjäna XP, gå upp i nivå, bli utvald och vinn medaljer. | 147 / 170 |
+| Promotional text (from Jan 15) | Känn igen fåglarna i Storbritannien och Europa på foto eller läte, gratis och utan annonser. Tjäna XP, gå upp i nivå och bli utvald av vårt team. | 145 / 170 |
 | Keywords | fågelskådning,fågelsång,fälthandbok,trädgård,fågelbord,artlista,natur,djur,quiz,rödhake | 96 / 100 bytes |
 
-## Description (2268 / 4000)
+## Description (2244 / 4000)
 
 ```text
 Känn igen fåglar på foto eller läte. Gratis och utan annonser.
@@ -45,11 +45,11 @@ LÄR DIG MEDAN DU SPELAR
 GEMENSKAPEN
 • Se foton, videor och ljud som fågelskådare nära dig har delat.
 • Varje fågelsida har en katalog med gemenskapens bästa foton, videor och ljud.
-• Dela dina med Smart Bird ID-teamet: vi kan lyfta fram favoriter med namnangivelse. Bli utvald och vinn medaljer, och tjäna XP för dem.
+• Dela dina med Smart Bird ID-teamet: vi kan lyfta fram favoriter med namnangivelse. Bli utvald och tjäna XP för det.
 
 SMART BIRD ID+
 • Dela dina upptäckter med gemenskapen
-• Bli utvald och vinn medaljer
+• Bli utvald av vårt team
 • Akademin: extra quiz, spel och kurser
 • Din statistik: år för år, arter per månad, säsongens första fynd
 • Säkerhetskopiera och synka dina observationer mellan dina enheter, plus aviseringar om fåglar i närheten

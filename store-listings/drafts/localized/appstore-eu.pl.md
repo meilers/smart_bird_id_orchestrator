@@ -7,10 +7,10 @@ AI translation of the approved English master (drafts/appstore-eu.md). Store, ge
 | Name | Smart Bird ID: Rozpoznaj ptaki | 30 / 30 |
 | Subtitle | Po głosie i ze zdjęcia | 22 / 30 |
 | Promotional text (until Jan 15) | Nowość: tryb ciemny, XP i poziomy oraz Twój rok z ptakami: twój rok w pięciu kartach, do 15 stycznia. Rozpoznawaj ptaki ze zdjęcia lub po głosie, za darmo i bez reklam. | 168 / 170 |
-| Promotional text (from Jan 15) | Rozpoznawaj ptaki Wielkiej Brytanii i Europy ze zdjęcia lub po głosie, za darmo i bez reklam. Zdobywaj XP i poziomy, a także wyróżnienia i medale. | 146 / 170 |
+| Promotional text (from Jan 15) | Rozpoznawaj ptaki Wielkiej Brytanii i Europy ze zdjęcia lub po głosie, za darmo i bez reklam. Zdobywaj XP i poziomy, a także wyróżnienia od naszego zespołu. | 156 / 170 |
 | Keywords | birdwatching,ptasiarz,śpiew,przewodnik,ogród,karmnik,lista gatunków,przyroda,quiz,rudzik,sikora | 98 / 100 bytes |
 
-## Description (2439 / 4000)
+## Description (2440 / 4000)
 
 ```text
 Rozpoznawaj ptaki ze zdjęcia lub po głosie. Za darmo i bez reklam.
@@ -45,11 +45,11 @@ UCZ SIĘ PRZEZ ZABAWĘ
 SPOŁECZNOŚĆ
 • Oglądaj zdjęcia, filmy i nagrania udostępnione przez obserwatorów ptaków w pobliżu.
 • Każda strona ptaka ma katalog najlepszych zdjęć, filmów i nagrań społeczności.
-• Udostępnij swoje zespołowi Smart Bird ID: możemy wyróżnić nasze ulubione z podaniem autora. Zdobywaj wyróżnienia i medale, a za nie także XP.
+• Udostępnij swoje zespołowi Smart Bird ID: możemy wyróżnić nasze ulubione z podaniem autora. Zdobywaj wyróżnienia, a za nie także XP.
 
 SMART BIRD ID+
 • Dziel się odkryciami ze społecznością
-• Zdobywaj wyróżnienia i medale
+• Zdobywaj wyróżnienia od naszego zespołu
 • Akademia: dodatkowe quizy, gry i kursy
 • Twoje statystyki: rok do roku, gatunki według miesięcy, pierwsze w sezonie
 • Twórz kopię i synchronizuj swoje obserwacje na wszystkich urządzeniach, a do tego powiadomienia o ptakach w pobliżu

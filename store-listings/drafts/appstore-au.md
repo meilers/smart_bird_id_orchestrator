@@ -9,10 +9,10 @@ Translations follow from this master once the owner OKs it (see README).
 | Name | Smart Bird ID: Identify Birds | 29 / 30 |
 | Subtitle | Bird Song & Photo Identifier | 28 / 30 |
 | Promotional text (until Jan 15) | New: dark mode, XP and levels, more birds recognised in Australia and NZ, and Year in Birds: your year in five cards, until 15 Jan. | 131 / 170 |
-| Promotional text (from Jan 15) | Identify the birds of Australia and New Zealand by photo or song, free and with no ads. Earn XP, level up, get featured & earn medals. | 134 / 170 |
+| Promotional text (from Jan 15) | Identify the birds of Australia and New Zealand by photo or song, free and with no ads. Earn XP, level up and get featured by our team. | 135 / 170 |
 | Keywords | birdwatching,birding,birdsong,call,field guide,backyard,bushwalk,life list,nature,wildlife,parrot | 97 / 100 bytes |
 
-## Description (2242 / 4000)
+## Description (2223 / 4000)
 
 ```text
 Identify birds by photo or by song. Free, with no ads.
@@ -47,11 +47,11 @@ LEARN AS YOU PLAY
 THE COMMUNITY
 • See photos, videos and sounds shared by birders near you.
 • Every bird page has a catalog of the community's best photos, videos and sounds.
-• Share yours with the Smart Bird ID team: we may feature favourites with credit. Get featured & earn medals, and earn XP for them.
+• Share yours with the Smart Bird ID team: we may feature favourites with credit. Get featured and earn XP for it.
 
 SMART BIRD ID+
 • Share your discoveries with the community
-• Get featured & earn medals
+• Get featured by our team
 • The Academy: extra quizzes, games & courses
 • Your stats: year over year, species by month, first-of-season dates
 • Back up & sync your sightings across your devices, plus nearby bird alerts
@@ -90,8 +90,8 @@ Terms of Use: https://smartbirdid.com/terms
 | Academy quizzes, games, courses; extra with Smart Bird ID+ | paywall row 5 (iOS `SubscriptionStoreView.swift`), Android `PaywallBenefits.kt` |
 | Catalog on every bird page | **5.10.0 / 3.17.0** (N5): if N5 slips, drop this line and "The full catalog" |
 | "may feature favorites with credit" | app string `community.teamshare.banner.sound.subtitle` |
-| "Get featured & earn medals" | paywall row 4 (owner wording) |
-| XP for medals and featured | **5.10.0 / 3.17.0** (N2): medal 50, featured 100; drop "and earn XP for them" if N2 slips |
+| "Get featured by our team" | paywall row 4, reworded: no award names in store text, the award is renamed after 5.10.0 (orchestrator, 2026-12-05) |
+| XP for being featured | **5.10.0 / 3.17.0** (N2): `ProfileV3Rules.xpFeatured` 100; drop "and earn XP for it" if N2 slips |
 | Stats: year over year, species by month, first-of-season | paywall row 6, shown only with Profile v3 on |
 | Back up & sync, nearby bird alerts (iOS only) | paywall row 7; Android has no backup today |
 | Family up to 6 (iOS only) | `SubscriptionStoreView.swift:220` |

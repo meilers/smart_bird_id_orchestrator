@@ -7,7 +7,7 @@ AI translation of the approved English master (drafts/play-eu.md). Store, genera
 | Title | Smart Bird ID: Quel oiseau ? | 28 / 30 |
 | Short description | Identifiez les oiseaux par photo et par chant. Un guide gratuit, sans pub. | 74 / 80 |
 
-## Full description (2479 / 4000)
+## Full description (2448 / 4000)
 
 ```text
 Identifiez les oiseaux par photo ou par leur chant. Gratuit, sans publicité.
@@ -42,11 +42,11 @@ APPRENEZ EN JOUANT
 LA COMMUNAUTÉ
 • Voyez les photos, vidéos et sons partagés par les observateurs d'oiseaux près de chez vous.
 • Chaque fiche d'oiseau a un catalogue des meilleures photos, vidéos et sons de la communauté.
-• Notre équipe pourrait mettre ses préférés en avant avec crédit. Soyez mis en avant et gagnez des médailles, avec des XP à la clé.
+• Notre équipe pourrait mettre ses préférés en avant avec crédit. Soyez mis en avant, avec des XP à la clé.
 
 SMART BIRD ID+
 • Partagez vos découvertes avec la communauté : publiez, commentez et suivez
-• Soyez mis en avant et gagnez des médailles
+• Soyez mis en avant par notre équipe
 • L'Académie : quiz, jeux et cours en plus
 • Votre liste du jardin et vos statistiques
 • Le catalogue complet sur chaque fiche d'oiseau

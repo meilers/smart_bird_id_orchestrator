@@ -7,10 +7,10 @@ AI translation of the approved English master (drafts/appstore-eu.md). Store, ge
 | Name | Smart Bird ID: Que ave é esta? | 30 / 30 |
 | Subtitle | Identificar aves: canto e foto | 30 / 30 |
 | Promotional text (until Jan 15) | Novo: modo escuro, XP e níveis, e O seu ano em aves: o seu ano em cinco cartões, até 15 de janeiro. Identifique aves por foto ou pelo canto, grátis e sem anúncios. | 163 / 170 |
-| Promotional text (from Jan 15) | Identifique as aves do Reino Unido e da Europa por foto ou pelo canto, grátis e sem anúncios. Ganhe XP, suba de nível e ganhe destaque e medalhas. | 146 / 170 |
+| Promotional text (from Jan 15) | Identifique as aves do Reino Unido e da Europa por foto ou pelo canto, grátis e sem anúncios. Ganhe XP, suba de nível e ganhe destaque com a nossa equipa. | 154 / 170 |
 | Keywords | pássaros,observação,birdwatching,guia de campo,jardim,comedouro,lista,natureza,quiz,pisco | 92 / 100 bytes |
 
-## Description (2442 / 4000)
+## Description (2432 / 4000)
 
 ```text
 Identifique aves por foto ou pelo canto. Grátis e sem anúncios.
@@ -45,11 +45,11 @@ APRENDA A BRINCAR
 A COMUNIDADE
 • Veja fotos, vídeos e sons partilhados por observadores de aves perto de si.
 • Cada página de ave tem um catálogo com as melhores fotos, vídeos e sons da comunidade.
-• Partilhe os seus com a equipa do Smart Bird ID: poderemos destacar os favoritos com crédito. Ganhe destaque e medalhas, e ganhe XP com eles.
+• Partilhe os seus com a equipa do Smart Bird ID: poderemos destacar os favoritos com crédito. Ganhe destaque e XP com isso.
 
 SMART BIRD ID+
 • Partilhe as suas descobertas com a comunidade
-• Ganhe destaque e medalhas
+• Ganhe destaque com a nossa equipa
 • A Academia: quizzes, jogos e cursos extra
 • As suas estatísticas: ano após ano, espécies por mês, os primeiros da época
 • Faça cópia de segurança e sincronize as suas observações em todos os seus dispositivos, além de alertas de aves por perto

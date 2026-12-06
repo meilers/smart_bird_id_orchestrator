@@ -91,4 +91,72 @@ ignore this section.
 
 Nothing here blocks 5.10.0 / 3.17.0.
 
+## 6. Store update: where things stand (Dec 5–6)
+
+### Countries (NA app)
+- **iOS today:** 16 countries.
+- **On 5.10.0 release day:** +27 on the App Store (including Chile, Bolivia, Paraguay, Venezuela, Guyana, Suriname), +36 on
+  Play.
+- **Waiting on data-law steps:** Colombia, Argentina, Ecuador, Uruguay (in-app consent to the US transfer, a filing or a local
+  representative).
+- **Waiting on photos:** Brazil, Peru, Kenya (§2).
+- **Rule kept:** NA never opens where EU, AU or IN sell.
+
+### App Store listing text (NA, pushed)
+- **Name:** German is "Smart Bird ID: Vögel bestimmen". "Vögel erkennen" is the EU app's name in the same account.
+- **Subtitle:** "Bird Sound & Photo Identifier" in every language; "song" moved into the keywords.
+- **Description:**
+  - adds several species per recording, Academy daily challenges and mini-games, and the courses with Chirp Nook and The Nature
+    Educator, in all 8 languages;
+  - the NA descriptions no longer give a bird count (owner: "way more than 2,467"); the checker enforces it.
+- **Portuguese (Brazil):** uses the app's own words (Identificação por foto / por som).
+- **French keywords:** add "oiseaux".
+- **German, Chinese (Simplified) and English (Canada):** texts kept and updated (owner: don't remove them).
+
+### App Store screenshots (NA)
+- **10 shots, upload order set by the owner:**
+  1. Photo ID;
+  2. Sound ID;
+  3. every bird page;
+  4. Academy quiz (the owner's Red-tailed Hawk);
+  5. backyard near you;
+  6. life list;
+  7. Birding Journey;
+  8. stickers;
+  9. community catalog;
+  10. level.
+- **New birds, all the owner's photos:**
+  - a Ruby-throated Hummingbird in "backyard near you", every language;
+  - in Spanish (Mexico): a Northern Mockingbird (Centzontle Norteño) for Sound ID with the label "Canto", and a Vermilion
+    Flycatcher (Papamoscas Cardenalito) on the life list.
+
+  The Dec 5 "still to buy" list (American Robin, Cedar Waxwing) is no longer needed.
+- **The sound arcs** now bulge away from the bird's bill, in the screenshots and the header video.
+- **Languages:** 7 sets, 50 files each (5 sizes × 10 shots), in `production/appstore-na/upload/<lang>/`:
+  - en-US, es-MX, fr-CA, fr-FR;
+  - new on Dec 6: pt-BR, de and zh-Hans.
+
+  Bird names are shown exactly as the app shows them today. So pt-BR and zh-Hans show English for birds BirdCore hasn't named
+  yet. They'll be re-rendered once BirdCore imports `zh_SIM` and the IOC Portuguese names.
+- **Spanish covers Latin America:** Apple has no separate Latin American Spanish screenshots; Latin America sees the Spanish
+  (Mexico) pages.
+- **German fix:** the "Verbreitungskarte" tile label was cut off. Labels now shrink to fit, and German is being re-rendered
+  (34 of 50 files done at writing).
+- **Header video (iOS 27):** English re-rendered with the new arcs, `production/appstore-na/header/header-video-en-US.mp4`
+  (12 s loop). Spanish (Mexico) and French versions are not made yet.
+
+### BirdCore (names)
+- **Simplified Chinese:** eBird's `zh_SIM` now names 2,447 of the app's 2,452 species. BirdCore imports it in its next batch,
+  and `zh-Hans` drops `zh` (becomes `zh_SIM>en`).
+- **Brazilian Portuguese:** the IOC names, cleared by the owner. BirdCore tells us the count and version before importing.
+- **When:** both ship with the first catalog release after that batch.
+
+### Still to do (Store)
+1. Finish German, then App Store Connect upload steps for all 7 languages (the owner uploads).
+2. Header videos for Spanish (Mexico) and French.
+3. iOS 5.10.0 "What's New" text, 8 languages.
+4. Remove the 2,467 count from the EU, AU, IN and Play drafts, as in NA.
+5. EU listing name collisions.
+6. A correction in `console-steps.md` for fr-FR.
+
 Store

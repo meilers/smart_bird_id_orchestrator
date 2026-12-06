@@ -1,6 +1,6 @@
 # App Store "What's New": Smart Bird ID (NA) 5.10.0 (771)
 
-Store, 2026-12-06. **Written by AI (Claude), for the owner's approval.** Paste each block into the 5.10.0 version page's
+Store, 2026-12-06. **Written by AI (Claude); approved by the owner as written, 2026-12-06 (all 8 languages).** Paste each block into the 5.10.0 version page's
 "What's New in This Version" box, one per localization. Limit 4,000 characters (all are far under).
 
 **Sources: what's on iOS `origin/release/5.10.0` (a11854f9f5)**

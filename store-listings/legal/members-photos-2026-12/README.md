@@ -1,3 +1,5 @@
+Parked 2026-12-06 by the owner; not for publishing.
+
 # Members' photos in the bird catalog: terms, privacy and in-app text
 
 Store, 2026-12-06, for the orchestrator's request of the same day. The owner said yes on 2026-12-06:

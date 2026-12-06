@@ -18,8 +18,10 @@ LANGS = ['en-US', 'es-MX', 'fr-CA', 'fr-FR']
 DEVICES = {'appstore-iphone-6.9': 'iphone-6.9in-1320x2868', 'appstore-ipad-13': 'ipad-13in-2064x2752',
            'appstore-duo-inner': 'iphone-duo-inner-2007x2853', 'appstore-duo-outer': 'iphone-duo-outer-1398x2034'}
 SMALL = 'iphone-6.3in-1206x2622'
-NAMES = {1: '01-photo-id', 2: '02-sound-id', 3: '03-life-list', 4: '04-bird-page', 5: '05-backyard-near-you', 6: '06-level',
-         7: '07-academy-quiz', 8: '08-community-catalog', 9: '09-stickers', 10: '10-birding-journey'}
+# shot number (render_shots.SHOTS) -> upload file; the upload order (owner, 2026-12-05): ID first, then free, the quiz, the backyard,
+# then the reasons to stay (life list, Journey, stickers, community, level)
+NAMES = {1: '01-photo-id', 2: '02-sound-id', 4: '03-bird-page', 7: '04-academy-quiz', 5: '05-backyard-near-you', 3: '06-life-list',
+         10: '07-birding-journey', 9: '08-stickers', 8: '09-community-catalog', 6: '10-level'}
 PENDING = set()   # photos not bought yet (placeholders never ship); remove a number when its photo is in photos/
 NAMES = {n: v for n, v in NAMES.items() if n not in PENDING}
 TREATMENTS = {'upload': False}   # one set (owner 2026-12-05: no test; shot 3's XP floats by the bird). Value = R.XP_FILLED (unused now)

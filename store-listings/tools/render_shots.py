@@ -469,6 +469,8 @@ def journey_panel(key, c):
 
 
 SHOTS[10] = dict(line1='See how far', line2='you’ve come.', free=lambda key, c: journey_panel(key, c), nocard=True) if JOURNEY10 else SHOTS[10]
+# owner 2026-12-05: the set's order is now 1, 2, 4, 7, 5, 3, 10, 9, 8, 6, so the quiz (7) sits beside shot 4's sky blue: coral instead
+BG_LIGHT[7] = ('#FFDCD0', '#F47E64', (0, 0, 0), 1.0); BG_COLOR[7] = ('#FFDCD0', '#F47E64')
 if JOURNEY10:
     BG_LIGHT[10] = ('#FFF0C4', '#F0BE62', (0, 0, 0), 1.04)   # icon yellow, so the sky-blue bars pop
     BG_COLOR[10] = ('#FFF0C4', '#F0BE62')
@@ -523,9 +525,12 @@ def page(n, key, c):
                 bl = bwpx / 2 / W * 100
         hx, hy = sh.get('head', (.5, .5))                                       # light centred on the bird (or its head)
         spot = (W * bl / 100 - bwpx / 2 + hx * bwpx, btop + hy * bwpx * ih / iw, bwpx * (.5 if 'head' in sh else .62))
-        fade = (';-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)'   # the branch ends fade out
-                if sh.get('fade') else '')
-        body += f'<img class="bird" style="width:{bwpx}px;top:{btop}px;left:{bl}%{fade}" src="../../photos/{img}">'
+        img_ = f'<img class="bird" style="width:{bwpx}px;top:{btop}px;left:{bl}%" src="../../photos/{img}">'
+        if sh.get('fade'):   # the branch ends fade out; the mask sits on a full-frame layer so it never clips the bird's shadow into a box
+            x0_ = W * bl / 100 - bwpx / 2; x1_ = x0_ + bwpx
+            img_ = (f'<div style="position:absolute;left:0;top:0;width:{W}px;height:{H}px;-webkit-mask-image:linear-gradient(90deg,'
+                    f'transparent {x0_:.0f}px,#000 {x0_ + .07 * bwpx:.0f}px,#000 {x1_ - .07 * bwpx:.0f}px,transparent {x1_:.0f}px)">{img_}</div>')
+        body += img_
         if sh.get('check'):                                                     # white-stroke check in a circle
             cx_, cy_, r_ = sh['check']
             x0 = W * bl / 100 - bwpx / 2; cxp = x0 + cx_ * bwpx; cyp = btop + cy_ * bwpx * ih / iw; rp = r_ * bwpx

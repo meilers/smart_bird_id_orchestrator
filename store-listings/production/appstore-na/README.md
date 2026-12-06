@@ -2,10 +2,11 @@
 
 Store, 2026-12-03. Made with `tools/render_production.py`; words in `tools/shot_text.py`. **You upload; Store never signs in.**
 
-Shots: 01 Photo ID, 02 Sound ID, 03 Life list, 04 Bird page (American Goldfinch, owner's photo, with Sounds / Photos / Videos /
-Range map tiles; card "Adult male, breeding"), 05 Backyard birds (American Robin, owner's photo, on "near you" rings with a map pin), 06 Level (Red-winged
-Blackbird in flight, owner's photo, level bar), 07 Quiz (Cedar Waxwing, owner's photo, with the app's quiz panel), 08 Community catalog (the owner's four goldfinch photos),
-09 Stickers, 10 Birding Journey (200 files). **All 10 are in**; upload them in order.
+Shots, in upload order (owner, 2026-12-05): 01 Photo ID, 02 Sound ID, 03 Bird page ("Every bird. All free.", American Goldfinch with
+Sounds / Photos / Videos / Range map tiles), 04 Quiz (Cedar Waxwing with the app's quiz panel, coral), 05 Backyard birds (American Robin on
+"near you" rings with a map pin), 06 Life list (Blue Jay, "+100 XP"), 07 Birding Journey (with the Smart Bird ID+ "Species by month" card),
+08 Stickers (owl, duck, eagle), 09 Community ("Share your best shots", featured goldfinch), 10 Level (Red-winged Blackbird, level bar)
+(200 files). **All 10 are in**; upload them in order.
 
 **Upload the `upload/` folder.** One set, no test (owner, 2026-12-05). Shot 3 has the app's "+100 XP" badge floating by the
 Blue Jay, and its card says "New species" (owner, 2026-12-05). The earlier A/B folders are gone.
@@ -14,8 +15,8 @@ Blue Jay, and its card says "New species" (owner, 2026-12-05). The earlier A/B f
 
 ## What's here
 
-- `upload/<language>/<device>/01-photo-id.png`, `02-sound-id.png`, `03-life-list.png`, `04-bird-page.png`, `06-level.png`, `08-community-catalog.png`,
-  `09-stickers.png`, `10-birding-journey.png`
+- `upload/<language>/<device>/01-photo-id.png`, `02-sound-id.png`, `03-bird-page.png`, `04-academy-quiz.png`, `05-backyard-near-you.png`,
+  `06-life-list.png`, `07-birding-journey.png`, `08-stickers.png`, `09-community-catalog.png`, `10-level.png`
 - **Languages:** `en-US`, `es-MX`, `fr-CA`, `fr-FR`.
 - `_check/`: contact sheets and previews, for checking only, **don't upload**.
 

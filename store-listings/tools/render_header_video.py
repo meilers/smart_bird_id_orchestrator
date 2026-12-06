@@ -32,14 +32,15 @@ def page(lang):
     font = IOS_FONT.replace('"', "'")
     # --- scene A: cardinal left (facing right), card right ---
     cw_, ch_ = 1538, 1967                                  # the cutout's opaque box (alpha bbox 36,33 - 1574,2000)
-    ah = SH * 1.22; aw = ah * cw_ / ch_
+    ah = SH * 1.60;   # owner 2026-12-05: bigger birds; wingtips may cross the safe area, the cards never do
+    aw = ah * cw_ / ch_
     acx, acy = SX + SW * .25, SY + SH * .5
     # --- scene B: chickadee right (facing left, bill open), arcs from the bill, card left ---
-    bh = SH * 1.30; bw = bh * 2042 / 2400
-    bcx, bcy = SX + SW * .79, SY + SH * .52
+    bh = SH * 1.70; bw = bh * 2042 / 2400
+    bcx, bcy = SX + SW * .79, SY + SH * .66
     billx, billy = bcx - bw / 2 + .073 * bw, bcy - bh / 2 + .208 * bh     # shot 2's bill tip (fractions of the cutout)
-    r0 = bw * .13
-    colx, colw = SX + SW * .02, SW * .52                   # B's left column
+    r0 = bw * .10
+    colx, colw = SX + SW * .0, SW * .52                   # B's left column
     css = f"""
 html,body{{margin:0;width:{W}px;height:{H}px;overflow:hidden}} body{{position:relative;font-family:{font}}}
 .L{{position:absolute;inset:0}}
@@ -53,7 +54,7 @@ html,body{{margin:0;width:{W}px;height:{H}px;overflow:hidden}} body{{position:re
 .cn{{position:absolute;width:{90}px;height:{90}px;border:0 solid rgba(255,255,255,.95)}}
 #flash{{background:#fff}}
 """
-    fx, fy, fh = acx + aw * .06, acy + ah * .02, SH * .80            # the focus box: around the bird's body, inside the safe area
+    fx, fy, fh = acx + aw * .06, acy + ah * .02, SH * .95            # the focus box: around the bird's body, inside the safe area
     fw = fh * 1.05
     ax0, ay0, ax1, ay1 = fx - fw / 2, fy - fh / 2, fx + fw / 2, fy + fh / 2
     corners = ''.join(f'<div class="cn" id="c{i}" style="{pos}:{x:.0f}px;top:{y:.0f}px;border-{bt}-width:12px;border-{lr}-width:12px;'
@@ -83,7 +84,7 @@ html,body{{margin:0;width:{W}px;height:{H}px;overflow:hidden}} body{{position:re
               f'style="left:{bcx - bw/2:.0f}px;top:{bcy - bh/2:.0f}px;width:{bw:.0f}px;'
               f'filter:hue-rotate(2deg) saturate(.98) brightness(1.10) drop-shadow(0 14px 16px rgba(0,0,0,.22)) drop-shadow(0 44px 72px rgba(0,0,0,.20))"></div>'
             + arcs
-            + card('cardB', t['chickadee'], t['song'], SONG_TAG, colx, SY + SH * .70 - card_hpx / 2, 'l')
+            + card('cardB', t['chickadee'], t['song'], SONG_TAG, colx, SY + SH * .74 - card_hpx / 2, 'l')
             + '<div class="L" id="flash"></div>')
     js = """
 const T=__T__, P=new URLSearchParams(location.hash.slice(1)), t=parseFloat(P.get('t')||'0');

@@ -296,7 +296,7 @@ def identify_widget(key, c):
 
 
 CORNERS = True
-SHARE8 = os.environ.get('SBID_SHARE8') == '1'   # mock (owner 2026-12-05): shot 8 sells getting featured; the export never sets it
+SHARE8 = True   # owner 2026-12-05: shot 8 sells getting featured: "Share your best shots", the featured photo as a big hero
 MOCK = {6, 8}   # owner 2026-12-05: shot 6's level bar and shot 8's one-bird catalog are in; 10 (home screen) stays a mock-up
 # Clean colour backgrounds (owner 2026-12-03: birds don't pop on the shared olive photo). Set BG_MODE='color' to use them.
 # (centre, edge) per shot: the hue opposite the bird, light behind it, deeper at the edges.

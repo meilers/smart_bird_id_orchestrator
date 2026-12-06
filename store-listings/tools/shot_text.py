@@ -160,6 +160,6 @@ def song_pill(lang):
     return {'en-US': 'Song', 'es-MX': 'Canto', 'fr-CA': 'Chant', 'fr-FR': 'Chant'}[lang]
 
 
-# Shot 8 mock (owner 2026-12-05, not approved yet): sell getting featured, not browsing.
+# Shot 8 headline (owner approved 2026-12-05): sell getting featured, not browsing. Replaces MORE[...][8] when render_shots.SHARE8.
 SHARE8 = {'en-US': ('Share your', 'best shots.'), 'es-MX': ('Comparte tus', 'mejores fotos.'),
           'fr-CA': ('Partagez vos', 'meilleures photos.'), 'fr-FR': ('Partagez vos', 'meilleures photos.')}

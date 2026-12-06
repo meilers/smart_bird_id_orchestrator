@@ -140,8 +140,8 @@ Nothing here blocks 5.10.0 / 3.17.0.
   yet. They'll be re-rendered once BirdCore imports `zh_SIM` and the IOC Portuguese names.
 - **Spanish covers Latin America:** Apple has no separate Latin American Spanish screenshots; Latin America sees the Spanish
   (Mexico) pages.
-- **German fix:** the "Verbreitungskarte" tile label was cut off. Labels now shrink to fit, and German is being re-rendered
-  (34 of 50 files done at writing).
+- **German fix:** the "Verbreitungskarte" tile label was cut off. Labels now shrink to fit; German was re-rendered
+  (50 of 50 files, checked).
 - **Header video (iOS 27):** English re-rendered with the new arcs, `production/appstore-na/header/header-video-en-US.mp4`
   (12 s loop). Spanish (Mexico) and French versions are not made yet.
 
@@ -152,7 +152,7 @@ Nothing here blocks 5.10.0 / 3.17.0.
 - **When:** both ship with the first catalog release after that batch.
 
 ### Still to do (Store)
-1. Finish German, then App Store Connect upload steps for all 7 languages (the owner uploads).
+1. App Store Connect upload steps for all 7 languages (the owner uploads).
 2. Header videos for Spanish (Mexico) and French.
 3. iOS 5.10.0 "What's New" text, 8 languages.
 4. Remove the 2,467 count from the EU, AU, IN and Play drafts, as in NA.

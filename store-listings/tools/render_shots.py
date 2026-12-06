@@ -167,7 +167,7 @@ def quiz_h(k):
 def quiz_panel(key, c):
     """Shot 7. The app's quiz: its question and four answers, the right one green with a tick (owner idea 2026-12-05)."""
     W, H, m, k = c['W'], c['H'], c['m'], c['k']
-    q, ans = shot_text.QUIZ[LANG or 'en-US']
+    q, ans = (shot_text.QUIZ_HAWK if HAWK7 else shot_text.QUIZ)[LANG or 'en-US']
     pw = c['cw'] or (W - 2 * m); font = c['font'].replace('"', "'")
     tick = (f'<svg width="{54*k:.0f}" height="{54*k:.0f}" viewBox="0 0 24 24" style="flex:none"><circle cx="12" cy="12" r="12" fill="#fff"/>'
             f'<path d="M6.8 12.4l3.4 3.4 7-7.4" stroke="#0CA948" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
@@ -471,6 +471,9 @@ def journey_panel(key, c):
 SHOTS[10] = dict(line1='See how far', line2='you’ve come.', free=lambda key, c: journey_panel(key, c), nocard=True) if JOURNEY10 else SHOTS[10]
 # owner 2026-12-05: the set's order is now 1, 2, 4, 7, 5, 3, 10, 9, 8, 6, so the quiz (7) sits beside shot 4's sky blue: coral instead
 BG_LIGHT[7] = ('#FFDCD0', '#F47E64', (0, 0, 0), 1.0); BG_COLOR[7] = ('#FFDCD0', '#F47E64')
+HAWK7 = True   # owner 2026-12-05: the quiz shows the owner's Red-tailed Hawk in flight (a bird of prey), not the Cedar Waxwing
+if HAWK7:
+    SHOTS[7] = dict(SHOTS[7], bird='na-extra-red-tailed-hawk.webp', head=(.20, .55), fade=False, stand=.94, vcenter=True)
 if JOURNEY10:
     BG_LIGHT[10] = ('#FFF0C4', '#F0BE62', (0, 0, 0), 1.04)   # icon yellow, so the sky-blue bars pop
     BG_COLOR[10] = ('#FFF0C4', '#F0BE62')
@@ -516,6 +519,7 @@ def page(n, key, c):
             if sh.get('pin'): bot_ -= 150 * k    # room under the toes for the "near you" rings
             if sh.get('quiz'): bot_ -= 40 * k    # the tail tip clears the quiz panel
             bwpx = min(sh['stand'] * W, (bot_ - top_) * iw / ih); btop = bot_ - bwpx * ih / iw
+            if sh.get('vcenter'): btop = top_ + (bot_ - top_ - bwpx * ih / iw) / 2   # a bird in flight floats in the middle
         bl = sh.get('bl', c['bl']); bl = bl.get(key, c['bl']) if isinstance(bl, dict) else bl
         if sh.get('tiles'):                      # bird body (x .70 of the image) at TILE_BIRD_X of the frame
             bl = (TILE_BIRD_X * W - .70 * bwpx + bwpx / 2) / W * 100

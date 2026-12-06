@@ -192,3 +192,9 @@ JOURNEY = {
                   mo_sum='{s} en los últimos 12 meses', bymonth='Especies por mes', owl='Búho Nival', initials='EFMAMJJASOND', sep=','),
     'fr-CA': _JFR, 'fr-FR': _JFR,
 }
+
+# Shot 7 with the owner's Red-tailed Hawk (2026-12-05): lookalike hawks, as a real quiz asks; names from smartbirdid.sqlite3
+QUIZ_HAWK = {'en-US': ('What bird is this?', ['Red-tailed Hawk', 'Red-shouldered Hawk', 'Cooper’s Hawk', 'Rough-legged Hawk']),
+             'es-MX': ('¿Qué ave es ésta?', ['Aguililla Cola Roja', 'Aguililla Pecho Rojo', 'Gavilán de Cooper', 'Aguililla Ártica']),
+             'fr-CA': ('Quel est cet oiseau?', ['Buse à queue rousse', 'Buse à épaulettes', 'Épervier de Cooper', 'Buse pattue']),
+             'fr-FR': ('Quel est cet oiseau\u202f?', ['Buse à queue rousse', 'Buse à épaulettes', 'Épervier de Cooper', 'Buse pattue'])}

@@ -3,7 +3,7 @@
 Store, 2026-12-03. Made with `tools/render_production.py`; words in `tools/shot_text.py`. **You upload; Store never signs in.**
 
 Shots, in upload order (owner, 2026-12-05): 01 Photo ID, 02 Sound ID, 03 Bird page ("Every bird. All free.", American Goldfinch with
-Sounds / Photos / Videos / Range map tiles), 04 Quiz (Cedar Waxwing with the app's quiz panel, coral), 05 Backyard birds (American Robin on
+Sounds / Photos / Videos / Range map tiles), 04 Quiz (the owner's Red-tailed Hawk in flight with the app's quiz panel, lookalike hawks as answers, coral), 05 Backyard birds (American Robin on
 "near you" rings with a map pin), 06 Life list (Blue Jay, "+100 XP"), 07 Birding Journey (with the Smart Bird ID+ "Species by month" card),
 08 Stickers (owl, duck, eagle), 09 Community ("Share your best shots", featured goldfinch), 10 Level (Red-winged Blackbird, level bar)
 (200 files). **All 10 are in**; upload them in order.

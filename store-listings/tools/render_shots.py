@@ -161,7 +161,7 @@ QUIZ_POS = (0, 3, 1, 2)    # grid slots (row-major) for answers 0..3: the right 
 
 
 def quiz_h(k):
-    return (2 * 50 + 66 * 1.1 + 34 + 2 * 150 + 26) * k
+    return (2 * 50 + 38 * 1.2 + 16 + 24 + 66 * 1.1 + 34 + 2 * 150 + 26) * k   # + the quiz chip
 
 
 def quiz_panel(key, c):
@@ -180,6 +180,8 @@ def quiz_panel(key, c):
                               f'text-align:center;letter-spacing:-.01em">{tick if ok else ""}<span>{a}</span></div>')
     return (f'<div style="position:absolute;left:{m}px;width:{pw}px;bottom:{c["cb"]}px;box-sizing:border-box;background:#fff;'
             f'border-radius:{60*k:.0f}px;padding:{50*k:.0f}px;box-shadow:0 {30*k:.0f}px {80*k:.0f}px rgba(0,0,0,.35)">'
+            f'<div style="display:inline-block;margin-bottom:{24*k:.0f}px;padding:{8*k:.0f}px {22*k:.0f}px;border-radius:{30*k:.0f}px;'
+            f'background:rgba(10,132,255,.12);color:#0A6FD6;font:700 {38*k:.0f}px/1.2 {font};white-space:nowrap">{shot_text.QUIZ_CHIP[LANG or "en-US"]}</div>'
             f'<div style="font:800 {66*k:.0f}px/1.1 {font};color:#000;letter-spacing:-.015em;margin-bottom:{34*k:.0f}px">{q}</div>'
             f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:{26*k:.0f}px">{"".join(cells)}</div></div>')
 

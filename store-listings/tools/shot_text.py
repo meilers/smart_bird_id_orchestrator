@@ -198,3 +198,8 @@ QUIZ_HAWK = {'en-US': ('What bird is this?', ['Red-tailed Hawk', 'Red-shouldered
              'es-MX': ('¿Qué ave es ésta?', ['Aguililla Cola Roja', 'Aguililla Pecho Rojo', 'Gavilán de Cooper', 'Aguililla Ártica']),
              'fr-CA': ('Quel est cet oiseau?', ['Buse à queue rousse', 'Buse à épaulettes', 'Épervier de Cooper', 'Buse pattue']),
              'fr-FR': ('Quel est cet oiseau\u202f?', ['Buse à queue rousse', 'Buse à épaulettes', 'Épervier de Cooper', 'Buse pattue'])}
+
+# The quiz panel's chip (owner 2026-12-05: show it's a quiz): the app's own quiz-list labels, academy.allQuizzes.meta.photoQuiz
+# + academy.allQuizzes.meta.round.many with 10 (QuizRepository's rounds are 10 questions); es-MX shows es-419, fr-FR shows fr
+QUIZ_CHIP = {'en-US': 'Photo Quiz · 10-question round', 'es-MX': 'Cuestionario de fotos · Ronda de 10 preguntas',
+             'fr-CA': 'Quiz photo · Partie de 10 questions', 'fr-FR': 'Quiz photo · Partie de 10 questions'}

@@ -133,12 +133,14 @@ def sticker_fan(key, c):
     t = shot_text.TEXT[LANG or 'en-US']
     # BirdMedia's final stickers (owner 2026-12-05: the iMessage pack is out of date), and not only songbirds:
     # an eagle, an owl and a duck (owner: no owls, birds of prey or non-songbirds were shown)
-    picks = [(bm_sticker('baleag_adult_male'), t['eagle'], 7, .32),        # back: its right part (head) shows
+    picks = [(bm_sticker('baleag_adult_male'), t['eagle'], 7, .27),        # back: its right part (head) shows
              (bm_sticker('wooduc_adult_male_breeding'), t['wooduck'], 3, .02),
-             (bm_sticker('grhowl_adult_male'), t['owl'], -3, -.30)]          # front, whole: a hand of cards, heads all visible
+             (bm_sticker('grhowl_adult_male'), t['owl'], -3, -.27)]          # front, whole: a hand of cards, heads all visible
     top, bottom = c['ht'] + 2 * c['hs'] * 1.25 + 90 * k, H - c['cb'] - card_h(k) - 60 * k
-    chh = round(min((bottom - top) * .80, W * .50 * 1.45))
+    chh = round(min((bottom - top) * .92, W * .575 * 1.45))   # owner 2026-12-05: cards ~15% bigger (were .80 / .50)
     cw = round(chh / 1.45)
+    fit = (W - 80 * k) / (1.54 + 1.45 * (.122 + .052) / 2)              # the whole fan (offsets ±.27, 7° and 3° tilts) inside the frame
+    if cw > fit: cw = round(fit); chh = round(cw * 1.45)
     cy = round((top + bottom) / 2 + 80 * k)
     out = [f"""<style>.fc{{position:absolute;width:{cw}px;height:{chh}px;border-radius:{cw*.11}px;
   box-shadow:0 {30*k}px {70*k}px rgba(0,0,0,.35)}}
@@ -315,6 +317,7 @@ def identify_widget(key, c):
 
 
 CORNERS = True
+SPECTRO2 = False     # owner 2026-12-05: the spectrogram strip on shot 2 read as two stray strokes; off
 CONTROLS10 = False   # owner 2026-12-05: no Sound ID / Photo ID Controls under the widget (they read as stray buttons out of context)
 SHARE8 = True   # owner 2026-12-05: shot 8 sells getting featured: "Share your best shots", the featured photo as a big hero
 MOCK = {6, 8}   # owner 2026-12-05: shot 6's level bar and shot 8's one-bird catalog are in; 10 (home screen) stays a mock-up
@@ -617,7 +620,7 @@ def page(n, key, c):
             y = ft if bw_ == 'top' else fb - corner
             body += (f'<div style="{cs}{pos}:{m}px;top:{y}px;border-{bw_}-width:{stroke}px;border-{pos}-width:{stroke}px;'
                      f'border-{br}-radius:{rad}px"></div>')
-    if sh.get('spectro'):                        # shot 2: the song itself, a white strip above the card (owner 2026-12-05)
+    if sh.get('spectro') and SPECTRO2:                        # shot 2: the song itself, a white strip above the card (owner 2026-12-05)
         sw_ = c['cw'] or (W - 2 * m); sh_h = sw_ * .92 / 4.2 / .84
         body += (f'<div style="position:absolute;left:{m}px;width:{sw_:.0f}px;bottom:{c["cb"] + ch + 36 * k:.0f}px;height:{sh_h:.0f}px;'
                  f'background:#fff;border-radius:{48*k:.0f}px;box-shadow:0 {24*k:.0f}px {60*k:.0f}px rgba(0,0,0,.28);overflow:hidden">'

@@ -412,6 +412,29 @@ contrast there. New lines (words in `tools/shot_text.py` `HEAD2`):
 | 5 | WHO'S IN YOUR / BACKYARD? | ¿QUIÉN ESTÁ EN / TU JARDÍN? | QUI EST DANS / VOTRE COUR? (fr-FR: VOTRE JARDIN ?) |
 | 7 | BECOME A / BETTER BIRDER. | RECONOCE / MÁS AVES. | RECONNAISSEZ / PLUS D’OISEAUX. |
 | 8 | SHARE YOUR / BEST SHOTS. | COMPARTE TUS / MEJORES FOTOS. | PARTAGEZ VOS / BELLES PHOTOS. |
+| 10 | SEE HOW FAR / YOU’VE COME. | MIRA CUÁNTO / HAS AVANZADO. | VOYEZ LE CHEMIN / PARCOURU. |
+
+### Upload order, owner 2026-12-05
+
+Search results show the first three shots, so they answer "what does it do?" (photo ID, sound ID) and "what does it cost?"
+("Every bird. All free."; BirdCore covers 10,984 species). Then more reasons to download (the quiz, which members love; the
+backyard), then reasons to stay. `render_production.py` `NAMES` maps each shot to its upload file:
+
+| Upload | Shot | Headline | Background |
+|---|---|---|---|
+| 01 | 1 | Species. Sex. Age. Instantly. | royal blue |
+| 02 | 2 | Know what you heard. (spectrogram off, owner) | gold |
+| 03 | 4 | Every bird. All free. | sky |
+| 04 | 7 | Become a better birder. (quiz) | **coral** (was sky; it now sits beside shot 4) |
+| 05 | 5 | Who's in your backyard? | royal blue |
+| 06 | 3 | Build your life list. | coral |
+| 07 | 10 | See how far you've come. (Birding Journey + Smart Bird ID+ "Species by month") | yellow |
+| 08 | 9 | Collect every bird. (cards ~15% bigger) | royal blue |
+| 09 | 8 | Share your best shots. | coral |
+| 10 | 6 | Level up every outing. | yellow |
+
+Later idea (owner asked, not built): a sound-mnemonic shot from the singing Rive birds (e.g. White-throated Sparrow, "Oh sweet
+Canada" with the heard syllable lit).
 
 
 - **Shot 5 is not the Nearby tab:** that tab is the community feed (members' posts). It's the free "Backyard birds near you"

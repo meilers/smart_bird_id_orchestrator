@@ -5,18 +5,18 @@
 
 ## appstore-na
 
-| # | en | es-MX | fr-CA | fr-FR | pt-BR |
-|---|---|---|---|---|---|
-| 1 | Identify birds by photo | Identifica aves por foto | Identifiez les oiseaux / par photo | Identifiez les oiseaux / par photo | Identifique aves / por foto |
-| 2 | Know who's singing | Descubre quién canta | Découvrez qui chante | Découvrez qui chante | Descubra quem / está cantando |
-| 3 | Every bird, free | Todas las aves, gratis | Tous les oiseaux, / gratuitement | Tous les oiseaux, / gratuitement | Todas as aves, grátis |
-| 4 | See the birds around you | Las aves a tu alrededor | Voyez les oiseaux / autour de vous | Voyez les oiseaux / autour de vous | Veja as aves / ao seu redor |
-| 5 | Your birding journal | Tu diario de aves | Votre journal d'oiseaux | Votre journal d'oiseaux | Seu diário de aves |
-| 6 | Earn XP and level up | Gana XP y sube de nivel | Gagnez des XP / et montez de niveau | Gagnez des XP / et montez de niveau | Ganhe XP / e suba de nível |
-| 7 | The community's best, on every bird | Lo mejor de la comunidad, / en cada ave | Le meilleur de la communauté / pour chaque oiseau | Le meilleur de la communauté / pour chaque oiseau | O melhor da comunidade, / em cada ave |
-| 8 | Learn as you play | Aprende jugando | Apprenez en jouant | Apprenez en jouant | Aprenda brincando |
-| 9 | Collect a sticker for every bird | Colecciona un sticker / por cada ave | Collectionnez un autocollant / pour chaque oiseau | Collectionnez un autocollant / pour chaque oiseau | Colecione um adesivo / para cada ave |
-| 10 | Dark mode for early mornings | Modo oscuro / para el amanecer | Le mode sombre / pour les petits matins | Le mode sombre / pour les petits matins | Modo escuro para / o começo da manhã |
+| # | en | de | en-CA | es-MX | fr-CA | fr-FR | pt-BR | zh-Hans |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Identify birds by photo | Vögel per Foto / bestimmen | Identify birds / by photo | Identifica aves por foto | Identifiez les oiseaux / par photo | Identifiez les oiseaux / par photo | Identifique aves / por foto | 用照片识别鸟类 |
+| 2 | Know who's singing | Erkenne, wer da singt | Know who's singing | Descubre quién canta | Découvrez qui chante | Découvrez qui chante | Descubra quem / está cantando | 听出谁在歌唱 |
+| 3 | Every bird, free | Jeder Vogel, kostenlos | Every bird, free | Todas las aves, gratis | Tous les oiseaux, / gratuitement | Tous les oiseaux, / gratuitement | Todas as aves, grátis | 所有鸟类，免费 |
+| 4 | See the birds around you | Die Vögel um dich herum | See the birds around you | Las aves a tu alrededor | Voyez les oiseaux / autour de vous | Voyez les oiseaux / autour de vous | Veja as aves / ao seu redor | 看看你身边的鸟 |
+| 5 | Your birding journal | Dein Vogeljournal | Your birding journal | Tu diario de aves | Votre journal d'oiseaux | Votre journal d'oiseaux | Seu diário de aves | 你的观鸟日志 |
+| 6 | Earn XP and level up | Sammle XP und / steig im Level auf | Earn XP and level up | Gana XP y sube de nivel | Gagnez des XP / et montez de niveau | Gagnez des XP / et montez de niveau | Ganhe XP / e suba de nível | 赚取 XP，提升等级 |
+| 7 | The community's best, on every bird | Das Beste der Community, / auf jeder Vogelseite | The community's best, / on every bird | Lo mejor de la comunidad, / en cada ave | Le meilleur de la communauté / pour chaque oiseau | Le meilleur de la communauté / pour chaque oiseau | O melhor da comunidade, / em cada ave | 社区精选， / 尽在每个鸟类页面 |
+| 8 | Learn as you play | Spielend lernen | Learn as you play | Aprende jugando | Apprenez en jouant | Apprenez en jouant | Aprenda brincando | 边玩边学 |
+| 9 | Collect a sticker for every bird | Ein Sticker für / jeden Vogel | Collect a sticker / for every bird | Colecciona un sticker / por cada ave | Collectionnez un autocollant / pour chaque oiseau | Collectionnez un autocollant / pour chaque oiseau | Colecione um adesivo / para cada ave | 每种鸟都能 / 收集一张贴纸 |
+| 10 | Dark mode for early mornings | Dunkelmodus für / frühe Morgen | Dark mode for / early mornings | Modo oscuro / para el amanecer | Le mode sombre / pour les petits matins | Le mode sombre / pour les petits matins | Modo escuro para / o começo da manhã | 深色模式， / 适合清晨 |
 
 ## appstore-eu
 

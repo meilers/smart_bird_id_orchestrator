@@ -1,12 +1,12 @@
 # App Store "What's New": Smart Bird ID (NA) 5.10.0 (771)
 
-Store, 2026-12-06. **Written by AI (Claude); approved by the owner as written, 2026-12-06 (all 8 languages).** Paste each block into the 5.10.0 version page's
+Store, 2026-12-06. **Written by AI (Claude); approved by the owner as written, 2026-12-06 (all 8 languages); the medal line then reworded without "medal" (owner: the word is dropped; Medal becomes "Editors' pick", owner 2026-12-04).** Paste each block into the 5.10.0 version page's
 "What's New in This Version" box, one per localization. Limit 4,000 characters (all are far under).
 
 **Sources: what's on iOS `origin/release/5.10.0` (a11854f9f5)**
 - Year list, first bird of 2027, Feeder count: commit `243fef23ca`, with the in-app What's new v2 (`whatsNew.v2.*`). The year
   list and the first bird show only with Profile v3 on (`profile_v3_enabled_ios`), on before submitting as on 5.9.0.
-- Each bird's catalog: N5, merge `5b967e48c3`. Medal XP: N2, merge `e9f6499bbc` (50 XP a medal; never falls).
+- Each bird's catalog: N5, merge `5b967e48c3`. Medal XP: N2, merge `e9f6499bbc` (50 XP a medal; never falls). Worded as an editor's pick, never "medal": the app's Medal becomes "Editors' pick" with the Featured launch (owner 2026-12-04).
 - Bird name on a post follows its form: N8 `c37df564d7`. Cleaner sound post: `2b48dc3f20`, `f3e487e465`.
 - Search with typos: merge `b6eaf336fb` (+ `831491a2e1`).
 - "Back up your Journal": the Smart Bird ID+ sheet (`consent.us.pro.title`), naming each edition's place (`b07bf71d51`).
@@ -31,7 +31,7 @@ each line per edition. Ask Store for them.
 • From Jan 1, your first bird of 2027 gets its own moment, ready to share.
 • Feeder count: tap + in your Journal, count the birds near you and save them all at once.
 • Each bird's catalog: the community's best photos, videos and sounds, by form.
-• 50 XP for each medal an editor gives your post. Your level never goes down.
+• 50 XP each time an editor picks your post. Your level never goes down.
 • Tap a bird's name on a post to see the form that was seen.
 • A cleaner sound post: one card, swipe between recordings.
 • Search finds your bird even with a typo.
@@ -39,7 +39,7 @@ each line per edition. Ask Store for them.
 • Photos, videos and sounds you upload no longer carry your location inside the file.
 • Bug fixes and improvements.
 ```
-807 characters
+802 characters
 
 ## en-CA  (same as en-US)
 
@@ -48,7 +48,7 @@ each line per edition. Ask Store for them.
 • From Jan 1, your first bird of 2027 gets its own moment, ready to share.
 • Feeder count: tap + in your Journal, count the birds near you and save them all at once.
 • Each bird's catalog: the community's best photos, videos and sounds, by form.
-• 50 XP for each medal an editor gives your post. Your level never goes down.
+• 50 XP each time an editor picks your post. Your level never goes down.
 • Tap a bird's name on a post to see the form that was seen.
 • A cleaner sound post: one card, swipe between recordings.
 • Search finds your bird even with a typo.
@@ -56,7 +56,7 @@ each line per edition. Ask Store for them.
 • Photos, videos and sounds you upload no longer carry your location inside the file.
 • Bug fixes and improvements.
 ```
-807 characters
+802 characters
 
 ## es-MX
 
@@ -65,7 +65,7 @@ each line per edition. Ask Store for them.
 • Desde el 1 de enero, tu primera ave de 2027 tiene su propio momento, lista para compartir.
 • Conteo en el comedero: toca + en tu Diario, cuenta las aves cercanas y guárdalas todas a la vez.
 • El catálogo de cada ave: las mejores fotos, videos y sonidos de la comunidad, por forma.
-• 50 XP por cada medalla que un editor dé a tu publicación. Tu nivel nunca baja.
+• 50 XP cada vez que un editor elige tu publicación. Tu nivel nunca baja.
 • Toca el nombre de un ave en una publicación para ver la forma observada.
 • Publicaciones de sonido más limpias: una tarjeta, desliza entre grabaciones.
 • La búsqueda encuentra tu ave aunque escribas con un error.
@@ -73,7 +73,7 @@ each line per edition. Ask Store for them.
 • Las fotos, videos y sonidos que subes ya no llevan tu ubicación dentro del archivo.
 • Corrección de errores y mejoras.
 ```
-900 characters
+893 characters
 
 ## fr-CA
 
@@ -82,7 +82,7 @@ each line per edition. Ask Store for them.
 • Dès le 1er janvier, votre premier oiseau de 2027 a son propre moment, prêt à partager.
 • Comptage à la mangeoire : touchez + dans le Journal, comptez les oiseaux près de vous et enregistrez-les tous d’un coup.
 • Le catalogue de chaque oiseau : les meilleures photos, vidéos et sons de la communauté, par forme.
-• 50 XP pour chaque médaille qu’un éditeur donne à votre publication. Votre niveau ne baisse jamais.
+• 50 XP chaque fois qu’un éditeur choisit votre publication. Votre niveau ne baisse jamais.
 • Touchez le nom d’un oiseau dans une publication pour voir la forme observée.
 • Des publications sonores plus épurées : une seule carte, balayez d’un enregistrement à l’autre.
 • La recherche trouve votre oiseau même avec une faute de frappe.
@@ -90,7 +90,7 @@ each line per edition. Ask Store for them.
 • Les photos, vidéos et sons que vous envoyez ne contiennent plus votre position dans le fichier.
 • Corrections de bogues et améliorations.
 ```
-1040 characters
+1031 characters
 
 ## fr-FR
 
@@ -99,7 +99,7 @@ each line per edition. Ask Store for them.
 • Dès le 1er janvier, votre premier oiseau de 2027 a son propre moment, prêt à partager.
 • Comptage à la mangeoire : touchez + dans le Journal, comptez les oiseaux près de vous et enregistrez-les tous d’un coup.
 • Le catalogue de chaque oiseau : les meilleures photos, vidéos et sons de la communauté, par forme.
-• 50 XP pour chaque médaille qu’un éditeur donne à votre publication. Votre niveau ne baisse jamais.
+• 50 XP chaque fois qu’un éditeur choisit votre publication. Votre niveau ne baisse jamais.
 • Touchez le nom d’un oiseau dans une publication pour voir la forme observée.
 • Des publications sonores plus épurées : une seule carte, balayez d’un enregistrement à l’autre.
 • La recherche trouve votre oiseau même avec une faute de frappe.
@@ -107,7 +107,7 @@ each line per edition. Ask Store for them.
 • Les photos, vidéos et sons que vous envoyez ne contiennent plus votre position dans le fichier.
 • Corrections de bugs et améliorations.
 ```
-1038 characters
+1029 characters
 
 ## pt-BR
 
@@ -116,7 +116,7 @@ each line per edition. Ask Store for them.
 • A partir de 1º de janeiro, sua primeira ave de 2027 ganha um momento próprio, pronto para compartilhar.
 • Contagem no comedouro: toque em + no Diário, conte as aves por perto e salve todas de uma vez.
 • O catálogo de cada ave: as melhores fotos, vídeos e sons da comunidade, por forma.
-• 50 XP por cada medalha que um editor der à sua publicação. Seu nível nunca diminui.
+• 50 XP cada vez que um editor escolhe sua publicação. Seu nível nunca diminui.
 • Toque no nome de uma ave em uma publicação para ver a forma observada.
 • Publicações de som mais limpas: um só cartão, deslize entre as gravações.
 • A busca encontra sua ave mesmo com um erro de digitação.
@@ -124,7 +124,7 @@ each line per edition. Ask Store for them.
 • Fotos, vídeos e sons que você envia não levam mais sua localização dentro do arquivo.
 • Correções de erros e melhorias.
 ```
-927 characters
+921 characters
 
 ## de
 
@@ -133,7 +133,7 @@ each line per edition. Ask Store for them.
 • Ab dem 1. Januar bekommt dein erster Vogel 2027 einen eigenen Moment, bereit zum Teilen.
 • Futterstellen-Zählung: Tippe im Journal auf +, zähle die Vögel in deiner Nähe und speichere alle auf einmal.
 • Der Katalog jeder Vogelart: die besten Fotos, Videos und Laute der Community, nach Form.
-• 50 XP für jede Medaille, die ein Editor deinem Beitrag gibt. Dein Level sinkt nie.
+• 50 XP jedes Mal, wenn ein Editor deinen Beitrag auswählt. Dein Level sinkt nie.
 • Tippe in einem Beitrag auf den Namen eines Vogels, um die beobachtete Form zu sehen.
 • Aufgeräumtere Sound-Beiträge: eine Karte, wische zwischen den Aufnahmen.
 • Die Suche findet deinen Vogel auch mit Tippfehler.
@@ -141,7 +141,7 @@ each line per edition. Ask Store for them.
 • Fotos, Videos und Töne, die du hochlädst, enthalten deinen Standort nicht mehr in der Datei.
 • Fehlerbehebungen und Verbesserungen.
 ```
-945 characters
+942 characters
 
 ## zh-Hans
 
@@ -150,7 +150,7 @@ each line per edition. Ask Store for them.
 • 从 1 月 1 日起，你在 2027 年的第一只鸟会有专属时刻，可随时分享。
 • 喂食器计数：在“日志”中轻点 +，为附近的鸟计数，然后一次全部保存。
 • 每种鸟的图鉴：社区最佳照片、视频和声音，按形态分类。
-• 编辑每为你的帖子颁发一枚奖章，即得 50 XP。你的等级永远不会降低。
+• 编辑每选中你的帖子一次，即得 50 XP。你的等级永远不会降低。
 • 轻点帖子中的鸟名，即可查看所观察到的形态。
 • 更简洁的声音帖子：一张卡片，滑动切换录音。
 • 即使有错别字，搜索也能找到你要的鸟。
@@ -158,4 +158,4 @@ each line per edition. Ask Store for them.
 • 你上传的照片、视频和声音文件中不再包含你的位置信息。
 • 错误修复和改进。
 ```
-356 characters
+353 characters

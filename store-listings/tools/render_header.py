@@ -12,6 +12,7 @@ from render_shot1 import CHROME, ROOT
 W, H = 3840, 1646
 SAFE = (1097, 493, 1097 + 1646, 493 + 661)
 OUT = os.path.join(ROOT, 'production', 'appstore-na', 'header')
+BIG = 1.45   # bird height / safe-area height (was .96: the whole bird inside, too small on the wide header)
 TINT = 'sepia(.18) saturate(1.1) hue-rotate(-8deg)'          # shot 1's warm tint, so the bird matches the screenshots
 
 
@@ -22,10 +23,8 @@ def main():
     bird = bird.crop(bird.getchannel('A').getbbox())          # trim the clear edges so the box is the bird
     bp = os.path.join(tmp, 'bird.png'); bird.save(bp)
     sx0, sy0, sx1, sy1 = SAFE
-    bh = (sy1 - sy0) * .96                                      # the whole bird inside the safe area, a little air
+    bh = (sy1 - sy0) * BIG                                      # body inside the safe area; the wingtips may cross it (owner, 2026-12-05)
     bw = bh * bird.width / bird.height
-    if bw > (sx1 - sx0) * .96:
-        bw = (sx1 - sx0) * .96; bh = bw * bird.height / bird.width
     cx, cy = (sx0 + sx1) / 2, (sy0 + sy1) / 2
     html = f"""<!doctype html><html><head><meta charset="utf-8"><style>
 html,body{{margin:0;width:{W}px;height:{H}px;overflow:hidden}} body{{position:relative}}

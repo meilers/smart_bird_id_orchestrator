@@ -13,6 +13,14 @@ STICKERS = os.path.expanduser('~/Developer/Sobremesa/SmartBirdID/smart_bird_id_i
 SERIF = 'ui-serif, "New York", Georgia, serif'
 
 
+BIRDMEDIA_STICKERS = os.path.expanduser('~/Developer/YellowCardinal/BirdMedia/birdmedia/stickers')
+
+
+def bm_sticker(code):
+    """BirdMedia's final flat-vector sticker, <species_id>_<form_code>.png (read only)."""
+    return os.path.join(BIRDMEDIA_STICKERS, f'{code}.png')
+
+
 def sticker_path(name):
     return os.path.join(STICKERS, f'{name}.sticker', f'{name}.png')
 
@@ -65,7 +73,7 @@ CARDS = {  # shot: (name, tag, tag colour). Facts only: no buttons anywhere (own
     5: ('American Robin', 'Backyard birds near you', BLUE),        # garden.title (NA: backyard)
     7: ('Cedar Waxwing', 'Correct!', GREEN),                       # photoQuiz.question.feedback.correct
     8: ('American Goldfinch', 'From the community', BLUE),       # the bird's name + catalog.section.community; the Featured pill is on the tile only (owner 2026-12-05)
-    9: ('Painted Bunting', 'Collected', BLUE),
+    9: ('Great Horned Owl', 'Collected', BLUE),
 }
 
 
@@ -123,23 +131,27 @@ def sticker_fan(key, c):
     W, H, m, k = c['W'], c['H'], c['m'], c['k']
     font = c['font']
     t = shot_text.TEXT[LANG or 'en-US']
-    picks = [('Icterus galbula (adult male)', t['oriole'], -9, -1),
-             ('Haemorhous mexicanus (adult male)', t['finch'], 9, 1),       # not the goldfinch: it's shot 4's bird
-             ('Passerina ciris (adult male)', t['bunting'], 0, 0)]
+    # BirdMedia's final stickers (owner 2026-12-05: the iMessage pack is out of date), and not only songbirds:
+    # an eagle, an owl and a duck (owner: no owls, birds of prey or non-songbirds were shown)
+    picks = [(bm_sticker('baleag_adult_male'), t['eagle'], 7, .32),        # back: its right part (head) shows
+             (bm_sticker('wooduc_adult_male_breeding'), t['wooduck'], 3, .02),
+             (bm_sticker('grhowl_adult_male'), t['owl'], -3, -.30)]          # front, whole: a hand of cards, heads all visible
     top, bottom = c['ht'] + 2 * c['hs'] * 1.25 + 90 * k, H - c['cb'] - card_h(k) - 60 * k
-    chh = round(min((bottom - top) * .86, W * .56 * 1.45))
+    chh = round(min((bottom - top) * .80, W * .50 * 1.45))
     cw = round(chh / 1.45)
-    cy = round((top + bottom) / 2 + 50 * k)
+    cy = round((top + bottom) / 2 + 80 * k)
     out = [f"""<style>.fc{{position:absolute;width:{cw}px;height:{chh}px;border-radius:{cw*.11}px;
   box-shadow:0 {30*k}px {70*k}px rgba(0,0,0,.35)}}
 .fc b{{position:absolute;top:{cw*.07}px;left:4%;right:4%;text-align:center;font:700 {cw*.075}px/1.1 {font};color:#000}}
 .fc img{{position:absolute;left:6%;width:88%;bottom:9%;height:72%;object-fit:contain}}</style>"""]
-    for f, name, rot, side in picks:
-        p = sticker_path(f)
-        x = W / 2 - cw / 2 + side * cw * .42
-        y = cy - chh / 2 - abs(side) * 110 * k
+    for n_, (f, name, rot, off) in enumerate(picks):
+        p = f if os.path.isabs(f) else sticker_path(f)
+        x = W / 2 - cw / 2 + off * cw
+        y = cy - chh / 2 - (2 - n_) * 120 * k                                # the back cards sit a little higher
+        front = n_ == len(picks) - 1
+        bx = '' if front else 'text-align:right;left:auto;right:7%'            # back cards: names on the visible side
         out.append(f'<div class="fc" style="left:{x}px;top:{y}px;transform:rotate({rot}deg);background:{pastel(p)}">'
-                   f'<b>{name}</b><img src="file://{p}"></div>')
+                   f'<b style="{bx}">{name}</b><img src="file://{p}"></div>')
     return ''.join(out)
 
 

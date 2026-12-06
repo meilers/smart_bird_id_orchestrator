@@ -90,7 +90,7 @@ MORE = {
               7: ('Learn as', 'you play.'), 8: ("The community's", 'best shots.'), 9: ('Collect', 'every bird.'),
               10: ('Identify in', 'one tap.'),
               'goldfinch': 'American Goldfinch', 'robin': 'American Robin', 'bluebird': 'Eastern Bluebird',
-              'waxwing': 'Cedar Waxwing', 'bunting': 'Painted Bunting', 'oriole': 'Baltimore Oriole',
+              'waxwing': 'Cedar Waxwing', 'bunting': 'Painted Bunting', 'oriole': 'Baltimore Oriole', 'owl': 'Great Horned Owl', 'eagle': 'Bald Eagle', 'wooduck': 'Wood Duck',
               'finch': 'House Finch', 'c_sound': 'Sound ID', 'c_photo': 'Photo ID',
               'media': 'Sounds · Photos · Videos', 'garden': 'Backyard birds near you', 'level': 'Level 17',
               'xpnext': '205 XP to level 18', 'correct': 'Correct!', 'community': 'From the community', 'featured': 'Featured',
@@ -100,7 +100,7 @@ MORE = {
               7: ('Aprende', 'jugando.'), 8: ('Lo mejor', 'de la comunidad.'), 9: ('Colecciona', 'cada ave.'),
               10: ('Identifica', 'en un toque.'),
               'goldfinch': 'Jilguerito Canario', 'robin': 'Mirlo Primavera', 'bluebird': 'Azulejo Garganta Canela',
-              'waxwing': 'Chinito', 'bunting': 'Colorín Sietecolores', 'oriole': 'Calandria de Baltimore',
+              'waxwing': 'Chinito', 'bunting': 'Colorín Sietecolores', 'oriole': 'Calandria de Baltimore', 'owl': 'Búho Cornudo', 'eagle': 'Águila Cabeza Blanca', 'wooduck': 'Pato Arcoíris',
               'finch': 'Pinzón Mexicano', 'c_sound': 'Identificación por sonido', 'c_photo': 'Identificación por foto',
               'media': 'Sonidos · Fotos · Videos', 'garden': 'Aves de jardín cerca de ti', 'level': 'Nivel 17',
               'xpnext': '205 XP para el nivel 18', 'correct': '¡Correcto!', 'community': 'De la comunidad', 'featured': 'Destacado',
@@ -110,7 +110,7 @@ MORE = {
               7: ('Apprenez', 'en jouant.'), 8: ('Le meilleur', 'de la communauté.'), 9: ('Collectionnez', 'chaque oiseau.'),
               10: ('Identifiez', 'en un geste.'),
               'goldfinch': 'Chardonneret jaune', 'robin': 'Merle d’Amérique', 'bluebird': 'Merlebleu de l’Est',
-              'waxwing': 'Jaseur d’Amérique', 'bunting': 'Passerin nonpareil', 'oriole': 'Oriole de Baltimore',
+              'waxwing': 'Jaseur d’Amérique', 'bunting': 'Passerin nonpareil', 'oriole': 'Oriole de Baltimore', 'owl': 'Grand-duc d’Amérique', 'eagle': 'Pygargue à tête blanche', 'wooduck': 'Canard branchu',
               'finch': 'Roselin familier', 'c_sound': 'Identification sonore', 'c_photo': 'Identification photo',
               'media': 'Sons · Photos · Vidéos', 'garden': 'Oiseaux du jardin près de chez vous', 'level': 'Niveau 17',
               'xpnext': '205 XP avant le niveau 18', 'correct': 'Bonne réponse !', 'community': 'De la communauté',
@@ -140,7 +140,7 @@ def cards_all(lang):
     t = TEXT[lang]
     c = cards(lang)
     c.update({4: (t['goldfinch'], FORM_AMEGFI[lang]), 5: (t['robin'], t['garden']), 6: (t['level'], t['xpnext']),
-              7: (t['waxwing'], t['correct']), 8: (t['goldfinch'], t['community']), 9: (t['bunting'], t['collected'])})
+              7: (t['waxwing'], t['correct']), 8: (t['goldfinch'], t['community']), 9: (t['owl'], t['collected'])})
     return c
 
 

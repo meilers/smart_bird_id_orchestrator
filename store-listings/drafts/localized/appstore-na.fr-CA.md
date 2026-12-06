@@ -10,7 +10,7 @@ AI translation of the approved English master (drafts/appstore-na.md). Store, ge
 | Promotional text (from Jan 15) | Identifiez les oiseaux par photo ou chant, gratuit et sans pub. Gagnez des XP, montez de niveau et soyez mis en avant par notre équipe. | 135 / 170 |
 | Keywords | observation,cri,chant,guide,cour,jardin,mangeoire,liste de vie,nature,faune,quiz,paruline | 89 / 100 bytes |
 
-## Description (2763 / 4000)
+## Description (2968 / 4000)
 
 ```text
 Identifiez les oiseaux par photo ou par leur chant. Gratuit, sans publicité.
@@ -25,6 +25,7 @@ IDENTIFICATION PHOTO
 
 IDENTIFICATION SONORE
 • Enregistrez un chant ou un cri et découvrez qui chante.
+• Reconnaît plusieurs espèces qui chantent dans le même enregistrement.
 • Fonctionne directement sur votre téléphone, donc même sans signal en sentier.
 • Comparez avec des enregistrements d'exemple avant de sauvegarder.
 
@@ -41,6 +42,8 @@ VOTRE JOURNAL D'OISEAUX
 
 APPRENEZ EN JOUANT
 • L'Académie : quiz, jeux et cours courts sur les chants, les familles, les plumages et les habitats.
+• Défis quotidiens et mini-jeux pour entraîner votre œil et votre oreille.
+• Des cours créés avec Chirp Nook et The Nature Educator.
 
 LA COMMUNAUTÉ
 • Voyez les photos, vidéos et sons partagés par les observateurs d'oiseaux près de chez vous.

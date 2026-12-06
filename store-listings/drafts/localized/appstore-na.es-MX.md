@@ -10,7 +10,7 @@ AI translation of the approved English master (drafts/appstore-na.md). Store, ge
 | Promotional text (from Jan 15) | Identifica aves por foto o canto, gratis y sin anuncios. Gana XP, sube de nivel y destaca con nuestro equipo. | 109 / 170 |
 | Keywords | pájaros,canto,avistamiento,observación,guía,campo,jardín,comedero,naturaleza,quiz,colibrí | 94 / 100 bytes |
 
-## Description (2516 / 4000)
+## Description (2695 / 4000)
 
 ```text
 Identifica aves por foto o por su canto. Gratis y sin anuncios.
@@ -25,6 +25,7 @@ IDENTIFICACIÓN POR FOTO
 
 IDENTIFICACIÓN POR SONIDO
 • Graba un canto o un llamado y descubre quién está cantando.
+• Distingue varias especies que cantan en la misma grabación.
 • Funciona en tu teléfono, así que sirve sin señal en el sendero.
 • Compara con grabaciones de ejemplo antes de guardar.
 
@@ -41,6 +42,8 @@ TU DIARIO DE AVES
 
 APRENDE JUGANDO
 • La Academia: cuestionarios, juegos y cursos cortos sobre cantos, familias, plumajes y hábitats.
+• Retos diarios y minijuegos que entrenan tu vista y tu oído.
+• Cursos creados con Chirp Nook y The Nature Educator.
 
 LA COMUNIDAD
 • Mira fotos, videos y sonidos compartidos por observadores de aves cerca de ti.

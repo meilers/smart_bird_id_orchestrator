@@ -10,7 +10,7 @@ AI translation of the approved English master (drafts/appstore-na.md). Store, ge
 | Promotional text (from Jan 15) | Bestimme Vögel per Foto oder Gesang, kostenlos und ohne Werbung. Sammle XP, steig im Level auf und werde von unserem Team vorgestellt. | 134 / 170 |
 | Keywords | Vogelstimmen,Vogelbestimmung,Vogelbeobachtung,Gartenvögel,Vogelruf,Quiz,Futterhaus,Lebensliste | 95 / 100 bytes |
 
-## Description (2514 / 4000)
+## Description (2695 / 4000)
 
 ```text
 Vögel per Foto oder Gesang bestimmen. Kostenlos und ohne Werbung.
@@ -25,6 +25,7 @@ FOTO-BESTIMMUNG
 
 STIMMEN-BESTIMMUNG
 • Nimm einen Gesang oder Ruf auf und sieh, wer da singt.
+• Erkennt mehrere Arten, die in derselben Aufnahme singen.
 • Läuft auf deinem Handy und funktioniert so auch ohne Empfang unterwegs.
 • Vergleiche mit Beispielaufnahmen, bevor du speicherst.
 
@@ -41,6 +42,8 @@ DEIN VOGELJOURNAL
 
 SPIELEND LERNEN
 • Die Akademie: Quizze, Spiele und kurze Kurse über Gesänge, Familien, Federn und Lebensräume.
+• Tägliche Herausforderungen und Minispiele, die Auge und Ohr trainieren.
+• Kurse mit Chirp Nook und The Nature Educator.
 
 DIE COMMUNITY
 • Sieh Fotos, Videos und Töne, die Vogelbeobachter in deiner Nähe teilen.

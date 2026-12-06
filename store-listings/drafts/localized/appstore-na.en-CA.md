@@ -10,7 +10,7 @@ AI translation of the approved English master (drafts/appstore-na.md). Store, ge
 | Promotional text (from Jan 15) | Identify birds by photo or song, free and with no ads. Earn XP, level up, and get featured by our team. | 103 / 170 |
 | Keywords | birdwatching,birding,call,song,field guide,backyard,feeder,life list,nature,wildlife,quiz,warbler | 97 / 100 bytes |
 
-## Description (2165 / 4000)
+## Description (2343 / 4000)
 
 ```text
 Identify birds by photo or by song. Free, with no ads.
@@ -25,6 +25,7 @@ PHOTO ID
 
 SOUND ID
 • Record a song or call and see who is singing.
+• Picks out several species singing in the same recording.
 • Runs on your phone, so it works without a signal on the trail.
 • Compare with example recordings before you save.
 
@@ -41,6 +42,8 @@ YOUR BIRDING JOURNAL
 
 LEARN AS YOU PLAY
 • The Academy: quizzes, games and short courses on songs, families, feathers and habitats.
+• Daily challenges and mini-games that train your eye and ear.
+• Courses made with Chirp Nook and The Nature Educator.
 
 THE COMMUNITY
 • See photos, videos and sounds shared by birders near you.

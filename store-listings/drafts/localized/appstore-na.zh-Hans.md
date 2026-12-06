@@ -10,7 +10,7 @@ AI translation of the approved English master (drafts/appstore-na.md). Store, ge
 | Promotional text (from Jan 15) | 通过照片或鸣声识别鸟类，免费且无广告。赚取 XP、提升等级，还有机会获得我们团队的精选推荐。 | 46 / 170 |
 | Keywords | 观鸟,鸟叫,鸟鸣,野鸟,图鉴,后院,喂鸟器,生涯鸟种,自然,野生动物,测验,莺 | 95 / 100 bytes |
 
-## Description (900 / 4000)
+## Description (991 / 4000)
 
 ```text
 通过照片或鸣声识别鸟类。免费，无广告。
@@ -25,6 +25,7 @@ AI translation of the approved English master (drafts/appstore-na.md). Store, ge
 
 声音识别
 • 录下鸣唱或叫声，看看是谁在唱。
+• 能在同一段录音中分辨出多种正在鸣唱的鸟。
 • 在手机上运行，因此在没有信号的步道上也能使用。
 • 保存前可与示例录音对比。
 
@@ -41,6 +42,8 @@ AI translation of the approved English master (drafts/appstore-na.md). Store, ge
 
 边玩边学
 • 学院：关于鸣声、科属、羽毛和栖息地的测验、游戏和小课程。
+• 每日挑战和小游戏，锻炼你的眼力和耳力。
+• 与 Chirp Nook 和 The Nature Educator 合作打造的课程。
 
 社区
 • 查看你附近的观鸟者分享的照片、视频和声音。

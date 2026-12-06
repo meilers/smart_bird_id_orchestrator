@@ -12,7 +12,7 @@ Translations follow from this master once the owner OKs it (see README).
 | Promotional text (from Jan 15) | Identify birds by photo or song, free and with no ads. Earn XP, level up, and get featured by our team. | 103 / 170 |
 | Keywords | birdwatching,birding,call,song,field guide,backyard,feeder,life list,nature,wildlife,quiz,warbler | 97 / 100 bytes |
 
-## Description (2164 / 4000)
+## Description (2342 / 4000)
 
 ```text
 Identify birds by photo or by song. Free, with no ads.
@@ -27,6 +27,7 @@ PHOTO ID
 
 SOUND ID
 • Record a song or call and see who is singing.
+• Picks out several species singing in the same recording.
 • Runs on your phone, so it works without a signal on the trail.
 • Compare with example recordings before you save.
 
@@ -43,6 +44,8 @@ YOUR BIRDING JOURNAL
 
 LEARN AS YOU PLAY
 • The Academy: quizzes, games and short courses on songs, families, feathers and habitats.
+• Daily challenges and mini-games that train your eye and ear.
+• Courses made with Chirp Nook and The Nature Educator.
 
 THE COMMUNITY
 • See photos, videos and sounds shared by birders near you.
@@ -81,6 +84,7 @@ Terms of Use: https://smartbirdid.com/terms
 | Suggestions from the birds where the photo was taken | Photo ID candidate list from the range pack (iOS `MultiModelCandidateBuilder.swift:65`) |
 | Sound ID runs on the phone, works without a signal | Sound ID v2 (Perch) is on-device (iOS prefetch, Android install-time); v1 fallback is on-device too |
 | Example recordings to compare | 5.9.0 What's New (approved) |
+| Several species in one recording; Academy daily challenges and mini-games; courses with Chirp Nook and The Nature Educator | owner, 2026-12-06 ("All these are true, trust me"); all three were in the old listing |
 | Full bird pages (no count: owner 2026-12-05, "way more than 2,467"; BirdCore has 10,984 species) | bird pages in both apps |
 | Birds around you this season, most common first | Nearby / Backyard ("Most common near you first", iOS b68121e91a) |
 | Dark mode | 5.9.0 (iOS), live on Android 3.16.0 |

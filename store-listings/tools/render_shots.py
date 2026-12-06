@@ -471,9 +471,12 @@ def journey_panel(key, c):
 SHOTS[10] = dict(line1='See how far', line2='you’ve come.', free=lambda key, c: journey_panel(key, c), nocard=True) if JOURNEY10 else SHOTS[10]
 # owner 2026-12-05: the set's order is now 1, 2, 4, 7, 5, 3, 10, 9, 8, 6, so the quiz (7) sits beside shot 4's sky blue: coral instead
 BG_LIGHT[7] = ('#FFDCD0', '#F47E64', (0, 0, 0), 1.0); BG_COLOR[7] = ('#FFDCD0', '#F47E64')
-HAWK7 = True   # owner 2026-12-05: the quiz shows the owner's Red-tailed Hawk in flight (a bird of prey), not the Cedar Waxwing
+HAWK7 = 'perched'   # True = in flight; owner 2026-12-05: the quiz shows the owner's Red-tailed Hawk in flight (a bird of prey), not the Cedar Waxwing
 if HAWK7:
-    SHOTS[7] = dict(SHOTS[7], bird='na-extra-red-tailed-hawk.webp', head=(.20, .55), fade=False, stand=.94, vcenter=True)
+    if HAWK7 == 'perched':   # the adult on a branch: its red tail shows (the field mark the quiz is about)
+        SHOTS[7] = dict(SHOTS[7], bird='na-extra-red-tailed-hawk-perched.webp', head=(.65, .10), fade=True, stand=1.0)
+    else:                    # in flight, swooping
+        SHOTS[7] = dict(SHOTS[7], bird='na-extra-red-tailed-hawk.webp', head=(.20, .55), fade=False, stand=.94, vcenter=True)
 if JOURNEY10:
     BG_LIGHT[10] = ('#FFF0C4', '#F0BE62', (0, 0, 0), 1.04)   # icon yellow, so the sky-blue bars pop
     BG_COLOR[10] = ('#FFF0C4', '#F0BE62')

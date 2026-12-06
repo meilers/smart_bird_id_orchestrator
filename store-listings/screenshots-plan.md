@@ -425,7 +425,7 @@ backyard), then reasons to stay. `render_production.py` `NAMES` maps each shot t
 | 01 | 1 | Species. Sex. Age. Instantly. | royal blue |
 | 02 | 2 | Know what you heard. (spectrogram off, owner) | gold |
 | 03 | 4 | Every bird. All free. | sky |
-| 04 | 7 | Become a better birder. (quiz: the owner's Red-tailed Hawk in flight, lookalike hawks) | **coral** (was sky; it now sits beside shot 4) |
+| 04 | 7 | Become a better birder. (quiz: the owner's perched adult Red-tailed Hawk, red tail showing; lookalike hawks) | **coral** (was sky; it now sits beside shot 4) |
 | 05 | 5 | Who's in your backyard? | royal blue |
 | 06 | 3 | Build your life list. | coral |
 | 07 | 10 | See how far you've come. (Birding Journey + Smart Bird ID+ "Species by month") | yellow |

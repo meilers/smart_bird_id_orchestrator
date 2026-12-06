@@ -96,7 +96,7 @@ MORE = {
               'xpnext': '205 XP to level 18', 'correct': 'Correct!', 'community': 'From the community', 'featured': 'Featured',
               'collected': 'Collected', 'w_head': 'Identify a bird', 'w_sound': 'Sound', 'w_photo': 'Photo',
               'w_describe': 'Describe'},
-    'es-MX': {4: ('Cada ave,', 'de cerca.'), 5: ('Descubre quién', 'anda cerca.'), 6: ('Sube de nivel', 'en cada salida.'),
+    'es-MX': {1: ('Especie.<br>Sexo. Edad.', 'Al instante.'), 2: ('Sabe qué', 'escuchaste.'), 4: ('Cada ave,', 'de cerca.'), 5: ('Descubre quién', 'anda cerca.'), 6: ('Sube de nivel', 'en cada salida.'),
               7: ('Aprende', 'jugando.'), 8: ('Lo mejor', 'de la comunidad.'), 9: ('Colecciona', 'cada ave.'),
               10: ('Identifica', 'en un toque.'),
               'goldfinch': 'Jilguerito Canario', 'robin': 'Mirlo Primavera', 'bluebird': 'Azulejo Garganta Canela',
@@ -106,7 +106,7 @@ MORE = {
               'xpnext': '205 XP para el nivel 18', 'correct': '¡Correcto!', 'community': 'De la comunidad', 'featured': 'Destacado',
               'collected': 'Coleccionados', 'w_head': 'Identificar un ave', 'w_sound': 'Sonido', 'w_photo': 'Foto',
               'w_describe': 'Describir'},
-    'fr-CA': {4: ('Chaque oiseau,', 'de près.'), 5: ('Voyez qui', 'vit près de vous.'), 6: ('Progressez', 'à chaque sortie.'),
+    'fr-CA': {1: ('Espèce.<br>Sexe. Âge.', 'En un instant.'), 2: ('Sachez', 'qui chante.'), 8: ('Partagez vos', 'belles photos.'), 4: ('Chaque oiseau,', 'de près.'), 5: ('Voyez qui', 'vit près de vous.'), 6: ('Progressez', 'à chaque sortie.'),
               7: ('Apprenez', 'en jouant.'), 8: ('Le meilleur', 'de la communauté.'), 9: ('Collectionnez', 'chaque oiseau.'),
               10: ('Identifiez', 'en un geste.'),
               'goldfinch': 'Chardonneret jaune', 'robin': 'Merle d’Amérique', 'bluebird': 'Merlebleu de l’Est',
@@ -163,3 +163,11 @@ def song_pill(lang):
 # Shot 8 headline (owner approved 2026-12-05): sell getting featured, not browsing. Replaces MORE[...][8] when render_shots.SHARE8.
 SHARE8 = {'en-US': ('Share your', 'best shots.'), 'es-MX': ('Comparte tus', 'mejores fotos.'),
           'fr-CA': ('Partagez vos', 'meilleures photos.'), 'fr-FR': ('Partagez vos', 'meilleures photos.')}
+
+# Headline mock (owner 2026-12-05, not approved yet): new hooks, and shorter lines so one bigger size fits every shot
+# (shot 1 stacks on three lines; shot 2 drops "exactly"). 4: free is the edge ("2,467 birds with full pages",
+# free); 5: a question, the garden list ("Backyard birds near you"); 7: the outcome, not the activity. No "expert" words.
+HEAD2 = {'en-US': {1: ('Species.<br>Sex. Age.', 'Instantly.'), 2: ('Know what', 'you heard.'), 4: ('Every bird.', 'All free.'), 5: ("Who's in your", 'backyard?'), 7: ('Become a', 'better birder.')},
+         'es-MX': {1: ('Especie.<br>Sexo. Edad.', 'Al instante.'), 2: ('Sabe qué', 'escuchaste.'), 4: ('Todas las aves.', 'Gratis.'), 5: ('¿Quién está en', 'tu jardín?'), 7: ('Reconoce', 'más aves.')},
+         'fr-CA': {1: ('Espèce.<br>Sexe. Âge.', 'En un instant.'), 2: ('Sachez', 'qui chante.'), 8: ('Partagez vos', 'belles photos.'), 4: ('Tous les oiseaux.', 'Gratuit.'), 5: ('Qui est dans', 'votre cour?'), 7: ('Reconnaissez', 'plus d’oiseaux.')},
+         'fr-FR': {1: ('Espèce.<br>Sexe. Âge.', 'En un instant.'), 2: ('Sachez', 'qui chante.'), 8: ('Partagez vos', 'belles photos.'), 4: ('Tous les oiseaux.', 'Gratuit.'), 5: ('Qui est dans', 'votre jardin\u202f?'), 7: ('Reconnaissez', 'plus d’oiseaux.')}}

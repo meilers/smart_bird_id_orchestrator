@@ -306,6 +306,9 @@ BG_MODE = 'color'      # owner chose colour 2026-12-03; None = old woodland phot
 LIGHT = True           # owner chose brighter shots 2 and 3, 2026-12-03
 DARK_HEAD = True       # owner chose dark headlines on the light shots, 2026-12-03
 DARK_INK, DARK_ACCENT = '#1C1C1E', '#0A72C2'   # near-black; a deeper brand blue that reads on cream
+HEAD2 = os.environ.get('SBID_HEAD2') == '1'   # mock (owner 2026-12-05): headlines 25% bigger, a navy second line on the light
+if HEAD2:                                      # backgrounds (the blue measured 2.2-3.4 contrast there; navy 4.4-5.3), three new lines
+    DARK_ACCENT = '#0B3E8A'
 BG_LIGHT = {2: ('#FFF0C4', '#F0BE62', (74, 44, 8), 1.08),
             3: ('#FFDCD0', '#F47E64', (82, 40, 18), 1.08),    # coral, echoes the icon's red-orange beak (owner 2026-12-03)
             31: ('#FFDCD0', '#F47E64', (82, 40, 18), 1.08),
@@ -364,6 +367,9 @@ def page(n, key, c):
             sh['stack'] = shot_text.stack(LANG)
     if n == 8 and SHARE8:
         sh['line1'], sh['line2'] = shot_text.SHARE8[LANG or 'en-US']
+    if HEAD2 and n in shot_text.HEAD2[LANG or 'en-US']:
+        sh['line1'], sh['line2'] = shot_text.HEAD2[LANG or 'en-US'][n]
+    nl = 2 + sh['line1'].count('<br>')          # headline lines (shot 1 in the headline mock: three)
     W, H, m, k = c['W'], c['H'], c['m'], c['k']
     bg = background(key, W, H)
     ch = card_h(k) - ((22 + 36 + TAG_PX) * k if sh.get('notag') else 0)   # a name-only card is one tag shorter
@@ -493,7 +499,7 @@ def page(n, key, c):
         cs = f'position:absolute;width:{corner}px;height:{corner}px;border:0 solid rgba(255,255,255,.92);'
         for pos, bw_, br in (('left', 'top', 'top-left'), ('right', 'top', 'top-right'), ('left', 'bottom', 'bottom-left'), ('right', 'bottom', 'bottom-right')):
             fb = min(c['fb'], H - c['cb'] - card_h(k) - 50 * k)          # never under the card
-            ft = max(c['ft'], c['ht'] + 2 * .98 * c['hs'] * HS_SCALE.get(key, 1) + 50 * k)   # always below the headline
+            ft = max(c['ft'], c['ht'] + nl * .98 * c['hs'] * HS_SCALE.get(key, 1) + 50 * k)   # always below the headline
             y = ft if bw_ == 'top' else fb - corner
             body += (f'<div style="{cs}{pos}:{m}px;top:{y}px;border-{bw_}-width:{stroke}px;border-{pos}-width:{stroke}px;'
                      f'border-{br}-radius:{rad}px"></div>')
@@ -571,7 +577,9 @@ def chrome(cmd, ok, before=None, tries=3):
 def measure(n, key):
     """How much shot n's headline must shrink to fit at this size (1 = fits), measured in Chrome."""
     import re
-    c = SIZES[key]; saved = HS_SCALE.pop(key, None)
+    c = dict(SIZES[key]); saved = HS_SCALE.pop(key, None)
+    if HEAD2:
+        c['hs'] = c['hs'] * 1.25
     out = os.path.join(ROOT, 'mockups', f'shot{n}'); html = os.path.join(out, f'na-{key}-{LANG or "en"}-measure.html')
     open(html, 'w').write(page(n, key, c))
     dom = chrome([CHROME, '--headless=new', '--disable-gpu', '--allow-file-access-from-files', f"--window-size={c['W']},{c['H']}",
@@ -582,7 +590,9 @@ def measure(n, key):
 
 
 def render(n, key, png=None):
-    c = SIZES[key]
+    c = dict(SIZES[key])
+    if HEAD2:
+        c['hs'] = c['hs'] * 1.25
     out = os.path.join(ROOT, 'mockups', f'shot{n}'); os.makedirs(out, exist_ok=True)
     html = os.path.join(out, f'na-{key}' + (f'-{LANG}' if LANG else '') + '.html')
     png = png or os.path.join(out, f'na-{key}.png')

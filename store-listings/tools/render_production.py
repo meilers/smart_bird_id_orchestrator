@@ -14,7 +14,7 @@ from PIL import Image
 import render_shots as R
 import shot_text
 
-LANGS = ['en-US', 'es-MX', 'fr-CA', 'fr-FR']
+LANGS = ['en-US', 'es-MX', 'fr-CA', 'fr-FR', 'pt-BR', 'de', 'zh-Hans']   # pt-BR, de, zh-Hans: owner 2026-12-06
 DEVICES = {'appstore-iphone-6.9': 'iphone-6.9in-1320x2868', 'appstore-ipad-13': 'ipad-13in-2064x2752',
            'appstore-duo-inner': 'iphone-duo-inner-2007x2853', 'appstore-duo-outer': 'iphone-duo-outer-1398x2034'}
 SMALL = 'iphone-6.3in-1206x2622'
@@ -37,12 +37,19 @@ def save(png, key, dev):
         im.resize((1206, 2622), Image.LANCZOS).save(small, optimize=True)
 
 
-def main():
+def main(langs=None):
+    """langs: render only these languages (the others' files stay); default every language."""
+    langs = langs or LANGS
     # clear only what this script makes (and older layouts); README.md stays
-    for d in list(TREATMENTS) + LANGS + ['_check', '_renders', 'treatment-A-life-list', 'treatment-B-free', 'treatment-A-xp-tinted', 'treatment-B-xp-filled']:
-        shutil.rmtree(os.path.join(OUT, d), ignore_errors=True)
+    if langs == LANGS:
+        for d in list(TREATMENTS) + LANGS + ['_check', '_renders', 'treatment-A-life-list', 'treatment-B-free', 'treatment-A-xp-tinted', 'treatment-B-xp-filled']:
+            shutil.rmtree(os.path.join(OUT, d), ignore_errors=True)
+    else:
+        for t in TREATMENTS:
+            for lang in langs:
+                shutil.rmtree(os.path.join(OUT, t, lang), ignore_errors=True)
     report = []
-    for lang in LANGS:
+    for lang in langs:
         R.LANG = lang
         for key, dev in DEVICES.items():
             R.HS_SCALE.clear(); R.CARD_SCALE.clear(); R.CARD_FIT.clear()
@@ -69,7 +76,7 @@ def main():
     chk = os.path.join(OUT, '_check'); os.makedirs(chk, exist_ok=True)
     for t in TREATMENTS:
         rows = []
-        for lang in LANGS:
+        for lang in [l for l in LANGS if os.path.isdir(os.path.join(OUT, t, l))]:
             tiles = []
             for dev in [SMALL, DEVICES['appstore-ipad-13'], DEVICES['appstore-duo-inner'], DEVICES['appstore-duo-outer']]:
                 for n in NAMES:
@@ -83,7 +90,7 @@ def main():
         for i, r in enumerate(rows):
             sheet.paste(r, (0, 720 * i))
         sheet.save(os.path.join(chk, 'contact-sheet.png'))
-    for lang in LANGS:                                                   # one small iPhone row per language, for a quick look
+    for lang in langs:                                                   # one small iPhone row per language, for a quick look
         ims = [Image.open(os.path.join(OUT, list(TREATMENTS)[0], lang, SMALL, f'{NAMES[n]}.png')).resize((396, 860)) for n in NAMES]
         row = Image.new('RGB', (len(ims) * 412 + 16, 892), 'white')
         for i, im in enumerate(ims):
@@ -93,4 +100,5 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    import sys
+    main(sys.argv[1:] or None)

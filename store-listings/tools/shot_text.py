@@ -205,3 +205,77 @@ QUIZ_HAWK = {'en-US': ('What bird is this?', ['Red-tailed Hawk', 'Red-shouldered
 # + academy.allQuizzes.meta.round.many with 10 (QuizRepository's rounds are 10 questions); es-MX shows es-419, fr-FR shows fr
 QUIZ_CHIP = {'en-US': 'Photo Quiz · 10-question round', 'es-MX': 'Cuestionario de fotos · Ronda de 10 preguntas',
              'fr-CA': 'Quiz photo · Partie de 10 questions', 'fr-FR': 'Quiz photo · Partie de 10 questions'}
+
+
+# ---------- Portuguese (Brazil), German, Chinese (Simplified): owner 2026-12-06 ("make all three") ----------
+# Same birds as en-US (these languages are mostly people in the US and Canada). Headlines: Store's translations. Bird names are
+# what the app shows: BirdCore species_common_name through name_locale_fallback (pt-BR pt_BR>en, de de>en, zh-Hans zh_SIM>zh>en;
+# _data/birdcore/birdcore.sqlite, release/5.10.0), first letter capitalised as the app does. So most pt-BR and zh-Hans names
+# are English: BirdCore has no pt_BR / zh_SIM name for them. Other words: LocalizableNew.xcstrings / Localizable.strings /
+# sbid_supplements.json / _perch/voctype_display.json (release/5.10.0); the quiz question is academy.speedPhotoQuiz.play.prompt
+# (quiz.question.title exists only in es).
+_HEAD = {
+    'pt-BR': {1: ('Espécie.<br>Sexo. Idade.', 'Na hora.'), 2: ('Saiba o que', 'você ouviu.'), 3: ('Monte sua', 'lista da vida.'),
+              4: ('Todas as aves.', 'Grátis.'), 5: ('Quem está no', 'seu quintal?'), 6: ('Suba de nível', 'a cada saída.'),
+              7: ('Reconheça', 'mais aves.'), 8: ('Compartilhe suas', 'melhores fotos.'), 9: ('Colecione', 'todas as aves.'),
+              10: ('Veja quanto', 'você avançou.')},
+    'de':    {1: ('Art.<br>Geschlecht. Alter.', 'Sofort.'), 2: ('Wisse, was', 'du hörst.'), 3: ('Führe deine', 'Lebensliste.'),
+              4: ('Jeder Vogel.', 'Kostenlos.'), 5: ('Wer ist in', 'deinem Garten?'), 6: ('Steig auf', 'mit jedem Ausflug.'),
+              7: ('Erkenne', 'mehr Vögel.'), 8: ('Teile deine', 'besten Fotos.'), 9: ('Sammle', 'jeden Vogel.'),
+              10: ('Sieh, wie weit', 'du gekommen bist.')},
+    'zh-Hans': {1: ('鸟种、性别、年龄，', '一拍即知。'), 2: ('听到的是谁？', '一听便知。'), 3: ('记录你的', '生涯鸟种。'),
+                4: ('每一种鸟，', '全部免费。'), 5: ('你家后院', '有哪些鸟？'), 6: ('每次出行，', '等级提升。'),
+                7: ('认出', '更多鸟种。'), 8: ('分享你的', '精彩照片。'), 9: ('收集', '每一种鸟。'),
+                10: ('看看你', '走了多远。')},
+}
+_NAMES = {   # cardinal, chickadee, jay, goldfinch, hummingbird, owl (grhowl), eagle, wood duck, snowy owl; hawks for the quiz
+    'pt-BR': ('Northern Cardinal', 'Black-capped Chickadee', 'Gaio-azul', 'American Goldfinch', 'Ruby-throated Hummingbird',
+              'Jacurutu', 'Pigargo-americano', 'Pato-carolino', 'Coruja-das-neves',
+              ['Red-tailed Hawk', 'Red-shouldered Hawk', 'Cooper’s Hawk', 'Bútio-calçado']),
+    'de': ('Rotkardinal', 'Schwarzkopfmeise', 'Blauhäher', 'Goldzeisig', 'Rubinkehlkolibri', 'Virginiauhu', 'Weißkopf-Seeadler',
+           'Brautente', 'Schneeeule', ['Rotschwanzbussard', 'Rotschulterbussard', 'Rundschwanzhabicht', 'Raufußbussard']),
+    'zh-Hans': ('Northern Cardinal', 'Black-capped Chickadee', 'Blue Jay', 'American Goldfinch', 'Ruby-throated Hummingbird',
+                'Great Horned Owl', 'Bald Eagle', '美洲鴛鴦', '雪鸮', ['Red-tailed Hawk', 'Red-shouldered Hawk', 'Cooper’s Hawk', '毛脚鵟']),
+}
+_WORDS = {   # adult male, fee-bee song, new species, garden, level, xp to next, correct, community, featured, collected, quiz q, quiz chip, breeding form
+    'pt-BR': ('Macho adulto', 'Canto fee-bee', 'Espécie nova', 'Aves de jardim perto de você', 'Nível 17', '205 XP para o nível 18',
+              'Correto!', 'Da comunidade', 'Destaque', 'Coletados', 'Que ave é esta?', 'Quiz de fotos · Rodada de 10 perguntas',
+              'Macho adulto, plumagem reprodutiva', ('Sons', 'Fotos', 'Vídeos', 'Mapa de distribuição'), 'Canto'),
+    'de': ('Adultes Männchen', 'Fee-bee-Gesang', 'Neue Art', 'Gartenvögel in deiner Nähe', 'Level 17', 'Noch 205 XP bis Level 18',
+           'Richtig!', 'Aus der Community', 'Ausgezeichnet', 'Gesammelt', 'Welcher Vogel ist das?', 'Foto-Quiz · Runde mit 10 Fragen',
+           'Adultes Männchen, Brutkleid', ('Geräusche', 'Fotos', 'Videos', 'Verbreitungskarte'), 'Gesang'),
+    'zh-Hans': ('成年雄鸟', 'Fee-bee 鸣唱', '新鸟种', '你附近的花园鸟类', '等级 17', '距离等级 18 还差 205 XP',
+                '回答正确！', '来自社区', '精选', '已收集', '这是什么鸟？', '照片测验 · 10题回合',
+                '成年雄鸟, 繁殖羽', ('声音', '照片', '视频', '分布地图'), '鸣唱'),
+}
+JOURNEY['pt-BR'] = dict(title='Minha jornada de observação', since='Observando aves desde abril de 2023', life='Lista da vida', year='Este ano',
+                        new='Novas este ano', sightings='{n} avistamentos', next='Faltam {n} espécies para chegar a {m}',
+                        ms_title='Marcos e primeiras vezes', ms_sum='Último: {n} espécies · {b}', mo_title='Os últimos 12 meses',
+                        mo_sum='{s} nos últimos 12 meses', bymonth='Espécies por mês', owl='Coruja-das-neves', initials='JFMAMJJASOND', sep='.')
+JOURNEY['de'] = dict(title='Meine Vogelreise', since='Vögel beobachten seit April 2023', life='Lebensliste', year='Dieses Jahr',
+                     new='Neu dieses Jahr', sightings='{n} Beobachtungen', next='Noch {n} Arten bis {m}', ms_title='Meilensteine und Premieren',
+                     ms_sum='Zuletzt: {n} Arten · {b}', mo_title='Die letzten 12 Monate', mo_sum='{s} in den letzten 12 Monaten',
+                     bymonth='Arten pro Monat', owl='Schneeeule', initials='JFMAMJJASOND', sep='.')
+JOURNEY['zh-Hans'] = dict(title='观鸟历程', since='自 2023年4月 开始观鸟', life='生涯鸟种', year='今年', new='今年新增',
+                          sightings='{n} 条记录', next='再记录 {n} 种即达 {m} 种', ms_title='里程碑和第一次', ms_sum='最新：{n} 种 · {b}',
+                          mo_title='最近 12 个月', mo_sum='最近 12 个月共 {s}', bymonth='每月鸟种', owl='雪鸮',
+                          initials=[str(i) for i in range(1, 13)], sep=',')
+_TILES, _SONGPILL = {}, {}
+for _l in _HEAD:
+    h, (car, chi, jay, gol, hum, owl, eag, duc, sno, hawks), w = _HEAD[_l], _NAMES[_l], _WORDS[_l]
+    TEXT[_l] = dict(TEXT['en-US'])          # unused keys (robin, waxwing, widget words...) stay English
+    TEXT[_l].update({n: h[n] for n in h})
+    TEXT[_l].update({31: h[4], 'cardinal': car, 'chickadee': chi, 'jay': jay, 'goldfinch': gol, 'hummingbird': hum, 'owl': owl,
+                     'eagle': eag, 'wooduck': duc, 'adult_male': w[0], 'song': w[1], 'xp': '+100 XP · ' + w[2], 'garden': w[3],
+                     'level': w[4], 'xpnext': w[5], 'correct': w[6], 'community': w[7], 'featured': w[8], 'collected': w[9]})
+    HEAD2[_l] = {n: h[n] for n in (1, 2, 4, 5, 6, 7)}
+    SHARE8[_l] = h[8]; JOURNEY_HEAD[_l] = h[10]
+    JOURNEY[_l]['owl'] = sno
+    QUIZ[_l] = (w[10], [TEXT[_l]['waxwing'], 'Bohemian Waxwing', 'Tufted Titmouse', car])   # unused (HAWK7)
+    QUIZ_HAWK[_l] = (w[10], hawks); QUIZ_CHIP[_l] = w[11]; FORM_AMEGFI[_l] = w[12]
+    _TILES[_l] = w[13]; _SONGPILL[_l] = w[14]
+_tiles0, _song0 = tiles, song_pill
+def tiles(lang):
+    return list(zip(('sounds', 'photos', 'videos', 'range'), _TILES[lang])) if lang in _TILES else _tiles0(lang)
+def song_pill(lang):
+    return _SONGPILL.get(lang) or _song0(lang)

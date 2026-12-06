@@ -10,7 +10,7 @@ AI translation of the approved English master (drafts/appstore-na.md). Store, ge
 | Promotional text (from Jan 15) | Identifica aves por foto o canto, gratis y sin anuncios. Gana XP, sube de nivel y destaca con nuestro equipo. | 109 / 170 |
 | Keywords | pájaros,trinos,avistamiento,observación,guía,campo,jardín,comedero,naturaleza,quiz,colibrí | 95 / 100 bytes |
 
-## Description (2523 / 4000)
+## Description (2516 / 4000)
 
 ```text
 Identifica aves por foto o por su canto. Gratis y sin anuncios.
@@ -29,7 +29,7 @@ IDENTIFICACIÓN POR SONIDO
 • Compara con grabaciones de ejemplo antes de guardar.
 
 TODAS LAS AVES, GRATIS
-• 2,467 aves con fichas completas: fotos, cantos y llamados, y mapas de distribución.
+• Fichas completas de aves: fotos, cantos y llamados, y mapas de distribución.
 • Mira las aves que hay a tu alrededor esta temporada, primero las más comunes.
 • Modo oscuro para el amanecer y el anochecer.
 

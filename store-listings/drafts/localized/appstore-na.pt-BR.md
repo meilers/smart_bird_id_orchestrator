@@ -10,7 +10,7 @@ AI translation of the approved English master (drafts/appstore-na.md). Store, ge
 | Promotional text (from Jan 15) | Identifique aves por foto ou pelo canto, grátis e sem anúncios. Ganhe XP, suba de nível e ganhe destaque com a nossa equipe. | 124 / 170 |
 | Keywords | pássaros,passarinho,observação,birdwatching,guia de campo,quintal,comedouro,natureza,quiz,sabiá | 99 / 100 bytes |
 
-## Description (2378 / 4000)
+## Description (2372 / 4000)
 
 ```text
 Identifique aves por foto ou pelo canto. Grátis e sem anúncios.
@@ -29,7 +29,7 @@ SOUND ID
 • Compare com gravações de exemplo antes de salvar.
 
 TODAS AS AVES, GRÁTIS
-• 2.467 aves com páginas completas: fotos, cantos e chamados, e mapas de distribuição.
+• Páginas completas das aves: fotos, cantos e chamados, e mapas de distribuição.
 • Veja as aves ao seu redor nesta temporada, com as mais comuns primeiro.
 • Modo escuro para o começo da manhã e o fim da tarde.
 

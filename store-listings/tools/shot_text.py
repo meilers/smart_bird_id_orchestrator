@@ -168,9 +168,9 @@ SHARE8 = {'en-US': ('Share your', 'best shots.'), 'es-MX': ('Comparte tus', 'mej
 # (shot 1 stacks on three lines; shot 2 drops "exactly"). 4: free is the edge ("2,467 birds with full pages",
 # free); 5: a question, the garden list ("Backyard birds near you"); 7: the outcome, not the activity. No "expert" words.
 HEAD2 = {'en-US': {1: ('Species.<br>Sex. Age.', 'Instantly.'), 2: ('Know what', 'you heard.'), 4: ('Every bird.', 'All free.'), 5: ("Who's in your", 'backyard?'), 7: ('Become a', 'better birder.')},
-         'es-MX': {1: ('Especie.<br>Sexo. Edad.', 'Al instante.'), 2: ('Sabe qué', 'escuchaste.'), 4: ('Todas las aves.', 'Gratis.'), 5: ('¿Quién está en', 'tu jardín?'), 7: ('Reconoce', 'más aves.')},
-         'fr-CA': {1: ('Espèce.<br>Sexe. Âge.', 'En un instant.'), 2: ('Sachez', 'qui chante.'), 8: ('Partagez vos', 'belles photos.'), 4: ('Tous les oiseaux.', 'Gratuit.'), 5: ('Qui est dans', 'votre cour?'), 7: ('Reconnaissez', 'plus d’oiseaux.')},
-         'fr-FR': {1: ('Espèce.<br>Sexe. Âge.', 'En un instant.'), 2: ('Sachez', 'qui chante.'), 8: ('Partagez vos', 'belles photos.'), 4: ('Tous les oiseaux.', 'Gratuit.'), 5: ('Qui est dans', 'votre jardin\u202f?'), 7: ('Reconnaissez', 'plus d’oiseaux.')}}
+         'es-MX': {1: ('Especie.<br>Sexo. Edad.', 'Al instante.'), 2: ('Sabe qué', 'escuchaste.'), 4: ('Cada ave.', 'Gratis.'), 5: ('¿Quién está en', 'tu jardín?'), 7: ('Reconoce', 'más aves.')},
+         'fr-CA': {1: ('Espèce.<br>Sexe. Âge.', 'En un instant.'), 2: ('Sachez', 'qui chante.'), 8: ('Partagez vos', 'belles photos.'), 4: ('Chaque oiseau.', 'Gratuit.'), 6: ('Montez', 'de niveau.'), 5: ('Qui est dans', 'votre cour?'), 7: ('Reconnaissez', 'plus d’oiseaux.')},
+         'fr-FR': {1: ('Espèce.<br>Sexe. Âge.', 'En un instant.'), 2: ('Sachez', 'qui chante.'), 8: ('Partagez vos', 'belles photos.'), 4: ('Chaque oiseau.', 'Gratuit.'), 6: ('Montez', 'de niveau.'), 5: ('Qui est dans', 'votre jardin\u202f?'), 7: ('Reconnaissez', 'plus d’oiseaux.')}}
 
 # Shot 10, owner 2026-12-05: the Birding Journey (free) and one Smart Bird ID+ stats card replace the widget.
 # Strings are the app's own (LocalizableNew.xcstrings, origin/release/5.10.0; es-MX shows es-419, fr-FR shows fr).

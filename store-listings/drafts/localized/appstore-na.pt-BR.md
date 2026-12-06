@@ -10,7 +10,7 @@ AI translation of the approved English master (drafts/appstore-na.md). Store, ge
 | Promotional text (from Jan 15) | Identifique aves por foto ou pelo canto, grátis e sem anúncios. Ganhe XP, suba de nível e ganhe destaque com a nossa equipe. | 124 / 170 |
 | Keywords | pássaros,passarinho,observação,canto,guia de campo,quintal,comedouro,natureza,quiz,sabiá | 92 / 100 bytes |
 
-## Description (2548 / 4000)
+## Description (2629 / 4000)
 
 ```text
 Identifique aves por foto ou pelo canto. Grátis e sem anúncios.
@@ -19,14 +19,14 @@ Tire uma foto ou deixe o celular ouvir. O Smart Bird ID diz qual ave é, mostra 
 
 Do seu quintal às suas viagens, o guia de campo vai com você e mostra as aves que vivem onde você está.
 
-PHOTO ID
+IDENTIFICAÇÃO POR FOTO
 • Tire ou escolha uma foto e descubra a espécie, muitas vezes com sexo e idade.
 • As sugestões vêm das aves que vivem onde a foto foi tirada.
 
-SOUND ID
+IDENTIFICAÇÃO POR SOM
 • Grave um canto ou um chamado e veja quem está cantando.
 • Reconhece várias espécies cantando na mesma gravação.
-• Funciona no seu celular, então funciona sem sinal na trilha.
+• Roda no seu celular, então funciona sem sinal na trilha.
 • Compare com gravações de exemplo antes de salvar.
 
 TODAS AS AVES, GRÁTIS
@@ -61,8 +61,8 @@ SMART BIRD ID+
 Mensal ou anual, ou pague uma vez com o vitalício. Cancele a qualquer momento.
 
 MAIS
-• Widget na Tela de Início e botões na Central de Controle para Photo ID e Sound ID.
-• Siri e Atalhos: inicie o Photo ID ou o Sound ID com a sua voz.
+• Widget na Tela de Início e botões na Central de Controle para a Identificação por foto e a Identificação por som.
+• Siri e Atalhos: inicie a Identificação por foto ou a Identificação por som com a sua voz.
 • Adesivos para o iMessage.
 
 Política de Privacidade: https://smartbirdid.com/privacy

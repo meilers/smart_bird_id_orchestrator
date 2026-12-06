@@ -71,3 +71,9 @@ Blue Jay, and its card says "New species" (owner, 2026-12-05). The earlier A/B f
   tag is "New species" / "Especie nueva" / "Nouvelle espèce" (profileV3.newSpeciesSingle).
   A new species earns 100 XP in the app.
 - **fr-FR** differs only in shot 3: "CRÉEZ VOTRE / LISTE À VIE."
+
+## Portuguese (Brazil), German and Chinese (Simplified)
+
+Added 2026-12-06 (`python3 tools/render_production.py pt-BR de zh-Hans`). Bird names are exactly what the app shows today, so
+pt-BR and zh-Hans still show English for birds BirdCore hasn't named yet. **Re-render pt-BR and zh-Hans** once the app update
+carrying catalog 2026.12 (BirdCore's `zh_SIM` and IOC Portuguese names) is out (orchestrator, 2026-12-06).

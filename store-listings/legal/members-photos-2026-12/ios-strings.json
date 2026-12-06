@@ -1,0 +1,149 @@
+{
+ "batch": "members-photos-2026-12 (Store, AI-written)",
+ "strings": {
+  "termsNotice.catalogPhotos.title": {
+   "comment": "One-time notice after the terms update: title",
+   "values": {
+    "cs": "Aktualizovali jsme podmínky",
+    "de": "Wir haben unsere Nutzungsbedingungen aktualisiert",
+    "en": "We've updated our terms",
+    "en-AU": "We've updated our terms",
+    "en-GB": "We've updated our terms",
+    "en-IN": "We've updated our terms",
+    "es": "Hemos actualizado nuestros términos",
+    "es-419": "Actualizamos nuestros términos",
+    "es-US": "Actualizamos nuestros términos",
+    "fr": "Nous avons mis à jour nos conditions",
+    "fr-CA": "Nous avons mis à jour nos conditions",
+    "it": "Abbiamo aggiornato i nostri termini",
+    "nb": "Vi har oppdatert vilkårene våre",
+    "nl": "We hebben onze voorwaarden bijgewerkt",
+    "pl": "Zaktualizowaliśmy nasze warunki",
+    "pt-BR": "Atualizamos nossos termos",
+    "pt-PT": "Atualizámos os nossos termos",
+    "sv": "Vi har uppdaterat våra villkor",
+    "zh-Hans": "我们更新了使用条款"
+   }
+  },
+  "termsNotice.catalogPhotos.body": {
+   "comment": "One-time notice: the one sentence",
+   "values": {
+    "cs": "Veřejné fotky, které od teď sdílíte v Komunitě, se mohou zobrazit jako obrázek druhu v katalogu ptáků s vaším zobrazovaným jménem. Vypnout to můžete v Profilu.",
+    "de": "Öffentliche Fotos, die du ab jetzt in der Community teilst, können mit deinem Anzeigenamen als Bild einer Art im Vogelkatalog erscheinen. Du kannst das im Profil ausschalten.",
+    "en": "Public Community photos you share from now on may appear as a species' picture in the bird catalog, with your display name. You can turn this off in Profile.",
+    "en-AU": "Public Community photos you share from now on may appear as a species' picture in the bird catalog, with your display name. You can turn this off in Profile.",
+    "en-GB": "Public Community photos you share from now on may appear as a species' picture in the bird catalog, with your display name. You can turn this off in Profile.",
+    "en-IN": "Public Community photos you share from now on may appear as a species' picture in the bird catalog, with your display name. You can turn this off in Profile.",
+    "es": "Las fotos públicas que compartas en Comunidad a partir de ahora pueden aparecer como imagen de una especie en el catálogo de aves, con tu nombre visible. Puedes desactivarlo en Perfil.",
+    "es-419": "Las fotos públicas que compartas en Comunidad a partir de ahora pueden aparecer como imagen de una especie en el catálogo de aves, con tu nombre visible. Puedes desactivarlo en Perfil.",
+    "es-US": "Las fotos públicas que compartas en Comunidad a partir de ahora pueden aparecer como imagen de una especie en el catálogo de aves, con tu nombre visible. Puedes desactivarlo en Perfil.",
+    "fr": "Les photos publiques que vous partagez désormais dans Communauté peuvent apparaître comme image d'une espèce dans le catalogue d'oiseaux, avec votre nom d'affichage. Vous pouvez désactiver cette option dans Profil.",
+    "fr-CA": "Les photos publiques que vous partagez désormais dans Communauté peuvent apparaître comme image d'une espèce dans le catalogue d'oiseaux, avec votre nom d'affichage. Vous pouvez désactiver cette option dans Profil.",
+    "it": "Le foto pubbliche che condividi da ora nella Community possono apparire come immagine di una specie nel catalogo degli uccelli, con il tuo nome visualizzato. Puoi disattivarlo nel Profilo.",
+    "nb": "Offentlige bilder du deler i Fellesskap fra nå av kan vises som bilde av en art i fuglekatalogen, med visningsnavnet ditt. Du kan slå det av i Profil.",
+    "nl": "Openbare foto's die je vanaf nu in de Community deelt, kunnen als foto van een soort in de vogelcatalogus verschijnen, met je weergavenaam. Je kunt dit uitzetten in Profiel.",
+    "pl": "Publiczne zdjęcia, które od teraz udostępnisz w Społeczności, mogą pojawić się jako zdjęcie gatunku w katalogu ptaków z Twoją nazwą wyświetlaną. Możesz to wyłączyć w Profilu.",
+    "pt-BR": "Fotos públicas que você compartilhar na Comunidade a partir de agora podem aparecer como imagem de uma espécie no catálogo de aves, com seu nome de exibição. Você pode desativar isso no Perfil.",
+    "pt-PT": "As fotos públicas que partilhar na Comunidade a partir de agora podem aparecer como imagem de uma espécie no catálogo de aves, com o seu nome a apresentar. Pode desativar esta opção no Perfil.",
+    "sv": "Offentliga foton du delar i Gemenskap från och med nu kan visas som bild på en art i fågelkatalogen, med ditt visningsnamn. Du kan stänga av det i Profil.",
+    "zh-Hans": "从现在起，你在社区公开分享的照片可能会作为物种图片出现在鸟类图鉴中，并署上你的显示名称。你可以在个人资料中关闭此功能。"
+   }
+  },
+  "termsNotice.catalogPhotos.link": {
+   "comment": "One-time notice: link to smartbirdid.com/terms",
+   "values": {
+    "cs": "Přečíst podmínky",
+    "de": "Nutzungsbedingungen lesen",
+    "en": "Read the terms",
+    "en-AU": "Read the terms",
+    "en-GB": "Read the terms",
+    "en-IN": "Read the terms",
+    "es": "Leer los términos",
+    "es-419": "Leer los términos",
+    "es-US": "Leer los términos",
+    "fr": "Lire les conditions",
+    "fr-CA": "Lire les conditions",
+    "it": "Leggi i termini",
+    "nb": "Les vilkårene",
+    "nl": "Voorwaarden lezen",
+    "pl": "Przeczytaj warunki",
+    "pt-BR": "Ler os termos",
+    "pt-PT": "Ler os termos",
+    "sv": "Läs villkoren",
+    "zh-Hans": "阅读条款"
+   }
+  },
+  "settings.catalogPhotos.label": {
+   "comment": "Profile setting (toggle), on by default",
+   "values": {
+    "cs": "Zobrazovat mé fotky v katalogu ptáků",
+    "de": "Meine Fotos im Vogelkatalog zeigen",
+    "en": "Let my photos appear in the bird catalog",
+    "en-AU": "Let my photos appear in the bird catalog",
+    "en-GB": "Let my photos appear in the bird catalog",
+    "en-IN": "Let my photos appear in the bird catalog",
+    "es": "Mostrar mis fotos en el catálogo de aves",
+    "es-419": "Mostrar mis fotos en el catálogo de aves",
+    "es-US": "Mostrar mis fotos en el catálogo de aves",
+    "fr": "Afficher mes photos dans le catalogue d'oiseaux",
+    "fr-CA": "Afficher mes photos dans le catalogue d'oiseaux",
+    "it": "Mostra le mie foto nel catalogo degli uccelli",
+    "nb": "Vis bildene mine i fuglekatalogen",
+    "nl": "Mijn foto's tonen in de vogelcatalogus",
+    "pl": "Pokazuj moje zdjęcia w katalogu ptaków",
+    "pt-BR": "Mostrar minhas fotos no catálogo de aves",
+    "pt-PT": "Mostrar as minhas fotos no catálogo de aves",
+    "sv": "Visa mina foton i fågelkatalogen",
+    "zh-Hans": "在鸟类图鉴中展示我的照片"
+   }
+  },
+  "settings.catalogPhotos.labelAlt": {
+   "comment": "Alternative label for the same toggle (Store's recommendation)",
+   "values": {
+    "cs": "Používat mé fotky jako obrázky druhů",
+    "de": "Meine Fotos als Artbilder verwenden",
+    "en": "Use my photos as species pictures",
+    "en-AU": "Use my photos as species pictures",
+    "en-GB": "Use my photos as species pictures",
+    "en-IN": "Use my photos as species pictures",
+    "es": "Usar mis fotos como imagen de la especie",
+    "es-419": "Usar mis fotos como imagen de la especie",
+    "es-US": "Usar mis fotos como imagen de la especie",
+    "fr": "Utiliser mes photos comme images d'espèces",
+    "fr-CA": "Utiliser mes photos comme images d'espèces",
+    "it": "Usa le mie foto come immagini delle specie",
+    "nb": "Bruk bildene mine som artsbilder",
+    "nl": "Mijn foto's gebruiken als soortfoto",
+    "pl": "Używaj moich zdjęć jako zdjęć gatunków",
+    "pt-BR": "Usar minhas fotos como imagem da espécie",
+    "pt-PT": "Usar as minhas fotos como imagem da espécie",
+    "sv": "Använd mina foton som artbilder",
+    "zh-Hans": "将我的照片用作物种图片"
+   }
+  },
+  "settings.catalogPhotos.help": {
+   "comment": "Profile setting: one-line help under the toggle",
+   "values": {
+    "cs": "Veřejné fotky, které sdílíte v Komunitě, se mohou zobrazit jako obrázek druhu s vaším zobrazovaným jménem. Nikdy se nepoužijí k trénování AI.",
+    "de": "Öffentliche Fotos, die du in der Community teilst, können mit deinem Anzeigenamen als Bild einer Art erscheinen. Nie für KI-Training verwendet.",
+    "en": "Public Community photos you share may be shown as a species' picture, credited with your display name. Never used to train AI.",
+    "en-AU": "Public Community photos you share may be shown as a species' picture, credited with your display name. Never used to train AI.",
+    "en-GB": "Public Community photos you share may be shown as a species' picture, credited with your display name. Never used to train AI.",
+    "en-IN": "Public Community photos you share may be shown as a species' picture, credited with your display name. Never used to train AI.",
+    "es": "Las fotos públicas que compartas en Comunidad pueden mostrarse como imagen de una especie, con tu nombre visible. Nunca se usan para entrenar IA.",
+    "es-419": "Las fotos públicas que compartas en Comunidad pueden mostrarse como imagen de una especie, con tu nombre visible. Nunca se usan para entrenar IA.",
+    "es-US": "Las fotos públicas que compartas en Comunidad pueden mostrarse como imagen de una especie, con tu nombre visible. Nunca se usan para entrenar IA.",
+    "fr": "Les photos publiques que vous partagez dans Communauté peuvent servir d'image d'une espèce, avec votre nom d'affichage. Jamais utilisées pour entraîner une IA.",
+    "fr-CA": "Les photos publiques que vous partagez dans Communauté peuvent servir d'image d'une espèce, avec votre nom d'affichage. Jamais utilisées pour entraîner une IA.",
+    "it": "Le foto pubbliche che condividi nella Community possono essere mostrate come immagine di una specie, con il tuo nome visualizzato. Mai usate per addestrare l'IA.",
+    "nb": "Offentlige bilder du deler i Fellesskap kan vises som bilde av en art, med visningsnavnet ditt. Brukes aldri til å trene KI.",
+    "nl": "Openbare foto's die je in de Community deelt, kunnen als foto van een soort worden getoond, met je weergavenaam. Nooit gebruikt om AI te trainen.",
+    "pl": "Publiczne zdjęcia udostępnione w Społeczności mogą być pokazywane jako zdjęcie gatunku z Twoją nazwą wyświetlaną. Nigdy nie służą do trenowania AI.",
+    "pt-BR": "Fotos públicas que você compartilha na Comunidade podem aparecer como imagem de uma espécie, com seu nome de exibição. Nunca usadas para treinar IA.",
+    "pt-PT": "As fotos públicas que partilhar na Comunidade podem ser mostradas como imagem de uma espécie, com o seu nome a apresentar. Nunca usadas para treinar IA.",
+    "sv": "Offentliga foton du delar i Gemenskap kan visas som bild på en art, med ditt visningsnamn. Används aldrig för att träna AI.",
+    "zh-Hans": "你在社区公开分享的照片可能会作为物种图片展示，并署上你的显示名称。绝不会用于训练 AI。"
+   }
+  }
+ }
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_photos_notice_title">Nous avons mis à jour nos conditions</string>
+    <string name="catalog_photos_notice_body">Les photos publiques que vous partagez désormais dans Communauté peuvent apparaître comme image d\'une espèce dans le catalogue d\'oiseaux, avec votre nom d\'affichage. Vous pouvez désactiver cette option dans Profil.</string>
+    <string name="catalog_photos_notice_ok">Compris</string>
+    <string name="catalog_photos_notice_link">Lire les conditions</string>
+    <string name="catalog_photos_setting_label">Afficher mes photos dans le catalogue d\'oiseaux</string>
+    <string name="catalog_photos_setting_label_alt">Utiliser mes photos comme images d\'espèces</string>
+    <string name="catalog_photos_setting_help">Les photos publiques que vous partagez dans Communauté peuvent servir d\'image d\'une espèce, avec votre nom d\'affichage. Jamais utilisées pour entraîner une IA.</string>
+</resources>

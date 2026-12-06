@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_photos_notice_title">Hemos actualizado nuestros términos</string>
+    <string name="catalog_photos_notice_body">Las fotos públicas que compartas en Comunidad a partir de ahora pueden aparecer como imagen de una especie en el catálogo de aves, con tu nombre visible. Puedes desactivarlo en Perfil.</string>
+    <string name="catalog_photos_notice_ok">Entendido</string>
+    <string name="catalog_photos_notice_link">Leer los términos</string>
+    <string name="catalog_photos_setting_label">Mostrar mis fotos en el catálogo de aves</string>
+    <string name="catalog_photos_setting_label_alt">Usar mis fotos como imagen de la especie</string>
+    <string name="catalog_photos_setting_help">Las fotos públicas que compartas en Comunidad pueden mostrarse como imagen de una especie, con tu nombre visible. Nunca se usan para entrenar IA.</string>
+</resources>

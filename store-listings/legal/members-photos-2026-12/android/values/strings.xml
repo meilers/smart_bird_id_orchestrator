@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_photos_notice_title">We\'ve updated our terms</string>
+    <string name="catalog_photos_notice_body">Public Community photos you share from now on may appear as a species\' picture in the bird catalog, with your display name. You can turn this off in Profile.</string>
+    <string name="catalog_photos_notice_ok">Got it</string>
+    <string name="catalog_photos_notice_link">Read the terms</string>
+    <string name="catalog_photos_setting_label">Let my photos appear in the bird catalog</string>
+    <string name="catalog_photos_setting_label_alt">Use my photos as species pictures</string>
+    <string name="catalog_photos_setting_help">Public Community photos you share may be shown as a species\' picture, credited with your display name. Never used to train AI.</string>
+</resources>

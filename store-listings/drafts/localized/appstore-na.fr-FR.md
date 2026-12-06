@@ -5,10 +5,10 @@ AI translation of the approved English master (drafts/appstore-na.md). Store, ge
 | Field | Text | Count / limit |
 |---|---|---|
 | Name | Smart Bird ID: Quel oiseau ? | 28 / 30 |
-| Subtitle | Identifiez par chant ou photo | 29 / 30 |
+| Subtitle | Identifiez par son ou photo | 27 / 30 |
 | Promotional text (until Jan 15) | Nouveau : mode sombre, XP et niveaux, et Votre année en oiseaux en cinq cartes, jusqu'au 15 janvier. Identifiez les oiseaux par photo ou chant, gratuit et sans pub. | 164 / 170 |
 | Promotional text (from Jan 15) | Identifiez les oiseaux par photo ou chant, gratuit et sans pub. Gagnez des XP, montez de niveau et soyez mis en avant par notre équipe. | 135 / 170 |
-| Keywords | observation,cri,gazouillis,guide,jardin,mangeoire,liste de vie,nature,faune,quiz,sauvage | 88 / 100 bytes |
+| Keywords | observation,cri,chant,guide,jardin,mangeoire,liste de vie,nature,faune,quiz,sauvage | 83 / 100 bytes |
 
 ## Description (2754 / 4000)
 

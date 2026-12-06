@@ -5,7 +5,7 @@ AI translation of the approved English master (drafts/appstore-na.md). Store, ge
 | Field | Text | Count / limit |
 |---|---|---|
 | Name | Smart Bird ID：鸟类识别 | 18 / 30 |
-| Subtitle | 拍照或听鸣声，即可识别鸟类 | 13 / 30 |
+| Subtitle | 听声音或拍照，即可识别鸟类 | 13 / 30 |
 | Promotional text (until Jan 15) | 新功能：深色模式、XP 与等级，以及“你的观鸟年度回顾”：用五张卡片回顾你的一年，1月15日前可看。通过照片或鸣声识别鸟类，免费且无广告。 | 69 / 170 |
 | Promotional text (from Jan 15) | 通过照片或鸣声识别鸟类，免费且无广告。赚取 XP、提升等级，还有机会获得我们团队的精选推荐。 | 46 / 170 |
 | Keywords | 观鸟,鸟叫,鸟鸣,野鸟,图鉴,后院,喂鸟器,生涯鸟种,自然,野生动物,测验,莺 | 95 / 100 bytes |

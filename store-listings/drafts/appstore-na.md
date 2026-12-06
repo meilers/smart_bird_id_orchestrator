@@ -7,10 +7,10 @@ Translations follow from this master once the owner OKs it (see README).
 | Field | Text | Count / limit |
 |---|---|---|
 | Name | Smart Bird ID: Identify Birds | 29 / 30 |
-| Subtitle | Bird Song & Photo Identifier | 28 / 30 |
+| Subtitle | Bird Sound & Photo Identifier | 29 / 30 |
 | Promotional text (until Jan 15) | New: dark mode, XP and levels, and Year in Birds: your year in five cards, until Jan 15. Identify birds by photo or song, free and with no ads. | 143 / 170 |
 | Promotional text (from Jan 15) | Identify birds by photo or song, free and with no ads. Earn XP, level up, and get featured by our team. | 103 / 170 |
-| Keywords | birdwatching,birding,call,chirp,field guide,backyard,feeder,life list,nature,wildlife,quiz,warbler | 98 / 100 bytes |
+| Keywords | birdwatching,birding,call,song,field guide,backyard,feeder,life list,nature,wildlife,quiz,warbler | 97 / 100 bytes |
 
 ## Description (2164 / 4000)
 
@@ -70,7 +70,8 @@ Terms of Use: https://smartbirdid.com/terms
 
 ## Notes
 - Written for birders anywhere (owner, 2026-12-02). It never calls the community worldwide: the feed and catalog are regional until the Bird Platform move (owner ruling 2026-11-13).
-- Keywords leave out words already in the name and subtitle (Apple indexes those): identify, birds, bird, song, photo, identifier, smart, id.
+- Keywords leave out words already in the name and subtitle (Apple indexes those): identify, birds, bird, sound, photo, identifier, smart, id.
+- Subtitle (owner, 2026-12-05): "Bird Sound & Photo Identifier", the app's Sound ID word, no period; "song" moved into the keywords (was "chirp").
 
 ## Claims and sources
 | Claim | Source |

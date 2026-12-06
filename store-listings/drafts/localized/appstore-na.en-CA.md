@@ -5,10 +5,10 @@ AI translation of the approved English master (drafts/appstore-na.md). Store, ge
 | Field | Text | Count / limit |
 |---|---|---|
 | Name | Smart Bird ID: Identify Birds | 29 / 30 |
-| Subtitle | Bird Song & Photo Identifier | 28 / 30 |
+| Subtitle | Bird Sound & Photo Identifier | 29 / 30 |
 | Promotional text (until Jan 15) | New: dark mode, XP and levels, and Year in Birds: your year in five cards, until Jan 15. Identify birds by photo or song, free and with no ads. | 143 / 170 |
 | Promotional text (from Jan 15) | Identify birds by photo or song, free and with no ads. Earn XP, level up, and get featured by our team. | 103 / 170 |
-| Keywords | birdwatching,birding,call,chirp,field guide,backyard,feeder,life list,nature,wildlife,quiz,warbler | 98 / 100 bytes |
+| Keywords | birdwatching,birding,call,song,field guide,backyard,feeder,life list,nature,wildlife,quiz,warbler | 97 / 100 bytes |
 
 ## Description (2165 / 4000)
 

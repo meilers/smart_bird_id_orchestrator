@@ -5,7 +5,7 @@ AI translation of the approved English master (drafts/appstore-na.md). Store, ge
 | Field | Text | Count / limit |
 |---|---|---|
 | Name | Smart Bird ID: Vögel erkennen | 29 / 30 |
-| Subtitle | Vogel-ID per Foto und Gesang | 28 / 30 |
+| Subtitle | Vogel-ID per Stimme und Foto | 28 / 30 |
 | Promotional text (until Jan 15) | Neu: Dunkelmodus, XP und Level sowie Dein Vogeljahr: dein Jahr in fünf Karten, bis 15. Januar. Vögel per Foto oder Gesang bestimmen, kostenlos und ohne Werbung. | 160 / 170 |
 | Promotional text (from Jan 15) | Bestimme Vögel per Foto oder Gesang, kostenlos und ohne Werbung. Sammle XP, steig im Level auf und werde von unserem Team vorgestellt. | 134 / 170 |
 | Keywords | Vogelstimmen,Vogelbestimmung,Vogelbeobachtung,Gartenvögel,Vogelruf,Quiz,Futterhaus,Lebensliste | 95 / 100 bytes |

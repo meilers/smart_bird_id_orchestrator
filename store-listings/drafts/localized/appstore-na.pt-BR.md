@@ -5,10 +5,10 @@ AI translation of the approved English master (drafts/appstore-na.md). Store, ge
 | Field | Text | Count / limit |
 |---|---|---|
 | Name | Smart Bird ID: Que ave é essa? | 30 / 30 |
-| Subtitle | Identificar aves: canto e foto | 30 / 30 |
+| Subtitle | Identificar aves: som e foto | 28 / 30 |
 | Promotional text (until Jan 15) | Novo: modo escuro, XP e níveis, e Seu ano em aves: seu ano em cinco cartões, até 15 de janeiro. Identifique aves por foto ou pelo canto, grátis e sem anúncios. | 159 / 170 |
 | Promotional text (from Jan 15) | Identifique aves por foto ou pelo canto, grátis e sem anúncios. Ganhe XP, suba de nível e ganhe destaque com a nossa equipe. | 124 / 170 |
-| Keywords | pássaros,passarinho,observação,birdwatching,guia de campo,quintal,comedouro,natureza,quiz,sabiá | 99 / 100 bytes |
+| Keywords | pássaros,passarinho,observação,canto,guia de campo,quintal,comedouro,natureza,quiz,sabiá | 92 / 100 bytes |
 
 ## Description (2372 / 4000)
 

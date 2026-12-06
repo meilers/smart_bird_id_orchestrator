@@ -619,7 +619,9 @@ def page(n, key, c):
             y = y0 + i * (ts + g)
             tile = (f'position:absolute;left:{x:.0f}px;top:{y:.0f}px;width:{ts:.0f}px;height:{ts:.0f}px;background:#fff;overflow:hidden;'
                     f'border-radius:{ts*.16:.0f}px;box-shadow:0 {16*k:.0f}px {40*k:.0f}px rgba(0,0,0,.22);box-sizing:border-box;')
-            lab = f'font:800 {ts*.138:.0f}px/1.02 {ff};color:#000;text-align:center;white-space:normal;letter-spacing:-.01em'
+            lw = max(len(x) for x in label.split())       # a long single word (de "Verbreitungskarte") can't wrap: shrink it to fit
+            lfs = ts * .138 if lw <= 13 else min(ts * .138, ts * .88 / (.60 * lw))
+            lab = f'font:800 {lfs:.0f}px/1.02 {ff};color:#000;text-align:center;white-space:normal;letter-spacing:-.01em'
             if icon in imgs:                     # real content: the picture on top, the app's word below
                 ih_ = ts * .72
                 extra = ''

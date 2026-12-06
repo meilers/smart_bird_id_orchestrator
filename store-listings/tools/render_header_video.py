@@ -23,6 +23,14 @@ PH = os.path.join(ROOT, 'photos')
 BLUE_TAG, SONG_TAG = '#0A84FF', '#2E7D32'                # the cards' tag colours (render_shots.CARDS 1 and 2)
 TINT = 'sepia(.18) saturate(1.1) hue-rotate(-8deg)'      # shot 1's warm tint
 STILL_T = 4.0
+# Scene B's singer per language (as the screenshots: es-MX sings with the owner's Northern Mockingbird, 2026-12-06).
+# aspect = width/height of the cutout; bill = the open bill's tip (fractions of the cutout); h = height in safe-area heights;
+# cy = the cutout's centre (fraction of the safe area's height, from its top); fade = where the bottom fades (fractions of h
+# from the centre); warc = the arcs' angles (shot 2's 148-218, es-MX's 150-222).
+SINGERS = {'default': dict(img='na-singer-black-capped-chickadee.webp', aspect=2042 / 2400, bill=(.073, .208), h=1.70, cy=.66,
+                           fade=(.30, .50), warc=(148, 218), filt='hue-rotate(2deg) saturate(.98) brightness(1.10)'),
+           'es-MX': dict(img='na-singer-northern-mockingbird.webp', aspect=3101 / 6000, bill=(.19, .027), h=2.90, cy=1.53,
+                         fade=(-.21, -.05), warc=(150, 222), filt='saturate(1.02) brightness(1.04)')}
 WORKERS = 6
 
 
@@ -36,9 +44,10 @@ def page(lang):
     aw = ah * cw_ / ch_
     acx, acy = SX + SW * .25, SY + SH * .5
     # --- scene B: chickadee right (facing left, bill open), arcs from the bill, card left ---
-    bh = SH * 1.70; bw = bh * 2042 / 2400
-    bcx, bcy = SX + SW * .79, SY + SH * .66
-    billx, billy = bcx - bw / 2 + .073 * bw, bcy - bh / 2 + .208 * bh     # shot 2's bill tip (fractions of the cutout)
+    sg = SINGERS.get(lang, SINGERS['default'])
+    bh = SH * sg['h']; bw = bh * sg['aspect']
+    bcx, bcy = SX + SW * .79, SY + SH * sg['cy']
+    billx, billy = bcx - bw / 2 + sg['bill'][0] * bw, bcy - bh / 2 + sg['bill'][1] * bh     # the bill tip (fractions of the cutout)
     r0 = bw * .10
     colx, colw = SX + SW * .0, SW * .52                   # B's left column
     css = f"""
@@ -68,7 +77,7 @@ html,body{{margin:0;width:{W}px;height:{H}px;overflow:hidden}} body{{position:re
     import math
     paths = []
     for i, r in enumerate((r0, r0 * 1.8, r0 * 2.6)):                 # shot 2's arcs: 148-218 degrees, opening to the left
-        a1, a2 = math.radians(148), math.radians(218)
+        a1, a2 = (math.radians(d) for d in sg['warc'])
         x1, y1 = billx + r * math.cos(a1), billy - r * math.sin(a1); x2, y2 = billx + r * math.cos(a2), billy - r * math.sin(a2)
         paths.append(f'<path id="a{i}" style="transform-origin:{billx:.0f}px {billy:.0f}px;opacity:0" d="M{x1:.0f},{y1:.0f} A{r:.0f},{r:.0f} 0 0 0 {x2:.0f},{y2:.0f}" '
                      f'stroke="rgba(18,184,246,{1 - i * .12:.2f})" stroke-width="22" fill="none" stroke-linecap="round"/>')
@@ -79,12 +88,12 @@ html,body{{margin:0;width:{W}px;height:{H}px;overflow:hidden}} body{{position:re
             f'filter:{TINT} saturate(1.08) contrast(1.04) drop-shadow(0 14px 16px rgba(0,0,0,.30)) drop-shadow(0 44px 72px rgba(0,0,0,.28))">'
             + corners
             + card('card', t['cardinal'], t['adult_male'], BLUE_TAG, SX + SW * .54, SY + SH / 2 - card_hpx / 2, 'l')
-            + f'<div style="position:absolute;left:0;top:0;width:{W}px;height:{H}px;-webkit-mask-image:linear-gradient(180deg,#000 {bcy + bh*.30:.0f}px,transparent {bcy + bh*.5:.0f}px)" id="chwrap">'
-              f'<img class="bird" id="chick" src="file://{PH}/na-singer-black-capped-chickadee.webp" '
+            + f'<div style="position:absolute;left:0;top:0;width:{W}px;height:{H}px;-webkit-mask-image:linear-gradient(180deg,#000 {bcy + bh*sg['fade'][0]:.0f}px,transparent {bcy + bh*sg['fade'][1]:.0f}px)" id="chwrap">'
+              f'<img class="bird" id="chick" src="file://{PH}/{sg['img']}" '
               f'style="left:{bcx - bw/2:.0f}px;top:{bcy - bh/2:.0f}px;width:{bw:.0f}px;'
-              f'filter:hue-rotate(2deg) saturate(.98) brightness(1.10) drop-shadow(0 14px 16px rgba(0,0,0,.22)) drop-shadow(0 44px 72px rgba(0,0,0,.20))"></div>'
+              f'filter:{sg['filt']} drop-shadow(0 14px 16px rgba(0,0,0,.22)) drop-shadow(0 44px 72px rgba(0,0,0,.20))"></div>'
             + arcs
-            + card('cardB', t['chickadee'], t['song'], SONG_TAG, colx, SY + SH * .74 - card_hpx / 2, 'l')
+            + card('cardB', t.get('singer', t['chickadee']), t['song'], SONG_TAG, colx, SY + SH * .74 - card_hpx / 2, 'l')
             + '<div class="L" id="flash"></div>')
     js = """
 const T=__T__, P=new URLSearchParams(location.hash.slice(1)), t=parseFloat(P.get('t')||'0');

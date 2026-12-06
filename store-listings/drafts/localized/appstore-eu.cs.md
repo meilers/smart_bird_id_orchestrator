@@ -10,7 +10,7 @@ AI translation of the approved English master (drafts/appstore-eu.md). Store, ge
 | Promotional text (from Jan 15) | Určujte ptáky Velké Británie a Evropy z fotky nebo podle hlasu, zdarma a bez reklam. Získávejte XP a úrovně a zviditelnění od našeho týmu. | 138 / 170 |
 | Keywords | ptáci,zpěv,atlas,birdwatching,pozorování,zahrada,krmítko,příroda,kvíz,červenka,sýkora | 95 / 100 bytes |
 
-## Description (2283 / 4000)
+## Description (2271 / 4000)
 
 ```text
 Určujte ptáky z fotky nebo podle hlasu. Zdarma a bez reklam.
@@ -29,7 +29,7 @@ SOUND ID
 • Před uložením porovnejte s ukázkovými nahrávkami.
 
 VŠICHNI PTÁCI ZDARMA
-• 2 467 ptáků s kompletními stránkami: fotky, zpěv a hlasy a mapy rozšíření.
+• Kompletní stránky ptáků: fotky, zpěv a hlasy a mapy rozšíření.
 • Podívejte se na ptáky kolem vás v této sezóně, od nejběžnějších.
 • Tmavý režim pro brzká rána a pozdní večery.
 

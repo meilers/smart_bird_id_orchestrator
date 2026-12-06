@@ -10,7 +10,7 @@ AI translation of the approved English master (drafts/appstore-eu.md). Store, ge
 | Promotional text (from Jan 15) | Gjenkjenn fuglene i Storbritannia og Europa på bilde eller sang, gratis og uten reklame. Tjen XP, gå opp i nivå og bli fremhevet av teamet vårt. | 144 / 170 |
 | Keywords | fuglekikking,fuglesang,fuglelyd,felthåndbok,hage,fuglebrett,artsliste,natur,dyr,quiz,rødstrupe | 96 / 100 bytes |
 
-## Description (2215 / 4000)
+## Description (2203 / 4000)
 
 ```text
 Gjenkjenn fugler på bilde eller sang. Gratis og uten reklame.
@@ -29,7 +29,7 @@ SOUND ID
 • Sammenlign med eksempelopptak før du lagrer.
 
 ALLE FUGLER, GRATIS
-• 2 467 fugler med fullstendige sider: bilder, sang og lyder, og utbredelseskart.
+• Fullstendige fuglesider: bilder, sang og lyder, og utbredelseskart.
 • Se fuglene rundt deg denne sesongen, med de vanligste først.
 • Mørk modus for tidlige morgener og sene kvelder.
 

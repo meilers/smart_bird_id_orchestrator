@@ -10,7 +10,7 @@ AI translation of the approved English master (drafts/appstore-eu.md). Store, ge
 | Promotional text (from Jan 15) | Identifique as aves do Reino Unido e da Europa por foto ou pelo canto, grátis e sem anúncios. Ganhe XP, suba de nível e ganhe destaque com a nossa equipa. | 154 / 170 |
 | Keywords | pássaros,observação,birdwatching,guia de campo,jardim,comedouro,lista,natureza,quiz,pisco | 92 / 100 bytes |
 
-## Description (2432 / 4000)
+## Description (2426 / 4000)
 
 ```text
 Identifique aves por foto ou pelo canto. Grátis e sem anúncios.
@@ -29,7 +29,7 @@ SOUND ID
 • Compare com gravações de exemplo antes de guardar.
 
 TODAS AS AVES, GRÁTIS
-• 2 467 aves com páginas completas: fotos, cantos e chamamentos, e mapas de distribuição.
+• Páginas completas das aves: fotos, cantos e chamamentos, e mapas de distribuição.
 • Veja as aves à sua volta nesta época, com as mais comuns primeiro.
 • Modo escuro para o início da manhã e o fim do dia.
 

@@ -10,7 +10,7 @@ AI translation of the approved English master (drafts/appstore-eu.md). Store, ge
 | Promotional text (from Jan 15) | Identifiez les oiseaux du Royaume-Uni et d'Europe par photo ou chant, gratuit et sans pub. Gagnez des XP, montez de niveau et soyez mis en avant par notre équipe. | 162 / 170 |
 | Keywords | observation,cri,guide,jardin,mangeoire,liste de vie,nature,faune,quiz,rouge-gorge,mésange | 90 / 100 bytes |
 
-## Description (2788 / 4000)
+## Description (2769 / 4000)
 
 ```text
 Identifiez les oiseaux par photo ou par leur chant. Gratuit, sans publicité.
@@ -29,7 +29,7 @@ IDENTIFICATION SONORE
 • Comparez avec des enregistrements d'exemple avant de sauvegarder.
 
 TOUS LES OISEAUX, GRATUITEMENT
-• 2 467 oiseaux avec des fiches complètes : photos, chants et cris, et cartes de répartition.
+• Des fiches complètes : photos, chants et cris, et cartes de répartition.
 • Voyez les oiseaux autour de vous cette saison, les plus communs en premier.
 • Le mode sombre pour les petits matins et les fins de soirée.
 

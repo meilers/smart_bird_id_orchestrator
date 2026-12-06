@@ -35,10 +35,8 @@ for f in sys.argv[1:] or sorted(glob.glob('translations/*.json')):
     if body.count('•') != mb.count('•'):
         errs.append(f'bullets {body.count("•")} vs {mb.count("•")}')
     has_count = re.search(r'2[ .,\u00a0\u202f]?467', body)
-    if t['listing'] == 'appstore-na' and has_count:   # owner 2026-12-05: far more birds than 2,467; NA says "Full bird pages"
-        errs.append('species count 2,467 must go (NA)')
-    elif t['listing'] != 'appstore-na' and not has_count:
-        errs.append('species count 2,467 missing')
+    if has_count:   # owner 2026-12-05: far more birds than 2,467; every listing says "Full bird pages" (NA 12-05, the rest 12-06)
+        errs.append('species count 2,467 must go')
     kw = t.get('keywords')
     if kw and (', ' in kw or kw.endswith(',')):
         errs.append('keywords: no space after commas')

@@ -10,7 +10,7 @@ AI translation of the approved English master (drafts/appstore-eu.md). Store, ge
 | Promotional text (from Jan 15) | Rozpoznawaj ptaki Wielkiej Brytanii i Europy ze zdjęcia lub po głosie, za darmo i bez reklam. Zdobywaj XP i poziomy, a także wyróżnienia od naszego zespołu. | 156 / 170 |
 | Keywords | birdwatching,ptasiarz,śpiew,przewodnik,ogród,karmnik,lista gatunków,przyroda,quiz,rudzik,sikora | 98 / 100 bytes |
 
-## Description (2440 / 4000)
+## Description (2428 / 4000)
 
 ```text
 Rozpoznawaj ptaki ze zdjęcia lub po głosie. Za darmo i bez reklam.
@@ -29,7 +29,7 @@ SOUND ID
 • Porównaj z przykładowymi nagraniami, zanim zapiszesz.
 
 WSZYSTKIE PTAKI ZA DARMO
-• 2 467 ptaków z pełnymi stronami: zdjęcia, śpiew i głosy oraz mapy występowania.
+• Pełne strony ptaków: zdjęcia, śpiew i głosy oraz mapy występowania.
 • Zobacz ptaki wokół siebie w tym sezonie, od najczęstszych.
 • Tryb ciemny na wczesne poranki i późne wieczory.
 

@@ -10,7 +10,7 @@ AI translation of the approved English master (drafts/appstore-eu.md). Store, ge
 | Promotional text (from Jan 15) | Herken de vogels van het Verenigd Koninkrijk en Europa aan foto of zang, gratis en zonder advertenties. Verdien XP, stijg in niveau en word uitgelicht door ons team. | 165 / 170 |
 | Keywords | vogelgeluiden,vogelzang,vogelaar,vogelen,tuinvogels,vogelgids,voederhuisje,natuur,quiz,roodborst | 96 / 100 bytes |
 
-## Description (2440 / 4000)
+## Description (2428 / 4000)
 
 ```text
 Herken vogels aan een foto of aan hun zang. Gratis en zonder advertenties.
@@ -29,7 +29,7 @@ GELUIDSHERKENNING
 • Vergelijk met voorbeeldopnamen voordat je opslaat.
 
 ELKE VOGEL, GRATIS
-• 2.467 vogels met volledige pagina's: foto's, zang en roepen, en verspreidingskaarten.
+• Volledige vogelpagina's: foto's, zang en roepen, en verspreidingskaarten.
 • Zie de vogels om je heen dit seizoen, de meest voorkomende eerst.
 • Donkere modus voor vroege ochtenden en late avonden.
 

@@ -10,7 +10,7 @@ AI translation of the approved English master (drafts/appstore-eu.md). Store, ge
 | Promotional text (from Jan 15) | Känn igen fåglarna i Storbritannien och Europa på foto eller läte, gratis och utan annonser. Tjäna XP, gå upp i nivå och bli utvald av vårt team. | 145 / 170 |
 | Keywords | fågelskådning,fågelsång,fälthandbok,trädgård,fågelbord,artlista,natur,djur,quiz,rödhake | 96 / 100 bytes |
 
-## Description (2244 / 4000)
+## Description (2232 / 4000)
 
 ```text
 Känn igen fåglar på foto eller läte. Gratis och utan annonser.
@@ -29,7 +29,7 @@ SOUND ID
 • Jämför med exempelinspelningar innan du sparar.
 
 ALLA FÅGLAR, GRATIS
-• 2 467 fåglar med kompletta sidor: foton, sång och läten samt utbredningskartor.
+• Kompletta fågelsidor: foton, sång och läten samt utbredningskartor.
 • Se fåglarna omkring dig den här säsongen, med de vanligaste först.
 • Mörkt läge för tidiga morgnar och sena kvällar.
 

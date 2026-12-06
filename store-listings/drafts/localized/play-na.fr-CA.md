@@ -7,7 +7,7 @@ AI translation of the approved English master (drafts/play-na.md). Store, genera
 | Title | Smart Bird ID: Quel oiseau? | 27 / 30 |
 | Short description | Identifiez les oiseaux par photo et par chant. Un guide gratuit, sans pub. | 74 / 80 |
 
-## Full description (2401 / 4000)
+## Full description (2382 / 4000)
 
 ```text
 Identifiez les oiseaux par photo ou par leur chant. Gratuit, sans publicité.
@@ -26,7 +26,7 @@ IDENTIFICATION SONORE
 • Comparez avec des enregistrements d'exemple avant de sauvegarder.
 
 TOUS LES OISEAUX, GRATUITEMENT
-• 2 467 oiseaux avec des fiches complètes : photos, chants et cris, et cartes de répartition.
+• Des fiches complètes : photos, chants et cris, et cartes de répartition.
 • Voyez les oiseaux autour de vous cette saison, les plus communs en premier.
 • Le mode sombre pour les petits matins et les fins de soirée.
 

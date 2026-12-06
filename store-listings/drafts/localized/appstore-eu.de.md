@@ -10,7 +10,7 @@ AI translation of the approved English master (drafts/appstore-eu.md). Store, ge
 | Promotional text (from Jan 15) | Bestimme die Vögel Großbritanniens und Europas per Foto oder Gesang, kostenlos und ohne Werbung. Sammle XP, steig im Level auf und werde von unserem Team vorgestellt. | 166 / 170 |
 | Keywords | Vogelstimmen,Vogelbestimmung,Vogelbeobachtung,Gartenvögel,Vogelruf,Quiz,Rotkehlchen,Futterhaus | 95 / 100 bytes |
 
-## Description (2549 / 4000)
+## Description (2537 / 4000)
 
 ```text
 Vögel per Foto oder Gesang bestimmen. Kostenlos und ohne Werbung.
@@ -29,7 +29,7 @@ STIMMEN-BESTIMMUNG
 • Vergleiche mit Beispielaufnahmen, bevor du speicherst.
 
 JEDER VOGEL, KOSTENLOS
-• 2.467 Vögel mit vollständigen Seiten: Fotos, Gesänge und Rufe sowie Verbreitungskarten.
+• Vollständige Vogelseiten: Fotos, Gesänge und Rufe sowie Verbreitungskarten.
 • Sieh die Vögel um dich herum in dieser Jahreszeit, die häufigsten zuerst.
 • Dunkelmodus für frühe Morgen und späte Abende.
 

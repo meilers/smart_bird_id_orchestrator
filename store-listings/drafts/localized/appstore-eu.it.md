@@ -10,7 +10,7 @@ AI translation of the approved English master (drafts/appstore-eu.md). Store, ge
 | Promotional text (from Jan 15) | Riconosci gli uccelli del Regno Unito e d'Europa da foto o canto, gratis e senza pubblicità. Guadagna XP, sali di livello e fatti notare dal nostro team. | 153 / 170 |
 | Keywords | uccello,canto,richiamo,foto,birdwatcher,guida,giardino,mangiatoia,natura,fauna,quiz,pettirosso | 94 / 100 bytes |
 
-## Description (2525 / 4000)
+## Description (2521 / 4000)
 
 ```text
 Riconosci gli uccelli da una foto o dal canto. Gratis e senza pubblicità.
@@ -29,7 +29,7 @@ IDENTIFICAZIONE SONORA
 • Confronta con le registrazioni di esempio prima di salvare.
 
 OGNI UCCELLO, GRATIS
-• 2.467 uccelli con schede complete: foto, canti e richiami, e mappe di distribuzione.
+• Schede complete degli uccelli: foto, canti e richiami, e mappe di distribuzione.
 • Scopri gli uccelli intorno a te in questa stagione, prima i più comuni.
 • Modalità scura per le prime ore del mattino e la sera tardi.
 

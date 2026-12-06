@@ -9,7 +9,7 @@ Translations follow from this master once the owner OKs it (see README).
 | Title | Smart Bird ID: Identify Birds | 29 / 30 |
 | Short description | Identify birds by photo and birdsong. A free bird guide with no ads. | 68 / 80 |
 
-## Full description (1933 / 4000)
+## Full description (1921 / 4000)
 
 ```text
 Identify birds by photo or by song. Free, with no ads.
@@ -28,7 +28,7 @@ SOUND ID
 • Compare with example recordings before you save.
 
 EVERY BIRD, FREE
-• 2,467 birds with full pages: photos, songs and calls, and range maps.
+• Full bird pages: photos, songs and calls, and range maps.
 • See the birds around you this season, with the most common first.
 • Dark mode for early mornings and late evenings.
 
@@ -72,7 +72,7 @@ Terms of Use: https://smartbirdid.com/terms
 | Suggestions from the birds where the photo was taken | Photo ID candidate list from the range pack (iOS `MultiModelCandidateBuilder.swift:65`) |
 | Sound ID runs on the phone, works without a signal | Sound ID v2 (Perch) is on-device (iOS prefetch, Android install-time); v1 fallback is on-device too |
 | Example recordings to compare | 5.9.0 What's New (approved) |
-| 2,467 birds with full pages | `smartbirdid.sqlite3`, same in every edition (both fact sheets) |
+| Full bird pages (no count: owner 2026-12-05, "way more than 2,467"; BirdCore has 10,984 species) | bird pages in both apps |
 | Birds around you this season, most common first | Nearby / Backyard ("Most common near you first", iOS b68121e91a) |
 | Dark mode | 5.9.0 (iOS), live on Android 3.16.0 |
 | Life / year / yard (garden) lists | iOS Journal; Android yard list is Smart Bird ID+ |

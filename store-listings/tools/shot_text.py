@@ -164,7 +164,7 @@ def song_pill(lang):
 SHARE8 = {'en-US': ('Share your', 'best shots.'), 'es-MX': ('Comparte tus', 'mejores fotos.'),
           'fr-CA': ('Partagez vos', 'meilleures photos.'), 'fr-FR': ('Partagez vos', 'meilleures photos.')}
 
-# Headline mock (owner 2026-12-05, not approved yet): new hooks, and shorter lines so one bigger size fits every shot
+# Headlines (owner approved 2026-12-05; replace TEXT[...][n] when render_shots.HEAD2): new hooks, and shorter lines so one bigger size fits every shot
 # (shot 1 stacks on three lines; shot 2 drops "exactly"). 4: free is the edge ("2,467 birds with full pages",
 # free); 5: a question, the garden list ("Backyard birds near you"); 7: the outcome, not the activity. No "expert" words.
 HEAD2 = {'en-US': {1: ('Species.<br>Sex. Age.', 'Instantly.'), 2: ('Know what', 'you heard.'), 4: ('Every bird.', 'All free.'), 5: ("Who's in your", 'backyard?'), 7: ('Become a', 'better birder.')},

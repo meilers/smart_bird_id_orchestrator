@@ -326,9 +326,9 @@ BG_MODE = 'color'      # owner chose colour 2026-12-03; None = old woodland phot
 LIGHT = True           # owner chose brighter shots 2 and 3, 2026-12-03
 DARK_HEAD = True       # owner chose dark headlines on the light shots, 2026-12-03
 DARK_INK, DARK_ACCENT = '#1C1C1E', '#0A72C2'   # near-black; a deeper brand blue that reads on cream
-HEAD2 = os.environ.get('SBID_HEAD2') == '1'   # mock (owner 2026-12-05): headlines 25% bigger, a navy second line on the light
-if HEAD2:                                      # backgrounds (the blue measured 2.2-3.4 contrast there; navy 4.4-5.3), three new lines
-    DARK_ACCENT = '#0B3E8A'
+HEAD2 = True   # owner 2026-12-05: headlines 25% bigger (one shared size per language), new lines for shots 1, 2, 4, 5, 7, and on
+if HEAD2:      # the light backgrounds a deeper shade of the sky blue (the old blue measured 2.2-3.4 contrast there)
+    DARK_ACCENT = '#054A80'
 BG_LIGHT = {2: ('#FFF0C4', '#F0BE62', (74, 44, 8), 1.08),
             3: ('#FFDCD0', '#F47E64', (82, 40, 18), 1.08),    # coral, echoes the icon's red-orange beak (owner 2026-12-03)
             31: ('#FFDCD0', '#F47E64', (82, 40, 18), 1.08),

@@ -79,7 +79,7 @@ Order (owner 2026-12-03, final): Photo ID, Sound ID, **life list** — today's p
 | 6 | ✱ EARN XP. / LEVEL UP. | Eastern Bluebird (§9) | Your level card: level, XP bar, a milestone | `-SBIProfileV3 YES -SBIProfileV3Demo` / `sbi_debug_profile_v3_demo` |
 | 7 | ✱ THE COMMUNITY'S / BEST SHOTS. | 3 of the edition's photos as catalog tiles | Bird catalog strip with a "Featured" pill (no "Medal": retired after 5.10.0) | `-R884Catalog photos` (iOS) / n5 equivalent. Tiles use our licensed photos, never members' |
 | 8 | LEARN AS / YOU PLAY. | singer or an extra | Academy quiz card: question, 4 answers, one marked correct | `-R812QuizShot` / `sbi_debug_quiz_seed` |
-| 9 | COLLECT / EVERY BIRD. | none (sticker art) | 6 of the app's own stickers in the "My stickers" grid | the synthetic journal's sticker page |
+| 9 | COLLECT / EVERY BIRD. | BirdMedia's stickers, fanned like a hand of cards so every head shows: Great Horned Owl in front, Wood Duck and Bald Eagle behind (owner, 2026-12-05: the iMessage pack is out of date; show non-songbirds) | Great Horned Owl / Collected | royal blue |
 | 10 | ✱ DARK MODE / FOR DAWN. | Blue Jay (shot 3's bird page) | shot 4's bird page header in dark | `-SBIDarkMode YES` |
 
 - **App Store:** all 10, iPhone and iPad.
@@ -390,13 +390,29 @@ iPhone, iPad, Duo inner and outer. Previews: `mockups/set-1-10/sheet-<lang>-<siz
 
 | # | Headline (en-US) | Visual | Card / tag | Background |
 |---|---|---|---|---|
-| 4 | EVERY BIRD, / UP CLOSE. | American Goldfinch (**photo to buy**) | American Goldfinch / Sounds · Photos · Videos (the bird page's three buttons) | sky blue, light |
-| 5 | SEE WHO'S / AROUND YOU. | American Robin (the owner's own 8K cut-out, 2026-12-05; standing on "near you" pulse rings, a blue map pin by its head) | American Robin / Backyard birds near you (`garden.title`, free list) | royal blue |
+| 4 | EVERY BIRD. / ALL FREE. | American Goldfinch (**photo to buy**) | American Goldfinch / Sounds · Photos · Videos (the bird page's three buttons) | sky blue, light |
+| 5 | WHO'S IN YOUR / BACKYARD? | American Robin (the owner's own 8K cut-out, 2026-12-05; standing on "near you" pulse rings, a blue map pin by its head) | American Robin / Backyard birds near you (`garden.title`, free list) | royal blue |
 | 6 | LEVEL UP / EVERY OUTING. | Red-winged Blackbird in flight (owner's photo) | Level 17 / 205 XP to level 18 (Android 3.17.0 demo, §18), with a level bar 59% full (295 of level 17's 500 XP), green to blue (owner, 2026-12-05) | yellow, light |
-| 7 | LEARN AS / YOU PLAY. | Cedar Waxwing (the owner's own 8K cut-out, 2026-12-05; branch ends fade out) | No name card: the app's quiz panel, "What bird is this?" (`quiz.question.title`) and four answers from the bird list (Cedar Waxwing green with a tick; Bohemian Waxwing, Tufted Titmouse, Northern Cardinal) (owner, 2026-12-05) | sky blue, light |
+| 7 | BECOME A / BETTER BIRDER. | Cedar Waxwing (the owner's own 8K cut-out, 2026-12-05; branch ends fade out) | No name card: the app's quiz panel, "What bird is this?" (`quiz.question.title`) and four answers from the bird list (Cedar Waxwing green with a tick; Bohemian Waxwing, Tufted Titmouse, Northern Cardinal) (owner, 2026-12-05) | sky blue, light |
 | 8 | SHARE YOUR / BEST SHOTS. (es "Comparte tus / mejores fotos.", fr "Partagez vos / meilleures photos.") | One bird's catalog, as the app's grid is per species: the owner's goldfinch in flight as a big hero tile with the gold "Featured" star pill, his other three photos in a row below (owner, 2026-12-05: sell getting featured, not browsing; was a 2x2 grid, before that cardinal, chickadee, jay). No "Medal" or "Added to catalog" in any shot: Medal becomes "Editors' pick" after 5.10.0 (orchestrator, 2026-12-05) | American Goldfinch / ★ Featured | coral, light |
 | 9 | COLLECT / EVERY BIRD. | sticker fan: Baltimore Oriole, Painted Bunting, House Finch (finch replaces the goldfinch, shot 4's bird) | Painted Bunting / Collected | royal blue |
-| 10 | IDENTIFY IN / ONE TAP. | the Identify widget (Sound / Photo / Describe, +) and the two iOS 18 controls (Sound ID, Photo ID); no card | — | icon black |
+| 10 | IDENTIFY IN / ONE TAP. | the Identify widget alone (Sound / Photo / Describe, +), a green ring and glow around the Sound mic; no Controls (owner, 2026-12-05: they read as stray buttons) | none | black |
+
+### Headlines, owner 2026-12-05
+
+One shared size per language, 25% bigger than before (shrunk only where a language's longest line needs it). On the
+light backgrounds (shots 2, 3, 4, 6, 7, 8) the second line is a deeper sky blue, `#054A80`; the old blue measured 2.2–3.4
+contrast there. New lines (words in `tools/shot_text.py` `HEAD2`):
+
+| # | en-US | es-MX | fr-CA / fr-FR |
+|---|---|---|---|
+| 1 | SPECIES. / SEX. AGE. / INSTANTLY. | ESPECIE. / SEXO. EDAD. / AL INSTANTE. | ESPÈCE. / SEXE. ÂGE. / EN UN INSTANT. |
+| 2 | KNOW WHAT / YOU HEARD. | SABE QUÉ / ESCUCHASTE. | SACHEZ / QUI CHANTE. |
+| 4 | EVERY BIRD. / ALL FREE. | TODAS LAS AVES. / GRATIS. | TOUS LES OISEAUX. / GRATUIT. |
+| 5 | WHO'S IN YOUR / BACKYARD? | ¿QUIÉN ESTÁ EN / TU JARDÍN? | QUI EST DANS / VOTRE COUR? (fr-FR: VOTRE JARDIN ?) |
+| 7 | BECOME A / BETTER BIRDER. | RECONOCE / MÁS AVES. | RECONNAISSEZ / PLUS D’OISEAUX. |
+| 8 | SHARE YOUR / BEST SHOTS. | COMPARTE TUS / MEJORES FOTOS. | PARTAGEZ VOS / BELLES PHOTOS. |
+
 
 - **Shot 5 is not the Nearby tab:** that tab is the community feed (members' posts). It's the free "Backyard birds near you"
   list (NA English rewrites "garden" to "backyard"; es/fr say "jardín"/"jardin").

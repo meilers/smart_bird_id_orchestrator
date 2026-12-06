@@ -64,7 +64,7 @@ CARDS = {  # shot: (name, tag, tag colour). Facts only: no buttons anywhere (own
     4: ('American Goldfinch', 'Sounds · Photos · Videos', BLUE),   # the bird page's three buttons
     5: ('American Robin', 'Backyard birds near you', BLUE),        # garden.title (NA: backyard)
     7: ('Cedar Waxwing', 'Correct!', GREEN),                       # photoQuiz.question.feedback.correct
-    8: ('From the community', 'Medal', '#B07A00'),                 # n5 catalog.section.community + catalog.level.medal
+    8: ('American Goldfinch', 'From the community', BLUE),       # the bird's name + catalog.section.community; the Featured pill is on the tile only (owner 2026-12-05)
     9: ('Painted Bunting', 'Collected', BLUE),
 }
 
@@ -176,14 +176,22 @@ def photo_pending(key, c, label):
             f'color:{ink};font-weight:700;font-size:{56*k}px">PHOTO TO BUY<br>{label}</div>')
 
 
-MEDAL_SVG = ('<svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M7 2h4l1.6 4.5L10.6 8 7 2zm10 0h-4l-1.6 4.5L13.4 8 17 2z" '
-             'fill="#C8102E"/><circle cx="12" cy="15" r="6.6" fill="#F5B800" stroke="#B07A00" stroke-width="1.2"/>'
-             '<path d="M12 11.4l1.1 2.2 2.4.35-1.75 1.7.42 2.4L12 16.9l-2.17 1.15.42-2.4-1.75-1.7 2.4-.35z" fill="#fff"/></svg>')
+STAR_PATH = 'M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.05 1.1-6.5-4.7-4.6 6.5-.95z'
+
+
+def featured_pill(k, size):
+    """The app's Featured badge (CatalogLevelBadge, CatalogLevel.swift:236-242): white star.fill + "Featured" on a gold
+    #EDB321 capsule. Featured is the only award a screenshot shows: "Medal" is retired after 5.10.0 (orchestrator, 2026-12-05)."""
+    label = shot_text.TEXT[LANG or 'en-US']['featured']
+    return (f'<div style="position:absolute;right:{20*k:.0f}px;top:{20*k:.0f}px;display:flex;align-items:center;gap:{size*.28:.0f}px;'
+            f'padding:{size*.36:.0f}px {size*.62:.0f}px;border-radius:{size*2:.0f}px;background:#EDB321;color:#fff;font-weight:700;'
+            f'font-size:{size:.0f}px;line-height:1;box-shadow:0 {4*k:.0f}px {12*k:.0f}px rgba(0,0,0,.25)">'
+            f'<svg viewBox="0 0 24 24" width="{size*1.05:.0f}" height="{size*1.05:.0f}"><path d="{STAR_PATH}" fill="#fff"/></svg>{label}</div>')
 
 
 def catalog_tiles(key, c):
-    """Shot 8. The bird page's community grid (feature/n5-bird-catalog): photo tiles, each with the gold medal icon
-    (CatalogLevel.swift:220-245). Tiles use OUR licensed photos (shots 1-3), never members'."""
+    """Shot 8. The bird page's community grid (feature/n5-bird-catalog): photo tiles, the first one with the app's
+    Featured pill (featured items come first). No medal badges (orchestrator 2026-12-05). Tiles use OUR licensed photos."""
     W, H, m, k = c['W'], c['H'], c['m'], c['k']
     top = c['ht'] + 2 * c['hs'] * 1.1 + 70 * k; bottom = H - c['cb'] - card_h(k) - 70 * k
     gap = 28 * k; aw = W - 2 * m; ah = bottom - top
@@ -192,17 +200,18 @@ def catalog_tiles(key, c):
     bw = min(bw, th / 1.05); x0 = (W - (bw + gap + sw)) / 2; y0 = top + (ah - th) / 2
     sh_ = 2 * sw + gap
     if 8 in MOCK:                               # mock: one bird's catalog (the app's grid is per species), the owner's four goldfinch photos, 2x2
-        sz = min((aw - gap) / 2, (ah - gap) / 2); sh_ = min(sz * 1.25, (ah - gap) / 2)   # portrait tiles where the frame is tall
+        top -= 30 * k; bottom += 30 * k; ah = bottom - top   # bigger grid (owner 2026-12-05)
+        sz = min((aw - gap) / 2, (ah - gap) / 2); sh_ = min(sz * 1.4, (ah - gap) / 2)   # portrait tiles (1 : 1.4, as make_tiles cuts them) where the frame is tall
         x0 = (W - 2 * sz - gap) / 2; y0 = top + (ah - 2 * sh_ - gap) / 2
-        cells = [('cat-amegfi-flight.png', 0, 0, True), ('cat-amegfi-bark.png', 1, 0, False), ('cat-amegfi-master.png', 0, 1, False), ('cat-amegfi-rear.png', 1, 1, True)]
+        cells = [('cat-amegfi-flight.png', 0, 0, True), ('cat-amegfi-bark.png', 1, 0, False), ('cat-amegfi-master.png', 0, 1, False), ('cat-amegfi-rear.png', 1, 1, False)]
+        if sh_ < sz * 1.2:                      # square-ish tiles (iPad, Duo): the square photos, so no head is cropped
+            cells = [(i.replace('.png', '-sq.png'), cx, cy, f) for i, cx, cy, f in cells]
         out = []
-        for img, cx, cy, medal in cells:
-            x, y, md = x0 + cx * (sz + gap), y0 + cy * (sh_ + gap), max(80 * k, sz * .15)
+        for img, cx, cy, feat in cells:
+            x, y = x0 + cx * (sz + gap), y0 + cy * (sh_ + gap)
             out.append(f'<div style="position:absolute;left:{x:.0f}px;top:{y:.0f}px;width:{sz:.0f}px;height:{sh_:.0f}px;border-radius:{40*k:.0f}px;'
                        f'overflow:hidden;box-shadow:0 {24*k:.0f}px {60*k:.0f}px rgba(0,0,0,.30)"><img src="../../photos/{img}" style="width:100%;height:100%;object-fit:cover">'
-                       + (f'<div style="position:absolute;right:{20*k:.0f}px;top:{20*k:.0f}px;width:{md:.0f}px;height:{md:.0f}px;border-radius:50%;'
-                          f'background:rgba(255,255,255,.92);padding:{md*.12:.0f}px;box-sizing:border-box;box-shadow:0 {4*k:.0f}px {12*k:.0f}px rgba(0,0,0,.25)">'
-                          f'{MEDAL_SVG}</div>' if medal else '') + '</div>')
+                       + (featured_pill(k, max(40 * k, sz * .065)) if feat else '') + '</div>')
         return ''.join(out)
     tiles = [('na-hero-northern-cardinal.webp', x0, y0, bw, th, (.5, .45)),
              ('na-singer-black-capped-chickadee.webp', x0 + bw + gap, y0 + (th - sh_) / 2, sw, sw, (.5, .5)),
@@ -214,9 +223,7 @@ def catalog_tiles(key, c):
                    f'overflow:hidden;box-shadow:0 {24*k:.0f}px {60*k:.0f}px rgba(0,0,0,.30);background:linear-gradient(160deg,#9DB89A,#4E6B4A)">'
                    f'<div style="position:absolute;inset:-{30*k:.0f}px;background:url(../../photos/na-bg-woodland.png) center/cover;filter:blur({14*k:.0f}px)"></div>'
                    f'<img src="../../photos/{img}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{fx*100:.0f}% {fy*100:.0f}%">'
-                   f'<div style="position:absolute;right:{18*k:.0f}px;top:{18*k:.0f}px;width:{md:.0f}px;height:{md:.0f}px;border-radius:50%;'
-                   f'background:rgba(255,255,255,.92);padding:{md*.12:.0f}px;box-sizing:border-box;box-shadow:0 {4*k:.0f}px {12*k:.0f}px rgba(0,0,0,.25)">'
-                   f'{MEDAL_SVG}</div></div>')
+                   f'</div>')
     return ''.join(out)
 
 

@@ -77,7 +77,7 @@ Order (owner 2026-12-03, final): Photo ID, Sound ID, **life list** — today's p
 | 4 | EVERY BIRD. / FREE. | extra (bird page photo) | Bird page header: photo, name, Sounds / Photos / Range map tabs | open that bird's page |
 | 5 | SEE WHO'S / AROUND YOU. | NA: Rufous Hornero (Buenos Aires); others: an extra | Nearby / Backyard list, 4 rows, most common first | Simulator location = city centre (NA Buenos Aires, EU London, AU Sydney, IN Delhi) |
 | 6 | ✱ EARN XP. / LEVEL UP. | Eastern Bluebird (§9) | Your level card: level, XP bar, a milestone | `-SBIProfileV3 YES -SBIProfileV3Demo` / `sbi_debug_profile_v3_demo` |
-| 7 | ✱ THE COMMUNITY'S / BEST SHOTS. | 3 of the edition's photos as catalog tiles | Bird catalog strip with a "Medal" chip | `-R884Catalog photos` (iOS) / n5 equivalent. Tiles use our licensed photos, never members' |
+| 7 | ✱ THE COMMUNITY'S / BEST SHOTS. | 3 of the edition's photos as catalog tiles | Bird catalog strip with a "Featured" pill (no "Medal": retired after 5.10.0) | `-R884Catalog photos` (iOS) / n5 equivalent. Tiles use our licensed photos, never members' |
 | 8 | LEARN AS / YOU PLAY. | singer or an extra | Academy quiz card: question, 4 answers, one marked correct | `-R812QuizShot` / `sbi_debug_quiz_seed` |
 | 9 | COLLECT / EVERY BIRD. | none (sticker art) | 6 of the app's own stickers in the "My stickers" grid | the synthetic journal's sticker page |
 | 10 | ✱ DARK MODE / FOR DAWN. | Blue Jay (shot 3's bird page) | shot 4's bird page header in dark | `-SBIDarkMode YES` |
@@ -394,7 +394,7 @@ iPhone, iPad, Duo inner and outer. Previews: `mockups/set-1-10/sheet-<lang>-<siz
 | 5 | SEE WHO'S / AROUND YOU. | American Robin (the owner's own 8K cut-out, 2026-12-05; standing on "near you" pulse rings, a blue map pin by its head) | American Robin / Backyard birds near you (`garden.title`, free list) | royal blue |
 | 6 | LEVEL UP / EVERY OUTING. | Red-winged Blackbird in flight (owner's photo) | Level 17 / 205 XP to level 18 (Android 3.17.0 demo, §18), with a level bar 59% full (295 of level 17's 500 XP), green to blue (owner, 2026-12-05) | yellow, light |
 | 7 | LEARN AS / YOU PLAY. | Cedar Waxwing (the owner's own 8K cut-out, 2026-12-05; branch ends fade out) | No name card: the app's quiz panel, "What bird is this?" (`quiz.question.title`) and four answers from the bird list (Cedar Waxwing green with a tick; Bohemian Waxwing, Tufted Titmouse, Northern Cardinal) (owner, 2026-12-05) | sky blue, light |
-| 8 | THE COMMUNITY'S / BEST SHOTS. | One bird's catalog, as the app's grid is per species: the owner's four goldfinch photos, 2x2, medals on two (owner, 2026-12-05; was cardinal, chickadee, jay) | From the community / Medal | coral, light |
+| 8 | THE COMMUNITY'S / BEST SHOTS. | One bird's catalog, as the app's grid is per species: the owner's four goldfinch photos, 2x2, portrait tiles (1 : 1.4) on phones and square ones on iPad and Duo; the gold "Featured" star pill on the first (owner, 2026-12-05; was cardinal, chickadee, jay). No "Medal" or "Added to catalog" in any shot: Medal becomes "Editors' pick" after 5.10.0 (orchestrator, 2026-12-05) | American Goldfinch / From the community (owner, 2026-12-05: "Featured" only once, on the tile) | coral, light |
 | 9 | COLLECT / EVERY BIRD. | sticker fan: Baltimore Oriole, Painted Bunting, House Finch (finch replaces the goldfinch, shot 4's bird) | Painted Bunting / Collected | royal blue |
 | 10 | IDENTIFY IN / ONE TAP. | the Identify widget (Sound / Photo / Describe, +) and the two iOS 18 controls (Sound ID, Photo ID); no card | — | icon black |
 
@@ -432,7 +432,7 @@ Files (local, gitignored): `raw/screens/android-3.17.0-42af56db1-2026-12-04/` (2
 | 5 Backyard | **not in the menu** (removed in 3.17.0; the menu is Stickers, widget, Share, Feedback, Settings); list title "Backyard birds" | "Backyard birds near you" | **drop shot 5 on Play** |
 | 6 Level | "Level 17", "6,045 / 6,250 XP", "205 XP to level 18"; es "Nivel 17 … 205 XP para el nivel 18"; fr "Niveau 17 … 205 XP avant le niveau 18" | was "Level 12 / 650 XP to level 13" | same |
 | 7 Quiz | "What bird is this?", 4 tiles; the right answer turns **green, no word** | "Correct!" | **no "Correct!" tag** on Play (a green tile instead) |
-| 8 Catalog | PHOTOS opens "Catalog: Photos · Videos · Sounds", form chips; **empty on dev** ("No photos of this bird yet.") for cardinal and goldfinch | "From the community" / "Medal" (strings exist on Android) | layout from iOS |
+| 8 Catalog | PHOTOS opens "Catalog: Photos · Videos · Sounds", form chips; **empty on dev** ("No photos of this bird yet.") for cardinal and goldfinch | "From the community" / "Featured" (Android has `community_featured`; no "Medal") | layout from iOS |
 | 9 Stickers | "My Stickers", "48 stickers · 40 species", "Collected" / "All" | "Collected" | same |
 | 10 Widget | "Add the Identify widget" in the menu; widget title "Identify a bird"; no Control Center | iOS widget + 2 controls | Android widget only |
 

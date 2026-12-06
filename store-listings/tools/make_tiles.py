@@ -67,12 +67,23 @@ def main(ios, dl):
     sheet.save(os.path.join(PH, 'tile-photo-amegfi.png'))
     # Videos: the rear view as a paused frame (render_shots draws the play button and the progress bar)
     cover(cut('american-goldfinch-rear-view-8k.png'), W_, H_, (205, 228, 190), (140, 178, 120), -.05).save(os.path.join(PH, 'tile-video-amegfi.png'))
-    # Shot 8: one bird's community catalog, the owner's four goldfinch photos as square tiles (owner 2026-12-05)
-    S = 1100
-    on(cut('american-goldfinch-in-flight-8k.png'), S, S, (150, 200, 236), (214, 234, 246), .98).save(os.path.join(PH, 'cat-amegfi-flight.png'))
-    on(cut('american-goldfinch-bark-perch-8k.png'), S, S, (196, 222, 170), (120, 160, 98), 1.0, 30).save(os.path.join(PH, 'cat-amegfi-bark.png'))
-    cover(cut('american-goldfinch-rear-view-8k.png'), S, S, (236, 222, 190), (205, 182, 140), .02).save(os.path.join(PH, 'cat-amegfi-rear.png'))
-    on(cut('american-goldfinch-master-8k.png'), S, S, (170, 214, 240), (108, 180, 228), 1.05, 40).save(os.path.join(PH, 'cat-amegfi-master.png'))
+    # Shot 8: one bird's community catalog, the owner's four goldfinch photos as portrait tiles, 1 : 1.4 (owner 2026-12-05:
+    # bigger grid). Perched birds stand on the tile's bottom edge; the flying and the master bird are centred.
+    S, SH = 1100, 1540
+
+    def floor(im, w, h, top, bot, z=1.0):
+        """A cutout scaled to `z` x the frame's width, centred, standing on its bottom edge (its perch runs off the bottom)."""
+        s_ = w * z / im.width; im = im.resize((round(im.width * s_), round(im.height * s_)), Image.LANCZOS)
+        bg = grad(max(w, h), top, bot).resize((w, h)); bg.paste(im, ((w - im.width) // 2, h - im.height + 6), im); return bg
+    on(cut('american-goldfinch-in-flight-8k.png'), S, SH, (150, 200, 236), (214, 234, 246), .98).save(os.path.join(PH, 'cat-amegfi-flight.png'))
+    floor(cut('american-goldfinch-bark-perch-8k.png'), S, SH, (196, 222, 170), (120, 160, 98)).save(os.path.join(PH, 'cat-amegfi-bark.png'))
+    floor(cut('american-goldfinch-rear-view-8k.png'), S, SH, (236, 222, 190), (205, 182, 140), 1.04).save(os.path.join(PH, 'cat-amegfi-rear.png'))
+    on(cut('american-goldfinch-master-8k.png'), S, SH, (170, 214, 240), (108, 180, 228), 1.3, 40).save(os.path.join(PH, 'cat-amegfi-master.png'))
+    # Square versions for frames where the tiles come out square (iPad, Duo): cropping the tall ones there cuts heads off
+    on(cut('american-goldfinch-in-flight-8k.png'), S, S, (150, 200, 236), (214, 234, 246), .98).save(os.path.join(PH, 'cat-amegfi-flight-sq.png'))
+    on(cut('american-goldfinch-bark-perch-8k.png'), S, S, (196, 222, 170), (120, 160, 98), 1.0, 30).save(os.path.join(PH, 'cat-amegfi-bark-sq.png'))
+    cover(cut('american-goldfinch-rear-view-8k.png'), S, S, (236, 222, 190), (205, 182, 140), .02).save(os.path.join(PH, 'cat-amegfi-rear-sq.png'))
+    on(cut('american-goldfinch-master-8k.png'), S, S, (170, 214, 240), (108, 180, 228), 1.05, 40).save(os.path.join(PH, 'cat-amegfi-master-sq.png'))
     # Shot 10 mock-up only (not approved): the goldfinch in flight for the home screen
     fl = cut('american-goldfinch-in-flight-8k.png'); fl.resize((2400, round(fl.height * 2400 / fl.width)), Image.LANCZOS).save(os.path.join(PH, 'fly-amegfi.png'))
     print('tiles written to', PH)

@@ -80,7 +80,8 @@ def stack(lang):
 #   2026-12-04; L18 = 6,250 XP). The old 'Level 12 / 650 XP to level 13' was impossible: past L10 each level is +500 XP.
 #   Profile v3 is behind profile_v3_enabled_ios (default OFF).
 # - 7 tag: photoQuiz.question.feedback.correct.
-# - 8: catalog.section.community + catalog.level.medal (feature/n5-bird-catalog only).
+# - 8: the bird's name + catalog.section.community; the tile pill is catalog.level.featured (CatalogLevel.swift:214). No "Medal" anywhere: it becomes
+#   "Editors' pick" after 5.10.0 (orchestrator, 2026-12-05).
 # - 9: stickers.scope.collected.
 # - 10 controls: identify.widget.control.title / appShortcut.photo.title (IdentifyWidget.swift:73,90), iOS 18.
 # - 10: identify.widget.* (SmartBirdID-Widget/Shared/IdentifyWidgetViews.swift:46-53), all editions.
@@ -92,7 +93,7 @@ MORE = {
               'waxwing': 'Cedar Waxwing', 'bunting': 'Painted Bunting', 'oriole': 'Baltimore Oriole',
               'finch': 'House Finch', 'c_sound': 'Sound ID', 'c_photo': 'Photo ID',
               'media': 'Sounds · Photos · Videos', 'garden': 'Backyard birds near you', 'level': 'Level 17',
-              'xpnext': '205 XP to level 18', 'correct': 'Correct!', 'community': 'From the community', 'medal': 'Medal',
+              'xpnext': '205 XP to level 18', 'correct': 'Correct!', 'community': 'From the community', 'featured': 'Featured',
               'collected': 'Collected', 'w_head': 'Identify a bird', 'w_sound': 'Sound', 'w_photo': 'Photo',
               'w_describe': 'Describe'},
     'es-MX': {4: ('Cada ave,', 'de cerca.'), 5: ('Descubre quién', 'anda cerca.'), 6: ('Sube de nivel', 'en cada salida.'),
@@ -102,7 +103,7 @@ MORE = {
               'waxwing': 'Chinito', 'bunting': 'Colorín Sietecolores', 'oriole': 'Calandria de Baltimore',
               'finch': 'Pinzón Mexicano', 'c_sound': 'Identificación por sonido', 'c_photo': 'Identificación por foto',
               'media': 'Sonidos · Fotos · Videos', 'garden': 'Aves de jardín cerca de ti', 'level': 'Nivel 17',
-              'xpnext': '205 XP para el nivel 18', 'correct': '¡Correcto!', 'community': 'De la comunidad', 'medal': 'Medalla',
+              'xpnext': '205 XP para el nivel 18', 'correct': '¡Correcto!', 'community': 'De la comunidad', 'featured': 'Destacado',
               'collected': 'Coleccionados', 'w_head': 'Identificar un ave', 'w_sound': 'Sonido', 'w_photo': 'Foto',
               'w_describe': 'Describir'},
     'fr-CA': {4: ('Chaque oiseau,', 'de près.'), 5: ('Voyez qui', 'vit près de vous.'), 6: ('Progressez', 'à chaque sortie.'),
@@ -113,7 +114,7 @@ MORE = {
               'finch': 'Roselin familier', 'c_sound': 'Identification sonore', 'c_photo': 'Identification photo',
               'media': 'Sons · Photos · Vidéos', 'garden': 'Oiseaux du jardin près de chez vous', 'level': 'Niveau 17',
               'xpnext': '205 XP avant le niveau 18', 'correct': 'Bonne réponse !', 'community': 'De la communauté',
-              'medal': 'Médaille', 'collected': 'Collectés', 'w_head': 'Identifier un oiseau', 'w_sound': 'Son',
+              'featured': 'En vedette', 'collected': 'Collectés', 'w_head': 'Identifier un oiseau', 'w_sound': 'Son',
               'w_photo': 'Photo', 'w_describe': 'Décrire'},
 }
 MORE['fr-FR'] = dict(MORE['fr-CA'])
@@ -139,7 +140,7 @@ def cards_all(lang):
     t = TEXT[lang]
     c = cards(lang)
     c.update({4: (t['goldfinch'], FORM_AMEGFI[lang]), 5: (t['robin'], t['garden']), 6: (t['level'], t['xpnext']),
-              7: (t['waxwing'], t['correct']), 8: (t['community'], t['medal']), 9: (t['bunting'], t['collected'])})
+              7: (t['waxwing'], t['correct']), 8: (t['goldfinch'], t['community']), 9: (t['bunting'], t['collected'])})
     return c
 
 

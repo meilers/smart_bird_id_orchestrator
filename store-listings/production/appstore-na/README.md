@@ -22,7 +22,7 @@ Blue Jay, and its card says "New species" (owner, 2026-12-05). The earlier A/B f
 
 - `upload/<language>/<device>/01-photo-id.png`, `02-sound-id.png`, `03-bird-page.png`, `04-academy-quiz.png`, `05-backyard-near-you.png`,
   `06-life-list.png`, `07-birding-journey.png`, `08-stickers.png`, `09-community-catalog.png`, `10-level.png`
-- **Languages:** `en-US`, `es-MX`, `fr-CA`, `fr-FR`.
+- **Languages (7 sets, 50 files each, checked 2026-12-06):** `en-US`, `es-MX`, `fr-CA`, `fr-FR`, `pt-BR`, `de`, `zh-Hans`.
 - `_check/`: contact sheets and previews, for checking only, **don't upload**.
 
 | Device folder | App Store Connect tab | Upload |
@@ -40,10 +40,24 @@ Blue Jay, and its card says "New species" (owner, 2026-12-05). The earlier A/B f
 
 **Straight onto the product page with 5.10.0, no Product Page Optimization test** (owner, 2026-12-05).
 
-1. In the 5.10.0 version page, for each localization (**English (U.S.), Spanish (Mexico), French (Canada), French (France)**),
-   delete the old screenshots in each tab above.
-2. Upload the files from `upload/<language>/<device>/` in number order.
-3. Submit with 5.10.0. The screenshots go live when 5.10.0 does.
+1. In the 5.10.0 version page, pick a localization in the language menu (top right), then delete the old screenshots in each
+   tab above.
+2. Upload the files from `upload/<folder>/<device>/` in number order (01 to 10). Folder for each localization:
+
+   | App Store Connect localization | Folder |
+   |---|---|
+   | English (U.S.) (primary) | `en-US` |
+   | English (Canada) | none: leave it empty, it shows English (U.S.)'s |
+   | Spanish (Mexico) | `es-MX` (Latin America sees these too) |
+   | French (Canada) | `fr-CA` |
+   | French (France) | `fr-FR` |
+   | Portuguese (Brazil) | `pt-BR` |
+   | German | `de` |
+   | Chinese (Simplified) | `zh-Hans` |
+
+3. Paste the 5.10.0 "What's New" text for the same localization (`store-listings/appstore-whats-new-5.10.0.md`).
+4. Submit with 5.10.0. The screenshots go live when 5.10.0 does.
+5. Check: every localization shows 10 shots in each tab, in order, with its own language's headline.
 
 - **`fr-FR`** is new with 5.10.0 (`console-steps.md` §1).
 

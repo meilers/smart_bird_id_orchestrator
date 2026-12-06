@@ -286,6 +286,13 @@ def identify_widget(key, c):
         tiles += (f'<div style="position:absolute;left:{pad + i*(tw+gap):.0f}px;top:{pad + 40*u:.0f}px;width:{tw:.0f}px;height:{th:.0f}px;'
                   f'border-radius:{16*u:.0f}px;background:{fill};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:{6*u:.0f}px">'
                   f'{svg(name, col, 34*u)}<div style="font:600 {13.5*u:.1f}px {font};color:#1C1C1E;white-space:nowrap">{t["w_" + name]}</div></div>')
+    # a tap on the Sound tile (owner 2026-12-05: shows the headline's "one tap"): a green ring and a soft glow around the mic, clear of its label
+    tx, ty = pad + tw / 2, pad + 40 * u + (th - 56 * u) / 2 + 17 * u     # the mic's centre (34u icon, 6u gap, label)
+    tap = ''.join(f'<div style="position:absolute;left:{tx - r:.0f}px;top:{ty - r:.0f}px;width:{2*r:.0f}px;height:{2*r:.0f}px;border-radius:50%;'
+                  f'border:{2.6*u:.1f}px solid rgba(12,169,72,{a_});box-sizing:border-box;{bg}"></div>'
+                  for r, a_, bg in ((21 * u, .70, 'background:rgba(12,169,72,.12)'),))
+    tap = (f'<div style="position:absolute;left:{tx - 44*u:.0f}px;top:{ty - 44*u:.0f}px;width:{88*u:.0f}px;height:{88*u:.0f}px;border-radius:50%;'
+           f'background:radial-gradient(circle,rgba(12,169,72,.22) 0%,rgba(12,169,72,.10) 45%,rgba(12,169,72,0) 70%)"></div>') + tap
     head = (f'<img src="file://{ICON}" style="position:absolute;left:{pad:.0f}px;top:{pad:.0f}px;width:{26*u:.0f}px;height:{26*u:.0f}px;border-radius:{6*u:.0f}px">'
             f'<div style="position:absolute;left:{pad + 34*u:.0f}px;top:{pad:.0f}px;line-height:{26*u:.0f}px;font:700 {16*u:.1f}px {font};color:#1C1C1E;white-space:nowrap">{t["w_head"]}</div>'
             f'<div style="position:absolute;right:{pad:.0f}px;top:{pad:.0f}px;width:{26*u:.0f}px;height:{26*u:.0f}px;border-radius:50%;background:#EEEEF2;'
@@ -304,7 +311,7 @@ def identify_widget(key, c):
         bird = (f'<img src="../../photos/fly-amegfi.png" style="position:absolute;left:{(W - bw_) / 2:.0f}px;top:{bt:.0f}px;width:{bw_:.0f}px;'
                 f'filter:drop-shadow(0 {30*k:.0f}px {50*k:.0f}px rgba(0,40,80,.25))">')
     return bird + (f'<div style="position:absolute;left:{x0:.0f}px;top:{y0:.0f}px;width:{ww:.0f}px;height:{wh:.0f}px;border-radius:{22*u:.0f}px;'
-            f'background:#fff;box-shadow:0 {30*k:.0f}px {90*k:.0f}px rgba(0,0,0,.55)">{head}{tiles}</div>{ctl}')
+            f'background:#fff;box-shadow:0 {30*k:.0f}px {90*k:.0f}px rgba(0,0,0,.55)">{head}{tiles}{tap}</div>{ctl}')
 
 
 CORNERS = True

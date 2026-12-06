@@ -373,8 +373,9 @@ SHOTS = {
                                'range': 'tile-range-amegfi.png'},   # owner 2026-12-05: the bird page's sections as tiles; name-only card (tools/make_tiles.py)
             bscale={'appstore-iphone-6.9': 1.58, 'appstore-ipad-13': 1.804, 'appstore-duo-inner': 1.748, 'appstore-duo-outer': 1.718, 'play-phone': 1.889, 'play-tablet': 1.845},   # bird 1.7 x frame width, or less so the whole photo fits between headline and card
             bl={'appstore-iphone-6.9': 30.99, 'appstore-ipad-13': 23.08, 'appstore-duo-inner': 24.69, 'appstore-duo-outer': 25.51, 'play-phone': 30.68, 'play-tablet': 27.36}),   # tail tip (x .353 of the image) 6% from the left edge; the hook runs off both sides
-    5: dict(line1="See who's", line2='around you.', bird='na-extra-american-robin.webp', head=(.45, .12),   # owner's photo 2026-12-05 (8K cut-out)
-            stand=.62, pin=(.55, 1.08, .16), bl={'appstore-iphone-6.9': 50, 'appstore-ipad-13': 50, 'appstore-duo-inner': 50, 'appstore-duo-outer': 50, 'play-phone': 50, 'play-tablet': 50}),
+    5: dict(line1="See who's", line2='around you.', bird='na-extra-ruby-throated-hummingbird.webp', head=(.30, .18),   # owner's photo 2026-12-06 (8K cut-out), replaces the robin
+            stand=1.14, fade=True, pin=(.45, .80, .12), ringy=.86, room=40,   # rings just under the tail fan (the wing tips run off the right)
+            bl={'appstore-iphone-6.9': 62, 'appstore-ipad-13': 62, 'appstore-duo-inner': 62, 'appstore-duo-outer': 62, 'play-phone': 62, 'play-tablet': 62}),   # bigger than the frame: the tail tips and twig run off the right
     7: dict(line1='Learn as', line2='you play.', bird='na-extra-cedar-waxwing.webp', head=(.70, .14),   # owner's photo 2026-12-05 (8K cut-out)
             stand=1.0, quiz=True, fade=True, nocard=True, free=lambda key, c: quiz_panel(key, c),
             bl={'appstore-iphone-6.9': 50, 'appstore-ipad-13': 50, 'appstore-duo-inner': 50, 'appstore-duo-outer': 50, 'play-phone': 50, 'play-tablet': 50}),
@@ -489,8 +490,20 @@ if JOURNEY10:
     BG_COLOR[10] = ('#FFF0C4', '#F0BE62')
 
 
+LANG_SHOTS = {
+    'es-MX': {
+        2: dict(bird='na-singer-northern-mockingbird.webp', stand=.80, fade=True, fadew=.24, waves=(.205, .035), warc=(150, 222),   # bill tip; arcs along the raised bill
+                head=(.35, .10), bl=58),
+        3: dict(bird='na-life-vermilion-flycatcher.webp', anchor=.47, head=(.42, .14), xpfloat=(.84, .02), fade=True,
+                bglight=('#E4F6FF', '#4FBDF2', (0, 0, 0), 1.04)),   # sky blue: a red bird on the coral would vanish
+    },
+}
+
+
 def page(n, key, c):
     sh = dict(SHOTS[n])
+    sh.update(LANG_SHOTS.get(LANG, {}).get(n, {}))
+    BGL = sh.get('bglight') or BG_LIGHT.get(n)
     if LANG:
         sh['line1'], sh['line2'] = shot_text.TEXT[LANG][n]
         if sh.get('stack'):
@@ -526,24 +539,24 @@ def page(n, key, c):
             btop = max(top_, (top_ + bot_ - bwpx * ih / iw) / 2)
         if sh.get('stand'):                      # a standing bird (shot 5 robin): as tall as fits, its toes on the card's top edge
             top_ = c['ht'] + 2 * c['hs'] * HS_SCALE.get(key, 1) * 1.1 + 60 * k; bot_ = H - c['cb'] - ch + 8 * k
-            if sh.get('pin'): bot_ -= 150 * k    # room under the toes for the "near you" rings
+            if sh.get('pin'): bot_ -= sh.get('room', 150) * k    # room under the toes for the "near you" rings
             if sh.get('quiz'): bot_ -= 40 * k    # the tail tip clears the quiz panel
-            bwpx = min(sh['stand'] * W, (bot_ - top_) * iw / ih); btop = bot_ - bwpx * ih / iw
+            bwpx = min(sh['stand'] * W, (bot_ - top_) * iw / ih) * sh.get('size', 1); btop = bot_ - bwpx * ih / iw
             if sh.get('vcenter'): btop = top_ + (bot_ - top_ - bwpx * ih / iw) / 2   # a bird in flight floats in the middle
         bl = sh.get('bl', c['bl']); bl = bl.get(key, c['bl']) if isinstance(bl, dict) else bl
         if sh.get('tiles'):                      # bird body (x .70 of the image) at TILE_BIRD_X of the frame
             bl = (TILE_BIRD_X * W - .70 * bwpx + bwpx / 2) / W * 100
         if 'anchor' in sh:                       # put the bird (not the image centre) in the middle of the frame
             bl = 50 + (0.5 - sh['anchor']) * bwpx / W * 100
-            if W * bl / 100 - bwpx / 2 > 0:      # never let the branch end inside the frame
+            if W * bl / 100 - bwpx / 2 > 0 and not sh.get('fade'):      # never let the branch end inside the frame (a faded branch may)
                 bl = bwpx / 2 / W * 100
         hx, hy = sh.get('head', (.5, .5))                                       # light centred on the bird (or its head)
         spot = (W * bl / 100 - bwpx / 2 + hx * bwpx, btop + hy * bwpx * ih / iw, bwpx * (.5 if 'head' in sh else .62))
         img_ = f'<img class="bird" style="width:{bwpx}px;top:{btop}px;left:{bl}%" src="../../photos/{img}">'
         if sh.get('fade'):   # the branch ends fade out; the mask sits on a full-frame layer so it never clips the bird's shadow into a box
-            x0_ = W * bl / 100 - bwpx / 2; x1_ = x0_ + bwpx
+            x0_ = W * bl / 100 - bwpx / 2; x1_ = x0_ + bwpx; fw = sh.get('fadew', .07)
             img_ = (f'<div style="position:absolute;left:0;top:0;width:{W}px;height:{H}px;-webkit-mask-image:linear-gradient(90deg,'
-                    f'transparent {x0_:.0f}px,#000 {x0_ + .07 * bwpx:.0f}px,#000 {x1_ - .07 * bwpx:.0f}px,transparent {x1_:.0f}px)">{img_}</div>')
+                    f'transparent {x0_:.0f}px,#000 {x0_ + fw * bwpx:.0f}px,#000 {x1_ - fw * bwpx:.0f}px,transparent {x1_:.0f}px)">{img_}</div>')
         body += img_
         if sh.get('check'):                                                     # white-stroke check in a circle
             cx_, cy_, r_ = sh['check']
@@ -560,20 +573,20 @@ def page(n, key, c):
             by = btop + sh['waves'][1] * bwpx * ih / iw
             st = round((24 if BG_MODE == 'color' else 18) * min(k, 1.15)); r0 = 82 * k   # bolder on the light gold
             paths = []
-            light_w = BG_MODE == 'color' and LIGHT and n in BG_LIGHT          # accent-blue waves on the light gold
+            light_w = BG_MODE == 'color' and LIGHT and BGL is not None          # accent-blue waves on the light gold
             wcol = lambda i: (f'rgba(18,184,246,{1 - i * .12:.2f})' if light_w else f'rgba(255,255,255,{1 - i * .06:.2f})')
             for i, r in enumerate((r0, r0 * 1.8, r0 * 2.6)):
-                a1, a2 = math.radians(148), math.radians(218)
+                a1, a2 = (math.radians(d) for d in sh.get('warc', (148, 218)))
                 x1, y1 = bx + r * math.cos(a1), by - r * math.sin(a1)
                 x2, y2 = bx + r * math.cos(a2), by - r * math.sin(a2)
-                paths.append(f'<path d="M{x1:.0f},{y1:.0f} A{r:.0f},{r:.0f} 0 0 1 {x2:.0f},{y2:.0f}" '
+                paths.append(f'<path d="M{x1:.0f},{y1:.0f} A{r:.0f},{r:.0f} 0 0 0 {x2:.0f},{y2:.0f}" '   # sweep 0: centred on the bill, bulging away (2026-12-06)
                              f'stroke="{wcol(i)}" stroke-width="{st}" fill="none" stroke-linecap="round"/>')
             body += (f'<svg style="position:absolute;inset:0;filter:drop-shadow(0 0 {10*k:.0f}px rgba(90,45,0,{0 if light_w else .45}))" '
                      f'width="{W}" height="{H}">{"".join(paths)}</svg>')
         if sh.get('pin'):                                                       # "near you": pulse rings at the toes + a map pin (owner idea 2026-12-05)
             fx, px, py = sh['pin']                                              # feet centre x, pin x/y (fractions of the bird image)
             x0 = W * bl / 100 - bwpx / 2
-            cx_ = x0 + fx * bwpx; cy_ = btop + bwpx * ih / iw - 6 * k
+            cx_ = x0 + fx * bwpx; cy_ = btop + sh.get('ringy', 1) * bwpx * ih / iw - 6 * k
             rings = ''.join(f'<ellipse cx="{cx_:.0f}" cy="{cy_:.0f}" rx="{r*k:.0f}" ry="{r*k*.26:.0f}" fill="none" '
                             f'stroke="rgba(255,255,255,{a})" stroke-width="{max(4, 7*k):.0f}"/>' for r, a in ((190, .9), (330, .55), (470, .28)))
             fill = f'<ellipse cx="{cx_:.0f}" cy="{cy_:.0f}" rx="{190*k:.0f}" ry="{190*k*.26:.0f}" fill="rgba(10,132,255,.35)"/>'
@@ -655,7 +668,7 @@ def page(n, key, c):
     if not sh.get('nocard'):
         body += f'<div class="card">{std_card(n, k, font, sh.get('notag'), key)}</div>'
     if sh.get('free'):
-        body += sh['free'](key, dict(c, light=BG_MODE == 'color' and LIGHT and n in BG_LIGHT))
+        body += sh['free'](key, dict(c, light=BG_MODE == 'color' and LIGHT and BGL is not None))
     if sh.get('panel'):
         pw = W - 2 * m
         pad = round(48 * k)
@@ -664,8 +677,8 @@ def page(n, key, c):
         cols = 5 if 'ipad' in key else 3                        # MyStickersViewController.swift:146-162
         body += (f'<div class="panel" style="width:{pw}px;padding:{pad}px">'
                  f'{sh["panel"](k, font, pw - 2 * pad, avail, cols)}</div>')
-    light = BG_MODE == 'color' and LIGHT and n in BG_LIGHT
-    band, vig, bot, bbright = (BG_LIGHT[n][2], 0, 0, BG_LIGHT[n][3]) if light else ((0, 0, 0), .38, .25, 1)
+    light = BG_MODE == 'color' and LIGHT and BGL is not None
+    band, vig, bot, bbright = (BGL[2], 0, 0, BGL[3]) if light else ((0, 0, 0), .38, .25, 1)
     ba = (.9, .8, .3) if light else (.62, .5, .18)        # light: a deeper band so the blue line stays readable
     dark = light and DARK_HEAD
     if dark:
@@ -674,7 +687,7 @@ def page(n, key, c):
     if n == 10 and 10 in MOCK:                   # mock: a home screen; the wallpaper is the owner's goldfinch in flight
         bgcss = ".bg{position:absolute;inset:0;background:linear-gradient(180deg,#60AAE2 0%,#C8E4F6 100%)}"
     elif BG_MODE == 'color' and n in BG_COLOR:
-        c0, c1 = BG_LIGHT[n][:2] if light else BG_COLOR[n]
+        c0, c1 = BGL[:2] if light else BG_COLOR[n]
         bgcss = (f".bg{{{{position:absolute;inset:0;background:radial-gradient(ellipse {W*.95:.0f}px {H*.62:.0f}px at {spot[0]:.0f}px {spot[1]:.0f}px,"
                  f"{c0} 0%,{c1} 100%)}}}}"
                  f".bg::after{{{{content:'';position:absolute;inset:{-60*k}px;background:url(../../photos/{bg}) center/cover;"

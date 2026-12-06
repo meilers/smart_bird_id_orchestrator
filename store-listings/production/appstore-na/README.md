@@ -3,10 +3,15 @@
 Store, 2026-12-03. Made with `tools/render_production.py`; words in `tools/shot_text.py`. **You upload; Store never signs in.**
 
 Shots, in upload order (owner, 2026-12-05): 01 Photo ID, 02 Sound ID, 03 Bird page ("Every bird. All free.", American Goldfinch with
-Sounds / Photos / Videos / Range map tiles), 04 Quiz (the owner's perched adult Red-tailed Hawk, red tail showing, with the app's quiz panel, lookalike hawks as answers, coral), 05 Backyard birds (American Robin on
-"near you" rings with a map pin), 06 Life list (Blue Jay, "+100 XP"), 07 Birding Journey (with the Smart Bird ID+ "Species by month" card),
+Sounds / Photos / Videos / Range map tiles), 04 Quiz (the owner's perched adult Red-tailed Hawk, red tail showing, with the app's quiz panel, lookalike hawks as answers, coral), 05 Backyard birds (Ruby-throated Hummingbird on a twig
+above "near you" rings, with a map pin; replaced the American Robin, owner 2026-12-06), 06 Life list (Blue Jay, "+100 XP"), 07 Birding Journey (with the Smart Bird ID+ "Species by month" card),
 08 Stickers (owl, duck, eagle), 09 Community ("Share your best shots", featured goldfinch), 10 Level (Red-winged Blackbird, level bar)
 (200 files). **All 10 are in**; upload them in order.
+
+**Mexican Spanish (`es-MX`) has two birds of its own** (owner, 2026-12-06: the chickadee and the Blue Jay don't live in Mexico):
+02 Sound ID shows the Northern Mockingbird ("Centzontle Norteño", pill "Canto": the app's song type, and it ships
+`normoc_song.m4a`), and 06 Life list shows the Vermilion Flycatcher ("Papamoscas Cardenalito") on sky blue. The life-list
+stack above its card reads Centzontle Norteño and Cardenal Rojo. The hummingbird in 05 is in every language.
 
 **Upload the `upload/` folder.** One set, no test (owner, 2026-12-05). Shot 3 has the app's "+100 XP" badge floating by the
 Blue Jay, and its card says "New species" (owner, 2026-12-05). The earlier A/B folders are gone.
@@ -45,7 +50,7 @@ Blue Jay, and its card says "New species" (owner, 2026-12-05). The earlier A/B f
 ## Before you start: check these
 
 - **The photos are licensed.** The cardinal, chickadee and Blue Jay must be real photos under a standard commercial licence (not
-  editorial-only, not AI). They're the only stock in these images.
+  editorial-only, not AI). They're the only stock in these images. The hummingbird, mockingbird and flycatcher are the owner's photos (2026-12-06).
 - **XP arrives with 5.10.0.** Shot 3 shows XP, so these screenshots must go live with 5.10.0 or later, never while
   5.9.0 is the live version.
 
@@ -60,8 +65,8 @@ Blue Jay, and its card says "New species" (owner, 2026-12-05). The earlier A/B f
 - **Bird names:** from the app's database (Cardenal Rojo / Cardinal rouge, Carbonero Cabecinegro / Mésange à tête noire, Chara
   Azul / Geai bleu).
 - **"Adult male":** the app's Macho adulto / Mâle adulte.
-- **Sound type (shot 2):** the app's sound-type pill, "Fee-bee song" / "Canto fee-bee" / "Chant fee-bee" (the chickadee's
-  song). The app shows no confidence word in Sound ID, so there's none on the card.
+- **Sound type (shot 2):** the app's sound-type pill, "Fee-bee song" / "Chant fee-bee" (the chickadee's
+  song); es-MX "Canto" (the mockingbird's song). The app shows no confidence word in Sound ID, so there's none on the card.
 - **Shot 3:** the app's XP chip "+100 XP" (profileV3.xpGain; 100 = ProfileV3Rules.xpNewSpecies), floating by the bird; the card's
   tag is "New species" / "Especie nueva" / "Nouvelle espèce" (profileV3.newSpeciesSingle).
   A new species earns 100 XP in the app.

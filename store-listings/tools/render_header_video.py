@@ -70,7 +70,7 @@ html,body{{margin:0;width:{W}px;height:{H}px;overflow:hidden}} body{{position:re
     for i, r in enumerate((r0, r0 * 1.8, r0 * 2.6)):                 # shot 2's arcs: 148-218 degrees, opening to the left
         a1, a2 = math.radians(148), math.radians(218)
         x1, y1 = billx + r * math.cos(a1), billy - r * math.sin(a1); x2, y2 = billx + r * math.cos(a2), billy - r * math.sin(a2)
-        paths.append(f'<path id="a{i}" style="transform-origin:{billx:.0f}px {billy:.0f}px;opacity:0" d="M{x1:.0f},{y1:.0f} A{r:.0f},{r:.0f} 0 0 1 {x2:.0f},{y2:.0f}" '
+        paths.append(f'<path id="a{i}" style="transform-origin:{billx:.0f}px {billy:.0f}px;opacity:0" d="M{x1:.0f},{y1:.0f} A{r:.0f},{r:.0f} 0 0 0 {x2:.0f},{y2:.0f}" '
                      f'stroke="rgba(18,184,246,{1 - i * .12:.2f})" stroke-width="22" fill="none" stroke-linecap="round"/>')
     arcs = f'<svg style="position:absolute;left:0;top:0" width="{W}" height="{H}">{"".join(paths)}</svg>'
     body = (f'<div class="L" id="bgA"></div><div class="L" id="bgB"></div><div class="L spot" id="spot"></div>'

@@ -16,8 +16,14 @@ Play Console.
    - **App Store:** the name and subtitle change only with a new version, so they go in with 5.10.0. The promotional text can
      change at any time: use the "until Jan 15" text now and the "from Jan 15" text on Jan 15.
    - **App Store, new localizations to add:**
-     - NA: fr-FR, pt-BR.
-     - EU: pl, cs, nb (es-MX and fr-CA exist already).
+     - NA: fr-FR, pt-BR (en-CA, es-MX, fr-CA, de and zh-Hans exist already).
+     - EU: pl, cs, nb (de, fr, es, it, nl, sv and pt exist already).
+   - **App Store names must not repeat another app's name** in the same account (App Store Connect refused NA German
+     "Vögel erkennen", the EU app's name, 2026-12-05):
+     - NA Spanish (Mexico) keeps its own current name, "Smart Bird ID: ¿Qué ave es?". "Identifica aves" is EU's Spanish name.
+     - NA German is "Smart Bird ID: Vögel bestimmen" (EU keeps "Vögel erkennen").
+     - India's name moves from "Smart Bird ID - Identify Birds" to the colon form that NA, EU and AU already share. If App Store
+       Connect refuses it as taken, keep the hyphen.
    - **Play, new listings to add:**
      - NA: es-419.
      - EU: es-ES.

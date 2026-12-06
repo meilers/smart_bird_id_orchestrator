@@ -4,7 +4,7 @@ AI translation of the approved English master (drafts/appstore-na.md). Store, ge
 
 | Field | Text | Count / limit |
 |---|---|---|
-| Name | Smart Bird ID: Identifica aves | 30 / 30 |
+| Name | Smart Bird ID: ¿Qué ave es? | 27 / 30 |
 | Subtitle | Identificador de sonido y foto | 30 / 30 |
 | Promotional text (until Jan 15) | Novedades: modo oscuro, XP y niveles, y Tu año en aves: tu año en cinco tarjetas, hasta el 15 de enero. Identifica aves por foto o canto, gratis y sin anuncios. | 160 / 170 |
 | Promotional text (from Jan 15) | Identifica aves por foto o canto, gratis y sin anuncios. Gana XP, sube de nivel y destaca con nuestro equipo. | 109 / 170 |

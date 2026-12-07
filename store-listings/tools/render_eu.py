@@ -23,10 +23,10 @@ OUT = os.path.join(R.ROOT, 'production', 'appstore-eu')
 T.TEXT['en-GB'] = dict(T.TEXT['en-US'])
 T.TEXT['en-GB'].update({'cardinal': 'European Robin', 'adult_male': 'Adult', 'chickadee': 'Eurasian Blackbird', 'song': 'Song',
                         'jay': 'Eurasian Jay', 'goldfinch': 'Eurasian Blue Tit', 'hummingbird': 'Great Spotted Woodpecker',
-                        'garden': 'Garden birds near you', 'eagle': 'Common Kingfisher', 'wooduck': 'Atlantic Puffin', 'owl': 'Western Barn Owl'})
+                        'garden': 'Garden birds near you', 'eagle': 'Atlantic Puffin', 'wooduck': 'Common Kingfisher', 'owl': 'Western Barn Owl'})
 T.HEAD2['en-GB'] = dict(T.HEAD2['en-US']); T.HEAD2['en-GB'][5] = ("Who's in your", 'garden?')
 T.SHARE8['en-GB'] = T.SHARE8['en-US']; T.JOURNEY_HEAD['en-GB'] = T.JOURNEY_HEAD['en-US']
-T.JOURNEY['en-GB'] = dict(T.JOURNEY['en-US'], owl='Common Kingfisher')
+T.JOURNEY['en-GB'] = dict(T.JOURNEY['en-US'], owl='Common Hoopoe')   # milestone bird (the Kingfisher is a sticker)
 T.QUIZ_HAWK['en-GB'] = ('What bird is this?', ['Common Buzzard', 'Long-legged Buzzard', 'Rough-legged Buzzard', 'Red Kite'])
 T.QUIZ['en-GB'] = T.QUIZ_HAWK['en-GB']; T.QUIZ_CHIP['en-GB'] = T.QUIZ_CHIP['en-US']
 T.FORM_AMEGFI['en-GB'] = 'Adult'
@@ -51,7 +51,7 @@ def trimmed(code, right=0.0):
     im.save(out + '.png'); return out
 
 
-R.STICKERS9 = [(trimmed('comkin1_adult_male', .55), 'eagle', 7, .27), (trimmed('atlpuf_adult_breeding', .40), 'wooduck', 3, .02),
+R.STICKERS9 = [(trimmed('atlpuf_adult_breeding', .55), 'eagle', 7, .27), (trimmed('comkin1_adult_male', .40), 'wooduck', 3, .02),
                (trimmed('webowl1_adult_male'), 'owl', -3, -.27)]
 R.CAT8 = ('fly-blutit.png', ('cat-blutit-peanut-sq.png', 'cat-blutit-suet-sq.png', 'cat-blutit-perched-sq.png'))
 EU_SHOTS = {

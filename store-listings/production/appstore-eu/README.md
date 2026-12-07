@@ -38,7 +38,7 @@ in.** Each step ends with a ✅ line: what you should see. If you see something 
    - ✅ The page shows 5.10.0 (772).
 3. **Add the three new languages** (language menu, top right → **Add**): **Polish**, **Czech** and **Norwegian**.
    - ✅ The menu lists 11 languages: English (U.K.), German, French, Spanish (Spain), Italian, Dutch, Swedish,
-     Portuguese (Portugal), Polish, Czech, Norwegian.
+     Portuguese (Portugal), Polish, Czech, Norwegian, plus the older Spanish (Mexico) (12 in all).
 
 ## C. Each language: words and screenshots
 
@@ -50,6 +50,7 @@ Do these steps once per language, starting with **English (U.K.)**. Pick the lan
 | German | `drafts/localized/appstore-eu.de.md` | "EU de" | `de` |
 | French | `drafts/localized/appstore-eu.fr-FR.md` | "EU fr-FR" | `fr-FR` |
 | Spanish (Spain) | `drafts/localized/appstore-eu.es-ES.md` | "EU es-ES" | `es-ES` |
+| Spanish (Mexico) (older listing, already there) | same as Spanish (Spain) | "EU es-ES" | `es-ES` |
 | Italian | `drafts/localized/appstore-eu.it.md` | "EU it" | `it` |
 | Dutch | `drafts/localized/appstore-eu.nl.md` | "EU nl" | `nl` |
 | Swedish | `drafts/localized/appstore-eu.sv.md` | "EU sv" | `sv` |
@@ -58,7 +59,8 @@ Do these steps once per language, starting with **English (U.K.)**. Pick the lan
 | Czech | `drafts/localized/appstore-eu.cs.md` | "EU cs" | `cs` |
 | Norwegian | `drafts/localized/appstore-eu.nb.md` | "EU nb" | `nb` |
 
-If another language appears in the menu (for example English (U.S.)), leave it as it is and tell Store.
+Spanish (Mexico) was already on the EU app. The owner chose to fill it with the Spanish (Spain) material (2026-12-07), so the
+menu shows 12 languages. If any other language appears, leave it as it is and tell Store.
 
 For each language:
 
@@ -94,7 +96,7 @@ For each language:
 1. **App Store Version Release:** choose **"Manually release this version"**.
    - ✅ The page shows manual release.
 2. **Phased Release for Automatic Updates:** on, as for 5.9.0 (your call).
-3. Check once more: all 11 languages have What's New, the new name and subtitle, and 10 screenshots per required tab.
+3. Check once more: all 12 languages have What's New, the new name and subtitle, and 10 screenshots per required tab.
 4. **Submit for Review** (top right). Answer export compliance as for 770 if asked.
    - ✅ The status reads **"Waiting for Review"**.
 

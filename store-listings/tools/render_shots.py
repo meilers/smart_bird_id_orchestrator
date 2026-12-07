@@ -131,6 +131,13 @@ def card_h(k):
     return (2 * 56 + 96 * 1.05 + 22 + 36 + TAG_PX) * k
 
 
+STICKERS9 = [('baleag_adult_male', 'eagle', 7, .27),        # back: its right part (head) shows
+             ('wooduc_adult_male_breeding', 'wooduck', 3, .02),
+             ('grhowl_adult_male', 'owl', -3, -.27)]      # front, whole: a hand of cards, heads all visible
+CAT8 = ('fly-amegfi.png', ('cat-amegfi-bark-sq.png', 'cat-amegfi-master-sq.png', 'cat-amegfi-rear-sq.png'))   # shot 8: hero, 3 squares
+PREFIX = 'na'        # file names of the working pages (mockups/shotN/<PREFIX>-<size>...): 'eu' for render_eu.py
+
+
 def sticker_fan(key, c):
     """Shot 9. Three big sticker cards from My Stickers, fanned. No cardinal (it's shot 1's bird)."""
     W, H, m, k = c['W'], c['H'], c['m'], c['k']
@@ -138,9 +145,7 @@ def sticker_fan(key, c):
     t = shot_text.TEXT[LANG or 'en-US']
     # BirdMedia's final stickers (owner 2026-12-05: the iMessage pack is out of date), and not only songbirds:
     # an eagle, an owl and a duck (owner: no owls, birds of prey or non-songbirds were shown)
-    picks = [(bm_sticker('baleag_adult_male'), t['eagle'], 7, .27),        # back: its right part (head) shows
-             (bm_sticker('wooduc_adult_male_breeding'), t['wooduck'], 3, .02),
-             (bm_sticker('grhowl_adult_male'), t['owl'], -3, -.27)]          # front, whole: a hand of cards, heads all visible
+    picks = [(bm_sticker(code), t[word], rot, off) for code, word, rot, off in STICKERS9]   # back to front
     top, bottom = c['ht'] + 2 * c['hs'] * 1.25 + 90 * k, H - c['cb'] - card_h(k) - 60 * k
     chh = round(min((bottom - top) * .92, W * .575 * 1.45))   # owner 2026-12-05: cards ~15% bigger (were .80 / .50)
     cw = round(chh / 1.45)
@@ -234,9 +239,9 @@ def catalog_tiles(key, c):
             shade = f'box-shadow:0 {24*k:.0f}px {60*k:.0f}px rgba(0,0,0,.30)'
             out = [f'<div style="position:absolute;left:{x0:.0f}px;top:{y0:.0f}px;width:{aw:.0f}px;height:{hh:.0f}px;border-radius:{48*k:.0f}px;'
                    f'overflow:hidden;{shade};background:linear-gradient(180deg,#96C8EC,#D6EAF6)">'
-                   f'<img src="../../photos/fly-amegfi.png" style="position:absolute;left:5%;top:8%;width:90%;height:84%;object-fit:contain">'
+                   f'<img src="../../photos/{CAT8[0]}" style="position:absolute;left:5%;top:8%;width:90%;height:84%;object-fit:contain">'
                    + featured_pill(k, max(aw * .05, 48 * k)) + '</div>']
-            for i, img in enumerate(('cat-amegfi-bark-sq.png', 'cat-amegfi-master-sq.png', 'cat-amegfi-rear-sq.png')):
+            for i, img in enumerate(CAT8[1]):
                 out.append(f'<div style="position:absolute;left:{x0 + i * (sm + gap):.0f}px;top:{y0 + hh + gap:.0f}px;width:{sm:.0f}px;height:{sm:.0f}px;'
                            f'border-radius:{36*k:.0f}px;overflow:hidden;{shade}"><img src="../../photos/{img}" style="width:100%;height:100%;object-fit:cover"></div>')
             return ''.join(out)
@@ -552,7 +557,7 @@ def page(n, key, c):
             btop = ft_ - 30 * k; bwpx = min(c['bw'], (fb_ - ft_ + 90 * k) * iw / ih)
         bl = sh.get('bl', c['bl']); bl = bl.get(key, c['bl']) if isinstance(bl, dict) else bl
         if sh.get('tiles'):                      # bird body (x .70 of the image) at TILE_BIRD_X of the frame
-            bl = (TILE_BIRD_X * W - .70 * bwpx + bwpx / 2) / W * 100
+            bl = (TILE_BIRD_X * W - sh.get('bodyx', .70) * bwpx + bwpx / 2) / W * 100
         if 'anchor' in sh:                       # put the bird (not the image centre) in the middle of the frame
             bl = 50 + (0.5 - sh['anchor']) * bwpx / W * 100
             if W * bl / 100 - bwpx / 2 > 0 and not sh.get('fade'):      # never let the branch end inside the frame (a faded branch may)
@@ -743,7 +748,7 @@ def measure(n, key):
     c = dict(SIZES[key]); saved = HS_SCALE.pop(key, None); saved_c = CARD_SCALE.pop(key, None)
     if HEAD2:
         c['hs'] = c['hs'] * 1.25
-    out = os.path.join(ROOT, 'mockups', f'shot{n}'); html = os.path.join(out, f'na-{key}-{LANG or "en"}-measure.html')
+    out = os.path.join(ROOT, 'mockups', f'shot{n}'); html = os.path.join(out, f'{PREFIX}-{key}-{LANG or "en"}-measure.html')
     open(html, 'w').write(page(n, key, c))
     dom = chrome([CHROME, '--headless=new', '--disable-gpu', '--allow-file-access-from-files', f"--window-size={c['W']},{c['H']}",
                   '--dump-dom', f'file://{html}'], lambda r: 'data-fit="' in r.stdout).stdout
@@ -760,8 +765,8 @@ def render(n, key, png=None):
     if HEAD2:
         c['hs'] = c['hs'] * 1.25
     out = os.path.join(ROOT, 'mockups', f'shot{n}'); os.makedirs(out, exist_ok=True)
-    html = os.path.join(out, f'na-{key}' + (f'-{LANG}' if LANG else '') + '.html')
-    png = png or os.path.join(out, f'na-{key}.png')
+    html = os.path.join(out, f'{PREFIX}-{key}' + (f'-{LANG}' if LANG else '') + '.html')
+    png = png or os.path.join(out, f'{PREFIX}-{key}.png')
     os.makedirs(os.path.dirname(png), exist_ok=True)
     open(html, 'w').write(page(n, key, c))
     def shot_ok(r):

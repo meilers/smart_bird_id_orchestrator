@@ -4,7 +4,7 @@
 
 Usage: python3 tools/render_header_video.py [lang ...]        (default en-US; run inside the heavy-run lock)
        python3 tools/render_header_video.py --still en-US       (one frame at t=STILL_T, for checking)
-Output: production/appstore-na/header/header-video-<lang>.mp4 (+ header-poster-<lang>.png: the frame at the loop's start)
+Output: production/appstore-na/header/header-video-<lang>.mp4 (+ header-poster-<lang>.png: the cardinal frame at 5 s, its card filled in)
 Apple (Creative assets specifications, read 2026-12-05): 3840x1646, 30 fps, 5-30 s, .mov/.m4v/.mp4, plays muted, loops; key art
 inside the safe area 1646x661 at x 1097, y 493.
 Photos: the shot 1 cardinal and shot 2 chickadee cutouts. Arcs: shot 2's (accent blue, from the bill), pulsing twice, once for
@@ -173,7 +173,7 @@ def main(args):
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', os.path.join(fr, 'f%04d.png'), '-an',
                         '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-pix_fmt', 'yuv420p', '-profile:v', 'high',
                         '-r', str(FPS), '-movflags', '+faststart', mp4], check=True)
-        Image.open(os.path.join(fr, 'f0000.png')).convert('RGB').save(os.path.join(OUT, f'header-poster-{lang}.png'), optimize=True)
+        Image.open(os.path.join(fr, 'f0150.png')).convert('RGB').save(os.path.join(OUT, f'header-poster-{lang}.png'), optimize=True)
         print(mp4, n, 'frames')
         for p in profs:
             shutil.rmtree(p, ignore_errors=True)

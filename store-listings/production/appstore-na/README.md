@@ -59,7 +59,7 @@ Blue Jay, and its card says "New species" (owner, 2026-12-05). The earlier A/B f
 4. Submit with 5.10.0. The screenshots go live when 5.10.0 does.
 5. Check: every localization shows 10 shots in each tab, in order, with its own language's headline.
 
-- **`fr-FR`** is new with 5.10.0 (`console-steps.md` §1).
+- **`fr-FR`** already exists in App Store Connect, shown as "French" (owner, 2026-12-06).
 
 ## Before you start: check these
 

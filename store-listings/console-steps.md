@@ -16,7 +16,7 @@ Play Console.
    - **App Store:** the name and subtitle change only with a new version, so they go in with 5.10.0. The promotional text can
      change at any time: use the "until Jan 15" text now and the "from Jan 15" text on Jan 15.
    - **App Store, new localizations to add:**
-     - NA: fr-FR, pt-BR (en-CA, es-MX, fr-CA, de and zh-Hans exist already).
+     - NA: none. All 8 exist already (en-US, en-CA, es-MX, fr-CA, fr-FR shown as "French", pt-BR, de, zh-Hans; seen by the owner 2026-12-06).
      - EU: pl, cs, nb (de, fr, es, it, nl, sv and pt exist already).
    - **App Store names must not repeat another app's name** in the same account (App Store Connect refused NA German
      "Vögel erkennen", the EU app's name, 2026-12-05):

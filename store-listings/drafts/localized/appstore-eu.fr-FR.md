@@ -4,11 +4,13 @@ AI translation of the approved English master (drafts/appstore-eu.md). Store, ge
 
 | Field | Text | Count / limit |
 |---|---|---|
-| Name | Smart Bird ID: Quel oiseau ? | 28 / 30 |
+| Name | Smart Bird ID: Guide d'oiseaux | 30 / 30 |
 | Subtitle | Identifiez par chant ou photo | 29 / 30 |
 | Promotional text (until Jan 15) | Nouveau : mode sombre, XP et niveaux, et Votre année en oiseaux en cinq cartes, jusqu'au 15 janvier. Identifiez les oiseaux par photo ou chant, gratuit et sans pub. | 164 / 170 |
 | Promotional text (from Jan 15) | Identifiez les oiseaux du Royaume-Uni et d'Europe par photo ou chant, gratuit et sans pub. Gagnez des XP, montez de niveau et soyez mis en avant par notre équipe. | 162 / 170 |
 | Keywords | observation,cri,guide,jardin,mangeoire,liste de vie,nature,faune,quiz,rouge-gorge,mésange | 90 / 100 bytes |
+
+App Store Connect refused "Smart Bird ID: Quel oiseau ?" (2026-12-07) as the same name as NA's "Quel oiseau?". The name is the planned fallback.
 
 ## Description (2769 / 4000)
 

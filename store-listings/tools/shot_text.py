@@ -203,6 +203,12 @@ QUIZ_HAWK = {'en-US': ('What bird is this?', ['Red-tailed Hawk', 'Red-shouldered
 
 # The quiz panel's chip (owner 2026-12-05: show it's a quiz): the app's own quiz-list labels, academy.allQuizzes.meta.photoQuiz
 # + academy.allQuizzes.meta.round.many with 10 (QuizRepository's rounds are 10 questions); es-MX shows es-419, fr-FR shows fr
+# Google Play (Android 3.17.0, 42af56db1): Android's quiz has no "Photo Quiz · round" label; its header is quiz_question_nav_title
+# ("Question %1$d"; es "Pregunta %1$d"; fr falls back to the English, which reads the same in French). Its question is
+# what_bird_is_this (es "¿Qué ave es esta?", fr "Quel est cet oiseau?"). Keys = the shot language (es-419 uses es-MX's birds).
+QUIZ_CHIP_PLAY = {'en-US': 'Question 3', 'es-MX': 'Pregunta 3', 'fr-CA': 'Question 3'}
+QUIZ_Q_PLAY = {'en-US': 'What bird is this?', 'es-MX': '¿Qué ave es esta?', 'fr-CA': 'Quel est cet oiseau?'}
+
 QUIZ_CHIP = {'en-US': 'Photo Quiz · 10-question round', 'es-MX': 'Cuestionario de fotos · Ronda de 10 preguntas',
              'fr-CA': 'Quiz photo · Partie de 10 questions', 'fr-FR': 'Quiz photo · Partie de 10 questions'}
 

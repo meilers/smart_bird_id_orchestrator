@@ -173,6 +173,9 @@ def quiz_panel(key, c):
     """Shot 7. The app's quiz: its question and four answers, the right one green with a tick (owner idea 2026-12-05)."""
     W, H, m, k = c['W'], c['H'], c['m'], c['k']
     q, ans = (shot_text.QUIZ_HAWK if HAWK7 else shot_text.QUIZ)[LANG or 'en-US']
+    chip = shot_text.QUIZ_CHIP[LANG or 'en-US']
+    if key.startswith('play'):                 # Android's own quiz words (shot_text.QUIZ_CHIP_PLAY)
+        chip = shot_text.QUIZ_CHIP_PLAY[LANG or 'en-US']; q = shot_text.QUIZ_Q_PLAY[LANG or 'en-US']
     pw = c['cw'] or (W - 2 * m); font = c['font'].replace('"', "'")
     tick = (f'<svg width="{54*k:.0f}" height="{54*k:.0f}" viewBox="0 0 24 24" style="flex:none"><circle cx="12" cy="12" r="12" fill="#fff"/>'
             f'<path d="M6.8 12.4l3.4 3.4 7-7.4" stroke="#0CA948" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
@@ -186,7 +189,7 @@ def quiz_panel(key, c):
     return (f'<div style="position:absolute;left:{m}px;width:{pw}px;bottom:{c["cb"]}px;box-sizing:border-box;background:#fff;'
             f'border-radius:{60*k:.0f}px;padding:{50*k:.0f}px;box-shadow:0 {30*k:.0f}px {80*k:.0f}px rgba(0,0,0,.35)">'
             f'<div style="display:inline-block;margin-bottom:{24*k:.0f}px;padding:{8*k:.0f}px {22*k:.0f}px;border-radius:{30*k:.0f}px;'
-            f'background:rgba(10,132,255,.12);color:#0A6FD6;font:700 {38*k:.0f}px/1.2 {font};white-space:nowrap">{shot_text.QUIZ_CHIP[LANG or "en-US"]}</div>'
+            f'background:rgba(10,132,255,.12);color:#0A6FD6;font:700 {38*k:.0f}px/1.2 {font};white-space:nowrap">{chip}</div>'
             f'<div style="font:800 {66*k:.0f}px/1.1 {font};color:#000;letter-spacing:-.015em;margin-bottom:{34*k:.0f}px">{q}</div>'
             f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:{26*k:.0f}px">{"".join(cells)}</div></div>')
 
@@ -543,6 +546,10 @@ def page(n, key, c):
             if sh.get('quiz'): bot_ -= 40 * k    # the tail tip clears the quiz panel
             bwpx = min(sh['stand'] * W, (bot_ - top_) * iw / ih) * sh.get('size', 1); btop = bot_ - bwpx * ih / iw
             if sh.get('vcenter'): btop = top_ + (bot_ - top_ - bwpx * ih / iw) / 2   # a bird in flight floats in the middle
+        if sh.get('corners') and key.startswith('play'):   # Play's shorter frames: the bird starts under the 3-line headline
+            ft_ = max(c['ft'], c['ht'] + nl * .98 * c['hs'] * HS_SCALE.get(key, 1) + 50 * k)
+            fb_ = min(c['fb'], H - c['cb'] - card_h(k) - 50 * k)
+            btop = ft_ - 30 * k; bwpx = min(c['bw'], (fb_ - ft_ + 90 * k) * iw / ih)
         bl = sh.get('bl', c['bl']); bl = bl.get(key, c['bl']) if isinstance(bl, dict) else bl
         if sh.get('tiles'):                      # bird body (x .70 of the image) at TILE_BIRD_X of the frame
             bl = (TILE_BIRD_X * W - .70 * bwpx + bwpx / 2) / W * 100

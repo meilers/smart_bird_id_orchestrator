@@ -6,7 +6,7 @@ Output: production/appstore-eu/upload/<lang>/<device>/01-photo-id.png ... 10-lev
 Birds (the owner's photos, photos/eu-*.png): 1 European Robin (adult, in flight), 2 Eurasian Blackbird (singing), 4 Eurasian
 Blue Tit (bird page; Song #1 is the app's bundled recording, the range map the app's pack), 7 Common Buzzard (quiz), 5 Great
 Spotted Woodpecker (garden), 3 Eurasian Jay (life list), 8 Blue Tit catalog (4 photos), 6 Barn Swallow (level), 9 stickers
-from BirdMedia (the EU birds that have one: Common Chaffinch, Great Tit, Mallard), 10 Birding Journey.
+from BirdMedia (Golden Eagle; Great Northern Diver and Western Barn Owl from its review pile), 10 Birding Journey.
 Names: smartbirdid.sqlite3 comNameEnUk (release/5.10.0). Forms: sbid_supplements (robin "(adult)", Blue Tit "(adult)") ->
 formchoice.base.adult "Adult". Card words: LocalizableNew.xcstrings en-GB (garden.title "Garden birds near you", etc.).
 """
@@ -23,7 +23,7 @@ OUT = os.path.join(R.ROOT, 'production', 'appstore-eu')
 T.TEXT['en-GB'] = dict(T.TEXT['en-US'])
 T.TEXT['en-GB'].update({'cardinal': 'European Robin', 'adult_male': 'Adult', 'chickadee': 'Eurasian Blackbird', 'song': 'Song',
                         'jay': 'Eurasian Jay', 'goldfinch': 'Eurasian Blue Tit', 'hummingbird': 'Great Spotted Woodpecker',
-                        'garden': 'Garden birds near you', 'eagle': 'Common Chaffinch', 'wooduck': 'Great Tit', 'owl': 'Mallard'})
+                        'garden': 'Garden birds near you', 'eagle': 'Golden Eagle', 'wooduck': 'Great Northern Diver', 'owl': 'Western Barn Owl'})
 T.HEAD2['en-GB'] = dict(T.HEAD2['en-US']); T.HEAD2['en-GB'][5] = ("Who's in your", 'garden?')
 T.SHARE8['en-GB'] = T.SHARE8['en-US']; T.JOURNEY_HEAD['en-GB'] = T.JOURNEY_HEAD['en-US']
 T.JOURNEY['en-GB'] = dict(T.JOURNEY['en-US'], owl='Common Kingfisher')
@@ -36,7 +36,19 @@ T.song_pill = lambda lang: _song('en-US' if lang == 'en-GB' else lang)
 
 # ---------- birds ----------
 R.PREFIX = 'eu'
-R.STICKERS9 = [('comcha_adult_male', 'eagle', 7, .27), ('gretit1_adult_male', 'wooduck', 3, .02), ('mallar3_adult_male_breeding', 'owl', -3, -.27)]
+REVIEW = os.path.expanduser('~/Developer/YellowCardinal/BirdMedia/birdmedia/originals/stickers-to-revise')   # BirdMedia's review pile (read only)
+# shot 9: eagle, water bird, owl as in NA (owner 2026-12-07: "there should be a Loon and Barn owl sticker"); the diver and the owl are
+# from the review pile, not yet in BirdMedia's final stickers/ folder
+def trimmed(code):
+    """The review-pile drawing with its empty margins cut (its canvas is padded more than the final stickers'), into photos/."""
+    from PIL import Image
+    out = os.path.join(R.PH, f'sticker-{code}'); im = Image.open(os.path.join(REVIEW, code + '.png')).convert('RGBA')
+    b = im.getchannel('A').point(lambda v: 255 if v > 10 else 0).getbbox(); p = round(.04 * max(b[2] - b[0], b[3] - b[1]))
+    im.crop((b[0] - p, b[1] - p, b[2] + p, b[3] + p)).save(out + '.png'); return out
+
+
+R.STICKERS9 = [('goleag_adult_male', 'eagle', 7, .27), (trimmed('comloo_adult_male_breeding'), 'wooduck', 3, .02),
+               (trimmed('webowl1_adult_male'), 'owl', -3, -.27)]
 R.CAT8 = ('fly-blutit.png', ('cat-blutit-peanut-sq.png', 'cat-blutit-suet-sq.png', 'cat-blutit-perched-sq.png'))
 EU_SHOTS = {
     1: dict(bird='eu-hero-european-robin.webp', head=(.28, .38), bscale={k: 1.22 for k in R.SIZES}, center=(.40, .50)),

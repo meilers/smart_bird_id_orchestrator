@@ -22,7 +22,7 @@ Play Console.
      "Vögel erkennen", the EU app's name, 2026-12-05):
      - NA Spanish (Mexico) keeps its own current name, "Smart Bird ID: ¿Qué ave es?". "Identifica aves" is EU's Spanish name.
      - NA German is "Smart Bird ID: Vögel bestimmen" (EU keeps "Vögel erkennen").
-     - EU French is "Smart Bird ID: Quel oiseau ?" (owner, 2026-12-06), one space from NA's "Smart Bird ID: Quel oiseau?".
+     - EU French is "Smart Bird ID: Quel oiseau ?" (owner, 2026-12-06), one space from NA's "Smart Bird ID: Quel oiseau?" (NA uses that form in both fr-CA and fr-FR, so the EU name stays free).
        If App Store Connect refuses it as taken, use "Smart Bird ID: Guide d'oiseaux" (30 characters).
      - India's name moves from "Smart Bird ID - Identify Birds" to the colon form that NA, EU and AU already share. If App Store
        Connect refuses it as taken, keep the hyphen.

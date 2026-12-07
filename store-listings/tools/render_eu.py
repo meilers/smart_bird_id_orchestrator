@@ -39,9 +39,9 @@ R.PREFIX = 'eu'
 R.STICKERS9 = [('comcha_adult_male', 'eagle', 7, .27), ('gretit1_adult_male', 'wooduck', 3, .02), ('mallar3_adult_male_breeding', 'owl', -3, -.27)]
 R.CAT8 = ('fly-blutit.png', ('cat-blutit-peanut-sq.png', 'cat-blutit-suet-sq.png', 'cat-blutit-perched-sq.png'))
 EU_SHOTS = {
-    1: dict(bird='eu-hero-european-robin.webp', head=(.28, .38), bscale={k: .86 for k in R.SIZES}, bl=53),
-    2: dict(bird='eu-singer-eurasian-blackbird.webp', bscale=None, stand=.92, fade=True, fadew=.10, waves=(.235, .045),
-            warc=(105, 175), head=(.38, .10), bl=50),
+    1: dict(bird='eu-hero-european-robin.webp', head=(.28, .38), bscale={k: 1.22 for k in R.SIZES}, bl=56),
+    2: dict(bird='eu-singer-eurasian-blackbird.webp', bscale=None, stand=1.35, fade=True, fadew=.08, waves=(.235, .045),
+            warc=(105, 175), head=(.38, .10), bl=62),
     3: dict(bird='eu-life-eurasian-jay.webp', anchor=.55, head=(.25, .15), xpfloat=(.80, .04), fade=True,
             bscale={k: 1.25 for k in R.SIZES}),
     4: dict(bird='eu-extra-eurasian-blue-tit.webp', head=(.45, .15), bodyx=.50, fade=True, fadew=.12, bscale=None, bl=None,
@@ -50,7 +50,7 @@ EU_SHOTS = {
     5: dict(bird='eu-extra-great-spotted-woodpecker.webp', head=(.85, .52), stand=1.0, fade=False, pin=(.55, .90, .10),
             ringy=1.0, room=170, bl=48),
     6: dict(bird='eu-extra-barn-swallow.webp', head=(.78, .38), bscale=None, stand=.95, vcenter=True, bl=50),
-    7: dict(bird='eu-extra-common-buzzard.webp', head=(.77, .58), fade=False, stand=.98, vcenter=False),
+    7: dict(bird='eu-extra-common-buzzard.webp', head=(.77, .58), fade=False, stand=1.18, vcenter=False, bl=46),
 }
 
 

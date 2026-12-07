@@ -1,12 +1,13 @@
 # App Store "What's New": Smart Bird ID (NA) 5.10.0 (771)
 
-Store, 2026-12-06. **Written by AI (Claude); approved by the owner as written, 2026-12-06 (all 8 languages), except the XP line, changed on 2026-12-07 (below).** Paste each block into the 5.10.0 version page's
+Store, 2026-12-06. **Written by AI (Claude); approved by the owner as written, 2026-12-06 (all 8 languages); the Editors' pick XP line approved 2026-12-07; the iPad line added 2026-12-07 at the owner's request.** Paste each block into the 5.10.0 version page's
 "What's New in This Version" box, one per localization. Limit 4,000 characters (all are far under).
 
-**2026-12-07: the XP line names Editors' pick (orchestrator: Medal is "Editors' pick", with the feather, in 5.10.0). Not yet
-approved by the owner.** The line is the app's own sentence (`whatsNew.v1.3.body` on `fix/editors-pick-5.10.0`, 8127f96c01):
-"50 XP for each Editors' pick or Exceptional identification your post receives". **Only true once `fix/editors-pick-5.10.0` is
-merged into `release/5.10.0`** (not merged on origin on 2026-12-07; `release/5.10.0` is e495bbec8f and still says "Medal"). Before:
+**2026-12-07: the XP line names Editors' pick (orchestrator: Medal is "Editors' pick", with the feather, in 5.10.0). Approved by
+the owner 2026-12-07.** The line is the app's own sentence (`whatsNew.v1.3.body` on `fix/editors-pick-5.10.0`, 8127f96c01):
+"50 XP for each Editors' pick or Exceptional identification your post receives". **Needs `fix/editors-pick-5.10.0` merged into
+`release/5.10.0`**: orchestrator, 2026-12-07: both rename branches are being merged today (not yet on origin when this was written;
+`release/5.10.0` was e495bbec8f). Before:
 "50 XP each time an editor picks your post."
 
 **Sources: what's on iOS `origin/release/5.10.0` (a11854f9f5)**
@@ -178,11 +179,10 @@ merged into `release/5.10.0`** (not merged on origin on 2026-12-07; `release/5.1
 
 # EU, AU and IN (5.10.0)
 
-Store, 2026-12-07, for the orchestrator. **Written by AI (Claude); not yet approved by the owner.** Same eleven lines as NA,
+Store, 2026-12-07, for the orchestrator. **Written by AI (Claude); approved by the owner 2026-12-07** (plus the iPad line). Same lines as NA,
 with each language's own app words (`whatsNew.v2.*`, `v1.2`, `v1.3`, `consent.us.pro.title`, `catalog.level.medal` on
 `fix/editors-pick-5.10.0`). The English app text is the same in en, en-GB, en-AU and en-IN, so the English blocks match NA.
-- **The XP line is only true once `fix/editors-pick-5.10.0` is merged into `release/5.10.0`** (as for NA). Otherwise the app
-  still says "Medal".
+- **The XP line needs `fix/editors-pick-5.10.0` merged into `release/5.10.0`** (as for NA; being merged 2026-12-07).
 - **Lines 1, 2 and 5 need Profile v3 on in that edition** (`profile_v3_enabled_*`). The owner said Profile v3 is live;
   check it is on for EU, AU and IN too.
 - EU localizations: en-GB (primary), de, fr-FR, es-ES, it, nl, sv, pt-PT, plus pl, cs, nb (to add). AU: en-AU. IN: en-GB.

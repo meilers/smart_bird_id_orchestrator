@@ -19,12 +19,12 @@ way as the release notes, which give NA fr-CA 494).
   2. "Bug fixes and improvements" is removed.
 - **EU and AU:** only the new line; nothing else changes.
 
-**2026-12-07: Editors' pick line added (orchestrator: Medal is "Editors' pick" in 3.17.0). Not yet approved by the owner.**
+**2026-12-07: Editors' pick line added (orchestrator: Medal is "Editors' pick" in 3.17.0). Approved by the owner 2026-12-07.**
 - New line in every block, after the bird-name line: en "50 XP per Editors' pick.", fr "50 XP par Choix de la rédaction.",
   es "50 XP por Selección de los editores." Words: Android `community_award_editors_pick` (feature/editors-pick-badge,
   b3060e5e7); 50 = `ProfileV3Rules.XP_MEDAL` on release/3.17.0 (a03a0eeba).
-- **Only true once `feature/editors-pick-badge` is merged into `release/3.17.0`** (not merged on origin on 2026-12-07).
-  If it isn't merged, drop the line.
+- **Needs `feature/editors-pick-badge` merged into `release/3.17.0`**: orchestrator, 2026-12-07: being merged today (not yet
+  on origin when this was written).
 - To fit 500: the two Smart Bird ID+ lines are one line; es "cuenta y guarda todo de una vez", "con meta opcional",
   "sin enviar"; fr "« En attente d’envoi » avant l’envoi".
 - Now: NA en 483, fr-CA 486, fr-FR 487, es-ES 500, es-419 500; EU and AU en 462, fr-CA 479, fr-FR 477, es 489.

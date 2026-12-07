@@ -137,6 +137,30 @@ for _l, _v in _W.items():
 # into the line below (cs "Celoživotní seznam") or pushing the Smart Bird ID+ pill onto two lines (pl "Gatunki według miesięcy").
 T.JOURNEY['cs']['life'] = '<span style="white-space:nowrap;font-size:12.5px">' + T.JOURNEY['cs']['life'] + '</span>'
 T.JOURNEY['pl']['bymonth'] = '<span style="white-space:nowrap;font-size:17px">' + T.JOURNEY['pl']['bymonth'] + '</span>'
+# Shorter headlines (owner 2026-12-07: "Yes, go ahead"): one headline size per language follows its widest line, and these
+# lines held de, fr-FR, pl and nl at 71-73% of full size (en-GB 96%). Old line -> new line, wherever it appears.
+_SHORT = {
+    'de': {('Art.<br>Geschlecht. Alter.', 'Sofort.'): ('Art. Alter.<br>Geschlecht.', 'Sofort.'),
+           ('Steig auf', 'mit jedem Ausflug.'): ('Jeder Ausflug', 'zählt.'),
+           ('Sieh, wie weit', 'du gekommen bist.'): ('Sieh deine', 'Fortschritte.'),
+           ('Wer ist in', 'deinem Garten?'): ('Wer ist', 'im Garten?')},
+    'fr-FR': {('Partagez vos', 'meilleures photos.'): ('Partagez', 'vos photos.'),
+              ('Voyez le chemin', 'parcouru.'): ('Suivez', 'vos progrès.')},
+    'pl': {('Pokaż swoje', 'najlepsze zdjęcia.'): ('Pochwal się', 'zdjęciami.'),
+           ('Awansuj', 'z każdą wyprawą.'): ('Zdobywaj XP', 'na wyprawach.'),
+           ('Kto jest w', 'twoim ogrodzie?'): ('Kto jest', 'w ogrodzie?')},
+    'nl': {('Soort.<br>Geslacht. Leeftijd.', 'Direct.'): ('Soort.<br>Geslacht.', 'Leeftijd. Direct.'),
+           ('Stijg een niveau', 'bij elk uitje.'): ('Elk uitje', 'telt.'),
+           ('Zie hoe ver', 'je bent gekomen.'): ('Zie je', 'vooruitgang.')},
+}
+for _l, _m in _SHORT.items():
+    _hit = set()
+    for _tab in (T.TEXT[_l], T.HEAD2[_l]):
+        for _n, _v in list(_tab.items()):
+            if _v in _m: _tab[_n] = _m[_v]; _hit.add(_v)
+    for _tab in (T.SHARE8, T.JOURNEY_HEAD):
+        if _tab[_l] in _m: _hit.add(_tab[_l]); _tab[_l] = _m[_tab[_l]]
+    assert _hit == set(_m), (_l, set(_m) - _hit)
 T.tiles = lambda lang: (list(zip(('sounds', 'photos', 'videos', 'range'), _TILES_EU[lang])) if lang in _TILES_EU
                         else _tiles('en-US' if lang == 'en-GB' else lang))
 T.song_pill = lambda lang: _SONG_EU.get(lang) or _song('en-US' if lang == 'en-GB' else lang)

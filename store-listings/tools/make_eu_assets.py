@@ -53,9 +53,9 @@ def main(ios):
     wav = os.path.join(tmp, 'song.wav')
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', song, '-ac', '1', '-ar', '22050', wav], check=True)
     A = 1000 / 720
-    T0 = float(os.environ.get('EU_SONG_T0', '1.12')); T1 = float(os.environ.get('EU_SONG_T1', '1.72'))
-    spectro_tile.draw(wav, os.path.join(PH, 'tile-sound-blutit.png'), 1000, t0=T0, t1=T1, fmin=3500, fmax=8500, aspect=A,
-                      color=(0x06, 0x4F, 0xC4), bold=7, rng=26, gamma=.6)
+    T0 = float(os.environ.get('EU_SONG_T0', '1.30')); T1 = float(os.environ.get('EU_SONG_T1', '1.95'))
+    spectro_tile.draw(wav, os.path.join(PH, 'tile-sound-blutit.png'), 1000, t0=T0, t1=T1, fmin=3300, fmax=6600, aspect=A,
+                      color=(0x06, 0x4F, 0xC4), bold=13, rng=14, gamma=.6)   # four clear notes (owner review 2026-12-07)
     range_tile.draw(pack, world, 'blutit', 6, os.path.join(PH, 'tile-range-blutit.png'), 1200, aspect=A, margin=1.04)
     fl, pe, pn, su = (cut(n) for n in ('eu-flight-eurasian-blue-tit', 'eu-perched-eurasian-blue-tit',
                                        'eu-feeder-peanut-eurasian-blue-tit', 'eu-feeder-suet-eurasian-blue-tit'))

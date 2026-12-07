@@ -549,6 +549,7 @@ def page(n, key, c):
             top_ = c['ht'] + 2 * c['hs'] * HS_SCALE.get(key, 1) * 1.1 + 60 * k; bot_ = H - c['cb'] - ch + 8 * k
             if sh.get('pin'): bot_ -= sh.get('room', 150) * k    # room under the toes for the "near you" rings
             if sh.get('quiz'): bot_ -= 40 * k    # the tail tip clears the quiz panel
+            bot_ += sh.get('sink', 0) * k        # the bottom (a post) tucks behind the card or panel
             bwpx = min(sh['stand'] * W, (bot_ - top_) * iw / ih) * sh.get('size', 1); btop = bot_ - bwpx * ih / iw
             if sh.get('vcenter'): btop = top_ + (bot_ - top_ - bwpx * ih / iw) / 2   # a bird in flight floats in the middle
         if sh.get('corners') and key.startswith('play'):   # Play's shorter frames: the bird starts under the 3-line headline
@@ -562,6 +563,9 @@ def page(n, key, c):
             px_, py_ = sh['center']
             btop = (ft_ + fb_) / 2 - py_ * bwpx * ih / iw
             bl = (W / 2 - px_ * bwpx + bwpx / 2) / W * 100
+        if sh.get('tiles') and sh.get('tilesvc'):   # centre the bird between the headline and the card
+            top_ = c['ht'] + 2 * c['hs'] * HS_SCALE.get(key, 1) * 1.1 + 40 * k; bot_ = H - c['cb'] - ch - 30 * k
+            btop = top_ + max(0, (bot_ - top_ - bwpx * ih / iw) / 2)
         if sh.get('tiles'):                      # bird body (x .70 of the image) at TILE_BIRD_X of the frame
             bl = (TILE_BIRD_X * W - sh.get('bodyx', .70) * bwpx + bwpx / 2) / W * 100
         if 'anchor' in sh:                       # put the bird (not the image centre) in the middle of the frame

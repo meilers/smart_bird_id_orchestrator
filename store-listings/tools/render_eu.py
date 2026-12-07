@@ -27,7 +27,7 @@ T.TEXT['en-GB'].update({'cardinal': 'European Robin', 'adult_male': 'Adult', 'ch
 T.HEAD2['en-GB'] = dict(T.HEAD2['en-US']); T.HEAD2['en-GB'][5] = ("Who's in your", 'garden?')
 T.SHARE8['en-GB'] = T.SHARE8['en-US']; T.JOURNEY_HEAD['en-GB'] = T.JOURNEY_HEAD['en-US']
 T.JOURNEY['en-GB'] = dict(T.JOURNEY['en-US'], owl='Common Kingfisher')
-T.QUIZ_HAWK['en-GB'] = ('What bird is this?', ['Common Buzzard', 'European Honey-buzzard', 'Rough-legged Buzzard', 'Red Kite'])
+T.QUIZ_HAWK['en-GB'] = ('What bird is this?', ['Common Buzzard', 'Long-legged Buzzard', 'Rough-legged Buzzard', 'Red Kite'])
 T.QUIZ['en-GB'] = T.QUIZ_HAWK['en-GB']; T.QUIZ_CHIP['en-GB'] = T.QUIZ_CHIP['en-US']
 T.FORM_AMEGFI['en-GB'] = 'Adult'
 _tiles, _song = T.tiles, T.song_pill
@@ -44,18 +44,18 @@ EU_SHOTS = {
             warc=(105, 175), head=(.38, .10), bl=62),
     3: dict(bird='eu-life-eurasian-jay.webp', anchor=.55, head=(.25, .15), xpfloat=(.80, .04), fade=True,
             bscale={k: 1.25 for k in R.SIZES}),
-    4: dict(bird='eu-extra-eurasian-blue-tit.webp', head=(.45, .15), bodyx=.50, fade=True, fadew=.12, bscale=None, bl=None,
+    4: dict(bird='eu-extra-eurasian-blue-tit.webp', head=(.45, .15), bodyx=.50, fade=True, fadew=.12, tilesvc=True, bscale=None, bl=None,
             tiles={'sounds': 'tile-sound-blutit.png', 'photos': 'tile-photo-blutit.png', 'videos': 'tile-video-blutit.png',
                    'range': 'tile-range-blutit.png'}),
     5: dict(bird='eu-extra-great-spotted-woodpecker.webp', head=(.85, .52), stand=.90, vcenter=True, fade=False, pin=(.55, .90, .10),
-            ringy=1.16, room=300, bl=50),   # in flight: centred above the rings
-    6: dict(bird='eu-extra-barn-swallow.webp', head=(.78, .38), bscale=None, stand=.95, vcenter=True, bl=50),
-    7: dict(bird='eu-extra-common-buzzard.webp', head=(.77, .58), fade=False, stand=1.18, vcenter=False, bl=46),
+            ringy=1.05, room=230, bl=50),   # in flight: centred above the rings
+    6: dict(bird='eu-extra-barn-swallow.webp', head=(.78, .38), bscale=None, stand=.86, vcenter=True, bl=46),
+    7: dict(bird='eu-extra-common-buzzard.webp', head=(.77, .58), fade=False, stand=1.18, vcenter=False, bl=46, sink=70),
 }
 
 
 def setup():
-    R.TILE_BIRD_W = .64          # shot 4: the Blue Tit is upright (the goldfinch was wide), so a narrower bird beside the tiles
+    R.TILE_BIRD_W = .72          # shot 4: the Blue Tit is upright (the goldfinch was wide), so a narrower bird beside the tiles
     for n, o in EU_SHOTS.items():
         sh = dict(R.SHOTS[n]); sh.update(o)
         for k in [k for k, v in o.items() if v is None]:

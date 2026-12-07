@@ -556,6 +556,12 @@ def page(n, key, c):
             fb_ = min(c['fb'], H - c['cb'] - card_h(k) - 50 * k)
             btop = ft_ - 30 * k; bwpx = min(c['bw'], (fb_ - ft_ + 90 * k) * iw / ih)
         bl = sh.get('bl', c['bl']); bl = bl.get(key, c['bl']) if isinstance(bl, dict) else bl
+        if sh.get('center') and sh.get('corners'):   # put this point of the image (fractions) at the middle of the corner frame
+            ft_ = max(c['ft'], c['ht'] + nl * .98 * c['hs'] * HS_SCALE.get(key, 1) + 50 * k)
+            fb_ = min(c['fb'], H - c['cb'] - card_h(k) - 50 * k)
+            px_, py_ = sh['center']
+            btop = (ft_ + fb_) / 2 - py_ * bwpx * ih / iw
+            bl = (W / 2 - px_ * bwpx + bwpx / 2) / W * 100
         if sh.get('tiles'):                      # bird body (x .70 of the image) at TILE_BIRD_X of the frame
             bl = (TILE_BIRD_X * W - sh.get('bodyx', .70) * bwpx + bwpx / 2) / W * 100
         if 'anchor' in sh:                       # put the bird (not the image centre) in the middle of the frame

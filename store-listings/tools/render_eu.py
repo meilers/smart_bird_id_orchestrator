@@ -39,7 +39,7 @@ R.PREFIX = 'eu'
 R.STICKERS9 = [('comcha_adult_male', 'eagle', 7, .27), ('gretit1_adult_male', 'wooduck', 3, .02), ('mallar3_adult_male_breeding', 'owl', -3, -.27)]
 R.CAT8 = ('fly-blutit.png', ('cat-blutit-peanut-sq.png', 'cat-blutit-suet-sq.png', 'cat-blutit-perched-sq.png'))
 EU_SHOTS = {
-    1: dict(bird='eu-hero-european-robin.webp', head=(.28, .38), bscale={k: 1.22 for k in R.SIZES}, bl=56),
+    1: dict(bird='eu-hero-european-robin.webp', head=(.28, .38), bscale={k: 1.22 for k in R.SIZES}, center=(.40, .50)),
     2: dict(bird='eu-singer-eurasian-blackbird.webp', bscale=None, stand=1.35, fade=True, fadew=.08, waves=(.235, .045),
             warc=(105, 175), head=(.38, .10), bl=62),
     3: dict(bird='eu-life-eurasian-jay.webp', anchor=.55, head=(.25, .15), xpfloat=(.80, .04), fade=True,

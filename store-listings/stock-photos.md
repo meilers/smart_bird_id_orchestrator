@@ -44,8 +44,8 @@ when those sets are scheduled.
 ## EU set, 2026-12-07
 
 The EU App Store set was built from photos the owner supplied one at a time (`photos/eu-*.png`, gitignored).
-- **Stock (owner, 2026-12-07):** the European Robin (shot 1, `eu-hero-european-robin`) and the Eurasian Blackbird (shot 2,
-  `eu-singer-eurasian-blackbird`). The rules above apply: a standard commercial licence, not "Editorial use only".
+- **The owner's own photos, not stock (owner, 2026-12-07: "no they're mine"; he first answered "Stock"):** the European Robin
+  (shot 1, `eu-hero-european-robin`) and the Eurasian Blackbird (shot 2, `eu-singer-eurasian-blackbird`). Nothing to buy.
 - The other EU photos (Blue Tit ×4, Common Buzzard, Great Spotted Woodpecker ×2, Eurasian Jay, Barn Swallow): source not yet
   recorded.
 

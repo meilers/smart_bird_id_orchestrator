@@ -41,6 +41,14 @@ folder stays out of git, because the licence covers our use, not redistribution.
 **Not needed for Dec 8–9:** #5–16 (EU, AU, IN). Their App Store sets aren't built yet, so their old screenshots stay; buy these
 when those sets are scheduled.
 
+## EU set, 2026-12-07
+
+The EU App Store set was built from photos the owner supplied one at a time (`photos/eu-*.png`, gitignored).
+- **Stock (owner, 2026-12-07):** the European Robin (shot 1, `eu-hero-european-robin`) and the Eurasian Blackbird (shot 2,
+  `eu-singer-eurasian-blackbird`). The rules above apply: a standard commercial licence, not "Editorial use only".
+- The other EU photos (Blue Tit ×4, Common Buzzard, Great Spotted Woodpecker ×2, Eurasian Jay, Barn Swallow): source not yet
+  recorded.
+
 ## The list
 
 **Minimum: 2 per edition, 8 in all.** The "extra" photos make shots 3–7 richer. Without them, those shots reuse the hero and

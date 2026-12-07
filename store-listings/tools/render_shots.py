@@ -470,7 +470,7 @@ def journey_panel(key, c):
             f'border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.30),0 0 0 .5px rgba(0,0,0,.06)">'
             f'<div style="display:flex;justify-content:space-between;align-items:center;height:25px">'
             f'<div style="font:400 20px/25px {serif};color:{lab}">{j["bymonth"]}</div>'
-            f'<div style="font:700 12px/22px {font};color:#fff;background:#0CA948;border-radius:11px;padding:0 9px">Smart Bird ID+</div></div>'
+            f'<div style="font:700 12px/22px {font};color:#fff;background:#0CA948;border-radius:11px;padding:0 9px;white-space:nowrap;flex:none">Smart Bird ID+</div></div>'
             f'<div style="display:flex;gap:3px;margin-top:12px">{pairs}</div>'
             f'<div style="margin-top:8px;font:400 13px/18px {font};color:{sec}">{legend}</div></div>')
     plus_h = 16 + 25 + 12 + 127 + 8 + 18 + 16
@@ -550,7 +550,8 @@ def page(n, key, c):
             if sh.get('pin'): bot_ -= sh.get('room', 150) * k    # room under the toes for the "near you" rings
             if sh.get('quiz'): bot_ -= 40 * k    # the tail tip clears the quiz panel
             bot_ += sh.get('sink', 0) * k        # the bottom (a post) tucks behind the card or panel
-            bwpx = min(sh['stand'] * W, (bot_ - top_) * iw / ih) * sh.get('size', 1); btop = bot_ - bwpx * ih / iw
+            sz = sh.get('size', 1); sz = sz.get(key, 1) if isinstance(sz, dict) else sz   # per device (EU shot 2 on iPad)
+            bwpx = min(sh['stand'] * W, (bot_ - top_) * iw / ih) * sz; btop = bot_ - bwpx * ih / iw
             if sh.get('vcenter'): btop = top_ + (bot_ - top_ - bwpx * ih / iw) / 2   # a bird in flight floats in the middle
         if sh.get('corners') and key.startswith('play'):   # Play's shorter frames: the bird starts under the 3-line headline
             ft_ = max(c['ft'], c['ht'] + nl * .98 * c['hs'] * HS_SCALE.get(key, 1) + 50 * k)

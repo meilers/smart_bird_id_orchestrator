@@ -47,8 +47,8 @@ EU_SHOTS = {
     4: dict(bird='eu-extra-eurasian-blue-tit.webp', head=(.45, .15), bodyx=.50, fade=True, fadew=.12, bscale=None, bl=None,
             tiles={'sounds': 'tile-sound-blutit.png', 'photos': 'tile-photo-blutit.png', 'videos': 'tile-video-blutit.png',
                    'range': 'tile-range-blutit.png'}),
-    5: dict(bird='eu-extra-great-spotted-woodpecker.webp', head=(.85, .52), stand=1.0, fade=False, pin=(.55, .90, .10),
-            ringy=1.0, room=170, bl=48),
+    5: dict(bird='eu-extra-great-spotted-woodpecker.webp', head=(.85, .52), stand=.90, vcenter=True, fade=False, pin=(.55, .90, .10),
+            ringy=1.16, room=300, bl=50),   # in flight: centred above the rings
     6: dict(bird='eu-extra-barn-swallow.webp', head=(.78, .38), bscale=None, stand=.95, vcenter=True, bl=50),
     7: dict(bird='eu-extra-common-buzzard.webp', head=(.77, .58), fade=False, stand=1.18, vcenter=False, bl=46),
 }

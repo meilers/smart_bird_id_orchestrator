@@ -19,148 +19,158 @@ way as the release notes, which give NA fr-CA 494).
   2. "Bug fixes and improvements" is removed.
 - **EU and AU:** only the new line; nothing else changes.
 
-**Characters** (before → after): NA en-US 473 → 474; NA en-GB 473 → 474; NA en-AU 473 → 474; NA fr-CA 494 → 491; NA fr-FR 493 → 492; NA es-ES 483 → 494; NA es-419 483 → 494; EU and AU en-US 389 → 453; EU and AU en-GB 389 → 453; EU and AU en-AU 389 → 453; EU and AU fr-CA 413 → 484; EU and AU fr-FR 411 → 482; EU and AU es-ES 406 → 483; EU and AU es-419 406 → 483.
+**2026-12-07: Editors' pick line added (orchestrator: Medal is "Editors' pick" in 3.17.0). Not yet approved by the owner.**
+- New line in every block, after the bird-name line: en "50 XP per Editors' pick.", fr "50 XP par Choix de la rédaction.",
+  es "50 XP por Selección de los editores." Words: Android `community_award_editors_pick` (feature/editors-pick-badge,
+  b3060e5e7); 50 = `ProfileV3Rules.XP_MEDAL` on release/3.17.0 (a03a0eeba).
+- **Only true once `feature/editors-pick-badge` is merged into `release/3.17.0`** (not merged on origin on 2026-12-07).
+  If it isn't merged, drop the line.
+- To fit 500: the two Smart Bird ID+ lines are one line; es "cuenta y guarda todo de una vez", "con meta opcional",
+  "sin enviar"; fr "« En attente d’envoi » avant l’envoi".
+- Now: NA en 483, fr-CA 486, fr-FR 487, es-ES 500, es-419 500; EU and AU en 462, fr-CA 479, fr-FR 477, es 489.
+
+**Characters, 2026-12-04** (before → after): NA en-US 473 → 474; NA en-GB 473 → 474; NA en-AU 473 → 474; NA fr-CA 494 → 491; NA fr-FR 493 → 492; NA es-ES 483 → 494; NA es-419 483 → 494; EU and AU en-US 389 → 453; EU and AU en-GB 389 → 453; EU and AU en-AU 389 → 453; EU and AU fr-CA 413 → 484; EU and AU fr-FR 411 → 482; EU and AU es-ES 406 → 483; EU and AU es-419 406 → 483.
 
 ## NA
 
-<en-US> <!-- 474 characters -->
+<en-US> <!-- 483 characters -->
 • Your 2027 year list on your Profile, with an optional goal.
 • From Jan 1: celebrate and share your first bird of 2027.
 • Feeder count: tap + in your Journal, count your feeder birds, save them all at once.
 • Tap a bird's name on a post to see the form that was seen.
-• Smart Bird ID+: unsent sightings say "Waiting to send".
-• Smart Bird ID+: "Back up your Journal" asks before uploading.
+• 50 XP per Editors' pick.
+• Smart Bird ID+: unsent sightings say "Waiting to send"; "Back up your Journal" asks before uploading.
 • Travelling? Lists, Sound ID and Bird of the day follow you outside North America.
 </en-US>
 
-<en-GB> <!-- 474 characters -->
+<en-GB> <!-- 483 characters -->
 • Your 2027 year list on your Profile, with an optional goal.
 • From 1 Jan: celebrate and share your first bird of 2027.
 • Feeder count: tap + in your Journal, count your feeder birds, save them all at once.
 • Tap a bird's name on a post to see the form that was seen.
-• Smart Bird ID+: unsent sightings say "Waiting to send".
-• Smart Bird ID+: "Back up your Journal" asks before uploading.
+• 50 XP per Editors' pick.
+• Smart Bird ID+: unsent sightings say "Waiting to send"; "Back up your Journal" asks before uploading.
 • Travelling? Lists, Sound ID and Bird of the day follow you outside North America.
 </en-GB>
 
-<en-AU> <!-- 474 characters -->
+<en-AU> <!-- 483 characters -->
 • Your 2027 year list on your Profile, with an optional goal.
 • From 1 Jan: celebrate and share your first bird of 2027.
 • Feeder count: tap + in your Journal, count your feeder birds, save them all at once.
 • Tap a bird's name on a post to see the form that was seen.
-• Smart Bird ID+: unsent sightings say "Waiting to send".
-• Smart Bird ID+: "Back up your Journal" asks before uploading.
+• 50 XP per Editors' pick.
+• Smart Bird ID+: unsent sightings say "Waiting to send"; "Back up your Journal" asks before uploading.
 • Travelling? Lists, Sound ID and Bird of the day follow you outside North America.
 </en-AU>
 
-<fr-CA> <!-- 491 characters -->
+<fr-CA> <!-- 486 characters -->
 • Liste de l’année 2027 au Profil, avec un objectif.
 • Dès le 1er janv. : partagez votre premier oiseau de 2027.
 • Comptage à la mangeoire : + dans le Journal, comptez et enregistrez d’un coup.
 • Le nom d’un oiseau dans une publication ouvre la forme observée.
-• Smart Bird ID+ : une observation non envoyée indique « En attente d’envoi ».
-• Smart Bird ID+ : « Sauvegardez votre Journal » demande votre accord.
+• 50 XP par Choix de la rédaction.
+• Smart Bird ID+ : « En attente d’envoi » avant l’envoi ; « Sauvegardez votre Journal » demande votre accord.
 • En voyage? Listes, Sound ID et Oiseau du jour suivent hors d’Amérique du Nord.
 </fr-CA>
 
-<fr-FR> <!-- 492 characters -->
+<fr-FR> <!-- 487 characters -->
 • Liste de l’année 2027 au Profil, avec un objectif.
 • Dès le 1er janv. : partagez votre premier oiseau de 2027.
 • Comptage à la mangeoire : + dans le Journal, comptez et enregistrez d’un coup.
 • Le nom d’un oiseau dans une publication ouvre la forme observée.
-• Smart Bird ID+ : une observation non envoyée indique « En attente d’envoi ».
-• Smart Bird ID+ : « Sauvegardez votre Journal » demande votre accord.
+• 50 XP par Choix de la rédaction.
+• Smart Bird ID+ : « En attente d’envoi » avant l’envoi ; « Sauvegardez votre Journal » demande votre accord.
 • En voyage ? Listes, Sound ID et Oiseau du jour suivent hors d’Amérique du Nord.
 </fr-FR>
 
-<es-ES> <!-- 494 characters -->
-• Tu lista del año 2027 en tu Perfil, con una meta opcional.
+<es-ES> <!-- 500 characters -->
+• Tu lista del año 2027 en tu Perfil, con meta opcional.
 • Desde el 1 de enero: comparte tu primera ave de 2027.
-• Conteo en el comedero: toca + en tu Diario, cuenta y guarda todas las aves de una vez.
+• Conteo en el comedero: toca + en tu Diario, cuenta y guarda todo de una vez.
 • El nombre de un ave en una publicación abre la forma observada.
-• Smart Bird ID+: «Pendiente de envío» en avistamientos no enviados.
-• Smart Bird ID+: «Haz una copia de seguridad de tu Diario» pide tu permiso.
+• 50 XP por Selección de los editores.
+• Smart Bird ID+: «Pendiente de envío» en avistamientos sin enviar; «Haz una copia de seguridad de tu Diario» pide tu permiso.
 • ¿De viaje? Listas, Sound ID y Ave del día te siguen fuera de Norteamérica.
 </es-ES>
 
-<es-419> <!-- 494 characters -->
-• Tu lista del año 2027 en tu Perfil, con una meta opcional.
+<es-419> <!-- 500 characters -->
+• Tu lista del año 2027 en tu Perfil, con meta opcional.
 • Desde el 1 de enero: comparte tu primera ave de 2027.
-• Conteo en el comedero: toca + en tu Diario, cuenta y guarda todas las aves de una vez.
+• Conteo en el comedero: toca + en tu Diario, cuenta y guarda todo de una vez.
 • El nombre de un ave en una publicación abre la forma observada.
-• Smart Bird ID+: "Pendiente de envío" en avistamientos no enviados.
-• Smart Bird ID+: "Haz una copia de seguridad de tu Diario" pide tu permiso.
+• 50 XP por Selección de los editores.
+• Smart Bird ID+: "Pendiente de envío" en avistamientos sin enviar; "Haz una copia de seguridad de tu Diario" pide tu permiso.
 • ¿De viaje? Listas, Sound ID y Ave del día te siguen fuera de Norteamérica.
 </es-419>
 
 ## EU and AU
 
-<en-US> <!-- 453 characters -->
+<en-US> <!-- 462 characters -->
 • Your 2027 year list on your Profile: this year's species, your first bird, an optional goal.
 • From Jan 1: celebrate and share your first bird of 2027.
 • Feeder count: tap + in your Journal, count your feeder birds, save them all at once.
 • Tap a bird's name on a post to see the form that was seen.
-• Smart Bird ID+: unsent sightings say "Waiting to send".
-• Smart Bird ID+: "Back up your Journal" asks before uploading.
+• 50 XP per Editors' pick.
+• Smart Bird ID+: unsent sightings say "Waiting to send"; "Back up your Journal" asks before uploading.
 • Bug fixes and improvements.
 </en-US>
 
-<en-GB> <!-- 453 characters -->
+<en-GB> <!-- 462 characters -->
 • Your 2027 year list on your Profile: this year's species, your first bird, an optional goal.
 • From 1 Jan: celebrate and share your first bird of 2027.
 • Feeder count: tap + in your Journal, count your feeder birds, save them all at once.
 • Tap a bird's name on a post to see the form that was seen.
-• Smart Bird ID+: unsent sightings say "Waiting to send".
-• Smart Bird ID+: "Back up your Journal" asks before uploading.
+• 50 XP per Editors' pick.
+• Smart Bird ID+: unsent sightings say "Waiting to send"; "Back up your Journal" asks before uploading.
 • Bug fixes and improvements.
 </en-GB>
 
-<en-AU> <!-- 453 characters -->
+<en-AU> <!-- 462 characters -->
 • Your 2027 year list on your Profile: this year's species, your first bird, an optional goal.
 • From 1 Jan: celebrate and share your first bird of 2027.
 • Feeder count: tap + in your Journal, count your feeder birds, save them all at once.
 • Tap a bird's name on a post to see the form that was seen.
-• Smart Bird ID+: unsent sightings say "Waiting to send".
-• Smart Bird ID+: "Back up your Journal" asks before uploading.
+• 50 XP per Editors' pick.
+• Smart Bird ID+: unsent sightings say "Waiting to send"; "Back up your Journal" asks before uploading.
 • Bug fixes and improvements.
 </en-AU>
 
-<fr-CA> <!-- 484 characters -->
+<fr-CA> <!-- 479 characters -->
 • Liste de l’année 2027 au Profil : espèces de l’année, premier oiseau, un objectif.
 • Dès le 1er janv. : partagez votre premier oiseau de 2027.
 • Comptage à la mangeoire : + dans le Journal, comptez et enregistrez d’un coup.
 • Le nom d’un oiseau dans une publication ouvre la forme observée.
-• Smart Bird ID+ : une observation non envoyée indique « En attente d’envoi ».
-• Smart Bird ID+ : « Sauvegardez votre Journal » demande votre accord.
+• 50 XP par Choix de la rédaction.
+• Smart Bird ID+ : « En attente d’envoi » avant l’envoi ; « Sauvegardez votre Journal » demande votre accord.
 • Corrections de bogues et améliorations.
 </fr-CA>
 
-<fr-FR> <!-- 482 characters -->
+<fr-FR> <!-- 477 characters -->
 • Liste de l’année 2027 au Profil : espèces de l’année, premier oiseau, un objectif.
 • Dès le 1er janv. : partagez votre premier oiseau de 2027.
 • Comptage à la mangeoire : + dans le Journal, comptez et enregistrez d’un coup.
 • Le nom d’un oiseau dans une publication ouvre la forme observée.
-• Smart Bird ID+ : une observation non envoyée indique « En attente d’envoi ».
-• Smart Bird ID+ : « Sauvegardez votre Journal » demande votre accord.
+• 50 XP par Choix de la rédaction.
+• Smart Bird ID+ : « En attente d’envoi » avant l’envoi ; « Sauvegardez votre Journal » demande votre accord.
 • Corrections de bugs et améliorations.
 </fr-FR>
 
-<es-ES> <!-- 483 characters -->
-• Tu lista del año 2027 en tu Perfil: especies del año, tu primera ave y una meta opcional.
+<es-ES> <!-- 489 characters -->
+• Tu lista del año 2027 en tu Perfil: especies del año, tu primera ave y meta opcional.
 • Desde el 1 de enero: comparte tu primera ave de 2027.
-• Conteo en el comedero: toca + en tu Diario, cuenta y guarda todas las aves de una vez.
+• Conteo en el comedero: toca + en tu Diario, cuenta y guarda todo de una vez.
 • El nombre de un ave en una publicación abre la forma observada.
-• Smart Bird ID+: «Pendiente de envío» en avistamientos no enviados.
-• Smart Bird ID+: «Haz una copia de seguridad de tu Diario» pide tu permiso.
+• 50 XP por Selección de los editores.
+• Smart Bird ID+: «Pendiente de envío» en avistamientos sin enviar; «Haz una copia de seguridad de tu Diario» pide tu permiso.
 • Corrección de errores y mejoras.
 </es-ES>
 
-<es-419> <!-- 483 characters -->
-• Tu lista del año 2027 en tu Perfil: especies del año, tu primera ave y una meta opcional.
+<es-419> <!-- 489 characters -->
+• Tu lista del año 2027 en tu Perfil: especies del año, tu primera ave y meta opcional.
 • Desde el 1 de enero: comparte tu primera ave de 2027.
-• Conteo en el comedero: toca + en tu Diario, cuenta y guarda todas las aves de una vez.
+• Conteo en el comedero: toca + en tu Diario, cuenta y guarda todo de una vez.
 • El nombre de un ave en una publicación abre la forma observada.
-• Smart Bird ID+: "Pendiente de envío" en avistamientos no enviados.
-• Smart Bird ID+: "Haz una copia de seguridad de tu Diario" pide tu permiso.
+• 50 XP por Selección de los editores.
+• Smart Bird ID+: "Pendiente de envío" en avistamientos sin enviar; "Haz una copia de seguridad de tu Diario" pide tu permiso.
 • Corrección de errores y mejoras.
 </es-419>

@@ -17,6 +17,8 @@ merged into `release/5.10.0`** (not merged on origin on 2026-12-07; `release/5.1
 - Search with typos: merge `b6eaf336fb` (+ `831491a2e1`).
 - "Back up your Journal": the Smart Bird ID+ sheet (`consent.us.pro.title`), naming each edition's place (`b07bf71d51`).
 - No location inside uploaded photos, videos and sounds: `4d10ff5e1a`.
+- iPad in landscape: N4 `e20a98234a` (on `release/5.10.0`): `UIRequiresFullScreen` removed, all four iPad orientations in NA, EU,
+  AU and IN; phones stay portrait. Line added 2026-12-07 (owner: "yes"); written by AI, no app string to copy.
 - Feature words are the app's own translations (`whatsNew.v1.2`, `v1.3`, `v2.*`, `consent.us.pro.title`, `tab.profile.title`).
 
 **Left out on purpose**
@@ -24,7 +26,7 @@ merged into `release/5.10.0`** (not merged on origin on 2026-12-07; `release/5.1
   line doesn't fit iOS).
 - Smart Bird ID+ invitation after a level-up (N3): off by Remote Config until the owner turns it on.
 - iPhone Duo (N6): readiness work only, so no Duo line. (`UIRequiresFullScreen` is off since N4 `e20a98234a`, which also
-  turned the iPad to all four orientations in every edition; no iPad line either unless the owner wants one.)
+  turned the iPad to all four orientations in every edition; the iPad line was added on 2026-12-07, owner: "yes".)
 - Featured launch and backyard milestones: on `feature/featured-launch`, not on the release branch.
 - New countries: the listing, not the app.
 
@@ -43,9 +45,10 @@ merged into `release/5.10.0`** (not merged on origin on 2026-12-07; `release/5.1
 • Search finds your bird even with a typo.
 • Smart Bird ID+: “Back up your Journal” asks before anything is uploaded.
 • Photos, videos and sounds you upload no longer carry your location inside the file.
+• On iPad, Smart Bird ID now works in landscape as well as portrait.
 • Bug fixes and improvements.
 ```
-838 characters
+907 characters
 
 ## en-CA  (same as en-US)
 
@@ -60,9 +63,10 @@ merged into `release/5.10.0`** (not merged on origin on 2026-12-07; `release/5.1
 • Search finds your bird even with a typo.
 • Smart Bird ID+: “Back up your Journal” asks before anything is uploaded.
 • Photos, videos and sounds you upload no longer carry your location inside the file.
+• On iPad, Smart Bird ID now works in landscape as well as portrait.
 • Bug fixes and improvements.
 ```
-838 characters
+907 characters
 
 ## es-MX
 
@@ -77,9 +81,10 @@ merged into `release/5.10.0`** (not merged on origin on 2026-12-07; `release/5.1
 • La búsqueda encuentra tu ave aunque escribas con un error.
 • Smart Bird ID+: “Respalda tu Diario” te pregunta antes de subir nada.
 • Las fotos, videos y sonidos que subes ya no llevan tu ubicación dentro del archivo.
+• En iPad, Smart Bird ID ahora funciona en horizontal y en vertical.
 • Corrección de errores y mejoras.
 ```
-939 characters
+1008 characters
 
 ## fr-CA
 
@@ -94,9 +99,10 @@ merged into `release/5.10.0`** (not merged on origin on 2026-12-07; `release/5.1
 • La recherche trouve votre oiseau même avec une faute de frappe.
 • Smart Bird ID+ : « Sauvegardez votre Journal » vous demande votre accord avant tout envoi.
 • Les photos, vidéos et sons que vous envoyez ne contiennent plus votre position dans le fichier.
+• Sur iPad, Smart Bird ID s’utilise désormais en mode paysage comme en mode portrait.
 • Corrections de bogues et améliorations.
 ```
-1075 characters
+1161 characters
 
 ## fr-FR
 
@@ -111,9 +117,10 @@ merged into `release/5.10.0`** (not merged on origin on 2026-12-07; `release/5.1
 • La recherche trouve votre oiseau même avec une faute de frappe.
 • Smart Bird ID+ : « Sauvegardez votre Journal » vous demande votre accord avant tout envoi.
 • Les photos, vidéos et sons que vous envoyez ne contiennent plus votre position dans le fichier.
+• Sur iPad, Smart Bird ID s’utilise désormais en mode paysage comme en mode portrait.
 • Corrections de bugs et améliorations.
 ```
-1073 characters
+1159 characters
 
 ## pt-BR
 
@@ -128,9 +135,10 @@ merged into `release/5.10.0`** (not merged on origin on 2026-12-07; `release/5.1
 • A busca encontra sua ave mesmo com um erro de digitação.
 • Smart Bird ID+: “Faça backup do seu Diário” pede sua permissão antes de enviar qualquer coisa.
 • Fotos, vídeos e sons que você envia não levam mais sua localização dentro do arquivo.
+• No iPad, o Smart Bird ID agora funciona na horizontal e na vertical.
 • Correções de erros e melhorias.
 ```
-961 characters
+1032 characters
 
 ## de
 
@@ -145,9 +153,10 @@ merged into `release/5.10.0`** (not merged on origin on 2026-12-07; `release/5.1
 • Die Suche findet deinen Vogel auch mit Tippfehler.
 • Smart Bird ID+: „Sichere dein Journal“ fragt, bevor etwas hochgeladen wird.
 • Fotos, Videos und Töne, die du hochlädst, enthalten deinen Standort nicht mehr in der Datei.
+• Auf dem iPad funktioniert Smart Bird ID jetzt im Quer- und im Hochformat.
 • Fehlerbehebungen und Verbesserungen.
 ```
-980 characters
+1056 characters
 
 ## zh-Hans
 
@@ -162,9 +171,10 @@ merged into `release/5.10.0`** (not merged on origin on 2026-12-07; `release/5.1
 • 即使有错别字，搜索也能找到你要的鸟。
 • Smart Bird ID+：“备份你的日志”会在上传任何内容前先征求你的同意。
 • 你上传的照片、视频和声音文件中不再包含你的位置信息。
+• 在 iPad 上，Smart Bird ID 现已支持横屏和竖屏使用。
 • 错误修复和改进。
 ```
-360 characters
+398 characters
 
 # EU, AU and IN (5.10.0)
 
@@ -191,9 +201,10 @@ with each language's own app words (`whatsNew.v2.*`, `v1.2`, `v1.3`, `consent.us
 • Search finds your bird even with a typo.
 • Smart Bird ID+: “Back up your Journal” asks before anything is uploaded.
 • Photos, videos and sounds you upload no longer carry your location inside the file.
+• On iPad, Smart Bird ID now works in landscape as well as portrait.
 • Bug fixes and improvements.
 ```
-838 characters
+907 characters
 
 ## EU de  (same as NA de)
 
@@ -208,9 +219,10 @@ with each language's own app words (`whatsNew.v2.*`, `v1.2`, `v1.3`, `consent.us
 • Die Suche findet deinen Vogel auch mit Tippfehler.
 • Smart Bird ID+: „Sichere dein Journal“ fragt, bevor etwas hochgeladen wird.
 • Fotos, Videos und Töne, die du hochlädst, enthalten deinen Standort nicht mehr in der Datei.
+• Auf dem iPad funktioniert Smart Bird ID jetzt im Quer- und im Hochformat.
 • Fehlerbehebungen und Verbesserungen.
 ```
-980 characters
+1056 characters
 
 ## EU fr-FR  (same as NA fr-FR)
 
@@ -225,9 +237,10 @@ with each language's own app words (`whatsNew.v2.*`, `v1.2`, `v1.3`, `consent.us
 • La recherche trouve votre oiseau même avec une faute de frappe.
 • Smart Bird ID+ : « Sauvegardez votre Journal » vous demande votre accord avant tout envoi.
 • Les photos, vidéos et sons que vous envoyez ne contiennent plus votre position dans le fichier.
+• Sur iPad, Smart Bird ID s’utilise désormais en mode paysage comme en mode portrait.
 • Corrections de bugs et améliorations.
 ```
-1073 characters
+1159 characters
 
 ## EU es-ES
 
@@ -242,9 +255,10 @@ with each language's own app words (`whatsNew.v2.*`, `v1.2`, `v1.3`, `consent.us
 • La búsqueda encuentra tu ave aunque escribas con un error.
 • Smart Bird ID+: «Haz una copia de seguridad de tu Diario» te pregunta antes de subir nada.
 • Las fotos, vídeos y sonidos que subes ya no llevan tu ubicación dentro del archivo.
+• En iPad, Smart Bird ID ahora funciona en horizontal y en vertical.
 • Corrección de errores y mejoras.
 ```
-960 characters
+1029 characters
 
 ## EU it
 
@@ -259,9 +273,10 @@ with each language's own app words (`whatsNew.v2.*`, `v1.2`, `v1.3`, `consent.us
 • La ricerca trova il tuo uccello anche con un errore di battitura.
 • Smart Bird ID+: «Fai il backup del tuo Diario» ti chiede conferma prima di caricare qualsiasi cosa.
 • Foto, video e suoni che carichi non contengono più la tua posizione nel file.
+• Su iPad, Smart Bird ID ora funziona sia in orizzontale sia in verticale.
 • Correzioni di bug e miglioramenti.
 ```
-978 characters
+1053 characters
 
 ## EU nl
 
@@ -276,9 +291,10 @@ with each language's own app words (`whatsNew.v2.*`, `v1.2`, `v1.3`, `consent.us
 • Zoeken vindt je vogel, zelfs met een typfout.
 • Smart Bird ID+: 'Maak een back-up van je Dagboek' vraagt het eerst, voordat er iets wordt geüpload.
 • Foto's, video's en geluiden die je uploadt, bevatten je locatie niet meer in het bestand.
+• Op de iPad werkt Smart Bird ID nu zowel liggend als staand.
 • Bugfixes en verbeteringen.
 ```
-969 characters
+1031 characters
 
 ## EU sv
 
@@ -293,9 +309,10 @@ with each language's own app words (`whatsNew.v2.*`, `v1.2`, `v1.3`, `consent.us
 • Sökningen hittar din fågel även med ett stavfel.
 • Smart Bird ID+: ”Säkerhetskopiera din Journal” frågar innan något laddas upp.
 • Foton, videor och ljud som du laddar upp innehåller inte längre din plats i filen.
+• På iPad fungerar Smart Bird ID nu både liggande och stående.
 • Buggfixar och förbättringar.
 ```
-867 characters
+930 characters
 
 ## EU pt-PT
 
@@ -310,9 +327,10 @@ with each language's own app words (`whatsNew.v2.*`, `v1.2`, `v1.3`, `consent.us
 • A pesquisa encontra a sua ave mesmo com um erro de escrita.
 • Smart Bird ID+: «Faça uma cópia de segurança do seu Diário» pergunta antes de enviar o que quer que seja.
 • As fotografias, vídeos e sons que envia já não levam a sua localização dentro do ficheiro.
+• No iPad, o Smart Bird ID funciona agora na horizontal e na vertical.
 • Correções de erros e melhorias.
 ```
-986 characters
+1057 characters
 
 ## EU pl
 
@@ -327,9 +345,10 @@ with each language's own app words (`whatsNew.v2.*`, `v1.2`, `v1.3`, `consent.us
 • Wyszukiwanie znajdzie Twojego ptaka nawet z literówką.
 • Smart Bird ID+: „Zrób kopię zapasową Dziennika” pyta, zanim cokolwiek zostanie przesłane.
 • Zdjęcia, filmy i dźwięki, które przesyłasz, nie zawierają już Twojej lokalizacji w pliku.
+• Na iPadzie Smart Bird ID działa teraz w orientacji poziomej i pionowej.
 • Poprawki błędów i ulepszenia.
 ```
-921 characters
+995 characters
 
 ## EU cs
 
@@ -344,9 +363,10 @@ with each language's own app words (`whatsNew.v2.*`, `v1.2`, `v1.3`, `consent.us
 • Vyhledávání najde vašeho ptáka i s překlepem.
 • Smart Bird ID+: „Zálohujte si svůj Deník“ se zeptá, než se cokoli nahraje.
 • Fotky, videa a zvuky, které nahráváte, už v souboru neobsahují vaši polohu.
+• Na iPadu teď Smart Bird ID funguje na šířku i na výšku.
 • Opravy chyb a vylepšení.
 ```
-871 characters
+929 characters
 
 ## EU nb
 
@@ -361,9 +381,10 @@ with each language's own app words (`whatsNew.v2.*`, `v1.2`, `v1.3`, `consent.us
 • Søket finner fuglen din selv med en skrivefeil.
 • Smart Bird ID+: «Sikkerhetskopier Journal» spør før noe lastes opp.
 • Bilder, videoer og lyder du laster opp, har ikke lenger posisjonen din i filen.
+• På iPad fungerer Smart Bird ID nå både liggende og stående.
 • Feilrettinger og forbedringer.
 ```
-865 characters
+927 characters
 
 ## AU en-AU
 
@@ -378,9 +399,10 @@ with each language's own app words (`whatsNew.v2.*`, `v1.2`, `v1.3`, `consent.us
 • Search finds your bird even with a typo.
 • Smart Bird ID+: “Back up your Journal” asks before anything is uploaded.
 • Photos, videos and sounds you upload no longer carry your location inside the file.
+• On iPad, Smart Bird ID now works in landscape as well as portrait.
 • Bug fixes and improvements.
 ```
-838 characters
+907 characters
 
 ## IN en-GB
 
@@ -395,6 +417,7 @@ with each language's own app words (`whatsNew.v2.*`, `v1.2`, `v1.3`, `consent.us
 • Search finds your bird even with a typo.
 • Smart Bird ID+: “Back up your Journal” asks before anything is uploaded.
 • Photos, videos and sounds you upload no longer carry your location inside the file.
+• On iPad, Smart Bird ID now works in landscape as well as portrait.
 • Bug fixes and improvements.
 ```
-838 characters
+907 characters

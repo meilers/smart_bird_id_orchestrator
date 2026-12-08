@@ -1657,3 +1657,5 @@ Next: day 1 (owner): 24 h createToken, 24 h error check, query-activity; then di
 - 2026-12-08 23:10 BirdMedia: stickers v18+v19 on CDN (171 objects, all verified; manifest stickers-v19.json, record a39b9cb75). Rive 15 birds: 30 compressed copies (.riv.br/.riv.gz) on CDN, verified (record 981ea0c65). 11 of 15 have newer models not yet uploaded (incl. bundled blujay, eurbla); needs owner go.
 - 2026-12-08 23:20 Owner yes: Sounds order BirdCore per-form → legacy set (All forms) → Help card; Similar birds per species with How to tell. Bird page spec written: bird-page-redesign-spec-2026-12-08.md (not yet sent to sessions).
 - 2026-12-08 23:30 Owner: build the bird page now. Spec sent to iOS #1 (ios-b8) and Android #1 (android-d0), branch feature/bird-page-redesign; plan first, then build.
+- 2026-12-08 23:40 Owner: keep the Add bar floating (pinned at the bottom) on the bird page. Already in the spec.
+- 2026-12-08 23:50 Owner: "do whatever is better" on the Add label → "Add to my list" (not on list) / "Add a sighting" (on list). Spec + mocks updated. Android #1 plan approved: no BirdCore re-pin; hide alert on Android (no backend); hide cards without data.

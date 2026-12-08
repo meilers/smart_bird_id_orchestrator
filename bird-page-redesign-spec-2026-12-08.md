@@ -34,7 +34,7 @@ if the code makes one impossible.
    5. You and this bird
    6. Facts
    7. In your yard
-7. **Pinned bottom bar:** "Add a sighting" if the bird is on the member's list, "Add to my birds" if not. It
+7. **Pinned bottom bar:** "Add a sighting" if the bird is on the member's list, "Add to my list" if not (matches the "Not on your list" pill). It
    pre-selects the chosen form.
 
 ## 3. The form chip

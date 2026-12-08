@@ -1,0 +1,63 @@
+<en-US>
+• Your 2027 year list on your Profile: this year's species, your first bird, an optional goal.
+• From Jan 1: celebrate and share your first bird of 2027.
+• Feeder count: tap + in your Journal, count your feeder birds, save them all at once.
+• Tap a bird's name on a post to see the form that was seen.
+• 50 XP per Editors' pick.
+• Smart Bird ID+: unsent sightings say "Waiting to send"; "Back up your Journal" asks before uploading.
+• Bug fixes and improvements.
+</en-US>
+<en-GB>
+• Your 2027 year list on your Profile: this year's species, your first bird, an optional goal.
+• From 1 Jan: celebrate and share your first bird of 2027.
+• Feeder count: tap + in your Journal, count your feeder birds, save them all at once.
+• Tap a bird's name on a post to see the form that was seen.
+• 50 XP per Editors' pick.
+• Smart Bird ID+: unsent sightings say "Waiting to send"; "Back up your Journal" asks before uploading.
+• Bug fixes and improvements.
+</en-GB>
+<en-AU>
+• Your 2027 year list on your Profile: this year's species, your first bird, an optional goal.
+• From 1 Jan: celebrate and share your first bird of 2027.
+• Feeder count: tap + in your Journal, count your feeder birds, save them all at once.
+• Tap a bird's name on a post to see the form that was seen.
+• 50 XP per Editors' pick.
+• Smart Bird ID+: unsent sightings say "Waiting to send"; "Back up your Journal" asks before uploading.
+• Bug fixes and improvements.
+</en-AU>
+<fr-CA>
+• Liste de l’année 2027 au Profil : espèces de l’année, premier oiseau, un objectif.
+• Dès le 1er janv. : partagez votre premier oiseau de 2027.
+• Comptage à la mangeoire : + dans le Journal, comptez et enregistrez d’un coup.
+• Le nom d’un oiseau dans une publication ouvre la forme observée.
+• 50 XP par Choix de la rédaction.
+• Smart Bird ID+ : « En attente d’envoi » avant l’envoi ; « Sauvegardez votre Journal » demande votre accord.
+• Corrections de bogues et améliorations.
+</fr-CA>
+<fr-FR>
+• Liste de l’année 2027 au Profil : espèces de l’année, premier oiseau, un objectif.
+• Dès le 1er janv. : partagez votre premier oiseau de 2027.
+• Comptage à la mangeoire : + dans le Journal, comptez et enregistrez d’un coup.
+• Le nom d’un oiseau dans une publication ouvre la forme observée.
+• 50 XP par Choix de la rédaction.
+• Smart Bird ID+ : « En attente d’envoi » avant l’envoi ; « Sauvegardez votre Journal » demande votre accord.
+• Corrections de bugs et améliorations.
+</fr-FR>
+<es-ES>
+• Tu lista del año 2027 en tu Perfil: especies del año, tu primera ave y meta opcional.
+• Desde el 1 de enero: comparte tu primera ave de 2027.
+• Conteo en el comedero: toca + en tu Diario, cuenta y guarda todo de una vez.
+• El nombre de un ave en una publicación abre la forma observada.
+• 50 XP por Selección de los editores.
+• Smart Bird ID+: «Pendiente de envío» en avistamientos sin enviar; «Haz una copia de seguridad de tu Diario» pide tu permiso.
+• Corrección de errores y mejoras.
+</es-ES>
+<es-419>
+• Tu lista del año 2027 en tu Perfil: especies del año, tu primera ave y meta opcional.
+• Desde el 1 de enero: comparte tu primera ave de 2027.
+• Conteo en el comedero: toca + en tu Diario, cuenta y guarda todo de una vez.
+• El nombre de un ave en una publicación abre la forma observada.
+• 50 XP por Selección de los editores.
+• Smart Bird ID+: "Pendiente de envío" en avistamientos sin enviar; "Haz una copia de seguridad de tu Diario" pide tu permiso.
+• Corrección de errores y mejoras.
+</es-419>

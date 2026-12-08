@@ -36,7 +36,8 @@ After all three are in Production: **tag** `android-3.17.0-384` (agent guide §7
 
 ## B. The store listing, per app
 
-Play doesn't tie a listing to a version: once approved, every visitor sees it. The screenshots show XP and levels, so
+Play doesn't tie a listing to a version: once approved, every visitor sees it. Shot 07 shows the community catalog, which
+3.16.0 (383, f677db5b8) doesn't have (XP, levels and the Journey are in both), so
 **send the listing once 3.17.0 is at 100 %** (as in `play-na/README.md`). With managed publishing, it waits under "Changes
 ready to publish" with anything else approved: read that list before you press Publish.
 

@@ -41,5 +41,5 @@ panel copies the iPhone screen) and the stickers.
 4. The 3.17.0 "What's new" goes in the release, not the listing: `play-whats-new-3.17.0.md`, NA blocks.
 
 **When:** Play doesn't tie screenshots to an app version: once the listing changes are sent for review and approved, they show
-to everyone, whatever version their phone has. They show XP and levels, so send them only once 3.17.0 is out at 100% with
-Profile v3 switched on for Android.
+to everyone, whatever version their phone has. Shot 07's community catalog is new in 3.17.0
+(3.16.0 at f677db5b8 has XP, levels and the Journey, not the catalog), so send them only once 3.17.0 is out at 100%.

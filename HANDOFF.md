@@ -1641,3 +1641,5 @@ Next: day 1 (owner): 24 h createToken, 24 h error check, query-activity; then di
 - BP letter SmartBirdID_Update_Editors_Pick_Releases_Backend_Week_2026-12-07.md still uncommitted in bird_platform. Also tell BP: dev seed feed post missing on Nearby (6 iOS UI test failures).
 - Medal push text option b: Cloud tags cloud-2026-12-editors-pick-1; ships with catalog-push days IN 12-15, AU/NA 12-16, EU 12-17.
 - iOS #1 owes: bring release/5.10.0 into feature/featured-launch and feature/photo-credits (prompt promised).
+- 2026-12-08: iOS NA 5.10.0 (772) released on the App Store by owner. OK: plan gates only the NA new countries on Tue's createToken install step (plan line 'only condition 8 gates them'). New countries stay closed until install passes. Android 3.17.0: bundles built (NA/EU/AU, mapping uploaded, 652 ship set), lock released; NA signed, EU/AU re-signing.
+- 2026-12-08: owner fast-forwarded main to the release branches: iOS main = release/5.10.0 (0fcc95ed90), Android main = release/3.17.0 (c830642a5). Release branches kept for hotfixes; tags after all regions are live/in Production.

@@ -4,9 +4,9 @@ Store, 2026-12-08, for the owner ("can we park that and ship android NA, EU, AU 
 parked until this is done. **You do every step; Store never signs in.** Each step ends with a ✅ line. If you see something
 else, stop and send Store the step number.
 
-- **The release itself** (upload, internal check, Production at 20 %, tag) is the Android agent's guide: Android repo
-  `_orchestrator/3.17.0-release-steps.md` (§1 Remote Config) and `_orchestrator/3.16.0-release-steps.md` §6–§7, reading
-  `383` as **384** and `3.16.0` as **3.17.0**. Part A below is that order in short.
+- **The release itself** (upload, the Pixel N0 check, Production at 20 %, tag) is the Android agent's guide: Android repo
+  `_orchestrator/3.17.0-release-steps.md` on `origin/merge/release-3.17.0` (801daf866), §7 NA, §8 Production, §9 EU then
+  AU, §9b tag. Part A below is that order in short; where they differ, the agent's guide wins.
 - **The store listing** (words, screenshots, feature graphic) is part B, per app.
 - The three signed bundles are built (NOW.md, 2026-12-08): `app-na-release-384-signed.aab`, `app-eu-…`, `app-au-…`.
 

@@ -3,7 +3,7 @@ Owner 2026-12-08: "now we need to do the AU screenshots"; birds chosen one photo
 
 Sources: the owner's photos in photos/au-*.png (saved from ~/Downloads, 2026-12-08), and the app's own files read with
 `git show origin/release/5.10.0:...` (the iOS checkout is never switched):
-  Sounds tile:  the app's bundled "Trichoglossus moluccanus - Calls #1.mp3" (Common/Resources/Songs)
+  Sounds tile:  the app's bundled "Trichoglossus moluccanus - Calls #3.mp3" (Common/Resources/Songs)
   Range tile:   the app's range pack + world_land_50m.bin, the Rainbow Lorikeet (railor5), June (tools/range_tile.py)
 Usage: python3 tools/make_au_assets.py [ios repo]"""
 import os, subprocess, sys, tempfile
@@ -58,14 +58,14 @@ def main(ios):
         return out
     pack = show('_data/birdcore_range_pack/birdcore_range_pack_2026.9.bin', os.path.join(tmp, 'pack.bin'))
     world = show(P + 'Resources/world_land_50m.bin', os.path.join(tmp, 'world.bin'))
-    song = show(P + 'Resources/Songs/Trichoglossus moluccanus/Trichoglossus moluccanus - Calls #1.mp3', os.path.join(tmp, 'song.mp3'))
+    song = show(P + 'Resources/Songs/Trichoglossus moluccanus/Trichoglossus moluccanus - Calls #3.mp3', os.path.join(tmp, 'song.mp3'))
     wav = os.path.join(tmp, 'song.wav')
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', song, '-ac', '1', '-ar', '22050', wav], check=True)
     A = 1000 / 720
-    # The lorikeet's call is a harsh screech (broadband, not clean notes): its densest stretch (1.15-1.62 s, 1.5-8 kHz), with a
-    # wider loudness range than the EU Blue Tit's whistles so the screech shows as strokes rather than a few dots
-    spectro_tile.draw(wav, os.path.join(PH, 'tile-sound-railor.png'), 1000, t0=1.15, t1=1.62, fmin=1500, fmax=8000, aspect=A,
-                      color=(0x06, 0x4F, 0xC4), bold=9, rng=28, gamma=.8)
+    # The lorikeet's call is a harsh screech (broadband, not clean notes). Of the app's four lorikeet recordings, Calls #3 at
+    # 2.75-3.45 s draws the clearest shapes: four separate bursts (owner 2026-12-08: "go" on a clearer Sounds tile)
+    spectro_tile.draw(wav, os.path.join(PH, 'tile-sound-railor.png'), 1000, t0=2.75, t1=3.45, fmin=1800, fmax=7600, aspect=A,
+                      color=(0x06, 0x4F, 0xC4), bold=7, rng=24, gamma=.8)
     range_tile.draw(pack, world, 'railor5', 6, os.path.join(PH, 'tile-range-railor.png'), 1200, aspect=A, margin=1.04)
     fl, pr, fd, tr = (cut(n) for n in ('au-flight-rainbow-lorikeet', 'au-pair-branch-rainbow-lorikeet',
                                        'au-feeder-pair-rainbow-lorikeet', 'au-feeder-tray-rainbow-lorikeet'))

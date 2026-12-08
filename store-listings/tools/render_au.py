@@ -40,11 +40,23 @@ T.song_pill = lambda lang: _song('en-GB' if lang == 'en-AU' else lang)
 
 # ---------- birds ----------
 R.PREFIX = 'au'
-R.STICKERS9 = [('galah_adult_male', 'eagle', 7, .27), ('succoc_adult_male', 'wooduck', 3, .02),
-               ('tawfro1_adult_male_gray_morph', 'owl', -3, -.27)]      # BirdMedia's final stickers (read only)
+def trimmed(code, right=0.0):
+    """BirdMedia's final sticker with its empty margins cut, into photos/ (as render_eu.trimmed). right > 0 adds that much empty
+    width on the left, so on a back card (only its right part shows) the bird sits in view (owner: "go": the Galah's face)."""
+    from PIL import Image
+    out = os.path.join(R.PH, f'sticker-{code}'); im = Image.open(R.bm_sticker(code)).convert('RGBA')
+    b = im.getchannel('A').point(lambda v: 255 if v > 10 else 0).getbbox(); p = round(.04 * max(b[2] - b[0], b[3] - b[1]))
+    im = im.crop((b[0] - p, b[1] - p, b[2] + p, b[3] + p))
+    if right:
+        c = Image.new('RGBA', (round(im.width * (1 + right)), im.height)); c.paste(im, (c.width - im.width, 0)); im = c
+    im.save(out + '.png'); return out
+
+
+R.STICKERS9 = [(trimmed('galah_adult_male', .55), 'eagle', 7, .27), (trimmed('succoc_adult_male', .40), 'wooduck', 3, .02),
+               (trimmed('tawfro1_adult_male_gray_morph'), 'owl', -3, -.27)]      # BirdMedia's final stickers (read only)
 R.CAT8 = ('fly-railor.png', ('cat-railor-pair-sq.png', 'cat-railor-feeder-sq.png', 'cat-railor-tray-sq.png'))
 AU_SHOTS = {
-    1: dict(bird='au-hero-australian-magpie.webp', head=(.15, .17), bscale={k: .88 for k in R.SIZES}, center=(.47, .52)),
+    1: dict(bird='au-hero-australian-magpie.webp', head=(.15, .17), bscale={k: 1.12 for k in R.SIZES}, center=(.37, .50)),   # fills the viewfinder; the tail runs off the right (owner: "go")
     2: dict(bird='au-singer-superb-fairywren.webp', bscale=None, stand=1.20, fade=True, fadew=.08, waves=(.03, .17),
             warc=(105, 175), head=(.25, .12), bl=60,
             size={'appstore-ipad-13': .86, 'appstore-duo-inner': .86, 'appstore-duo-outer': .86}),
@@ -56,7 +68,7 @@ AU_SHOTS = {
     5: dict(bird='au-extra-crimson-rosella.webp', head=(.93, .18), stand=1.45, vcenter=True, fade=False, pin=(.72, .50, .02),
             ringy=1.05, room=230, bl={'appstore-iphone-6.9': 23, 'appstore-ipad-13': 36, 'appstore-duo-inner': 35, 'appstore-duo-outer': 33}, size={'appstore-ipad-13': .70, 'appstore-duo-inner': .72, 'appstore-duo-outer': .76}),   # wide (long tail): bigger, the tail runs off the left
     6: dict(bird='au-extra-welcome-swallow.webp', head=(.12, .60), bscale=None, stand=.86, vcenter=True, bl=50),
-    7: dict(bird='au-extra-whistling-kite.webp', head=(.73, .09), fade=False, stand=1.18, vcenter=False, bl=46, sink=70),
+    7: dict(bird='au-extra-whistling-kite.webp', head=(.73, .09), fade=False, stand=1.6, vcenter=False, bl=44, sink=330),   # larger: more of the stump behind the quiz panel
 }
 
 

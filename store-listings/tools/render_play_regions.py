@@ -24,6 +24,9 @@ CHIP = {'en-GB': 'Question 3', 'en-AU': 'Question 3', 'fr-FR': 'Question 3', 'es
 QQ = {'en-GB': 'What bird is this?', 'en-AU': 'What bird is this?', 'fr-FR': 'Quel est cet oiseau?',
       'es-ES': '¿Qué ave es esta?'}
 FROM = {'play-phone': 'appstore-iphone-6.9', 'play-tablet': 'appstore-ipad-13'}
+# Play's phone frame is shorter than the iPhone's: two birds that reach up to the headline there are drawn smaller
+# (Store's check, 2026-12-08: AU's map pin and EU's song waves touched the second headline line)
+FIX = {'au': {5: {'size': {'play-phone': .80}}}, 'eu': {2: {'size': {'play-phone': .88}}}}
 
 
 def main(ed, langs):
@@ -38,6 +41,10 @@ def main(ed, langs):
                 for play, ios in FROM.items():
                     if play not in v and ios in v:
                         v[play] = v[ios]
+    for n, o in FIX.get(ed, {}).items():
+        for k, v in o.items():
+            cur = R.SHOTS[n].get(k, 1)
+            R.SHOTS[n][k] = dict(cur, **v) if isinstance(cur, dict) else dict({d: cur for d in R.SIZES}, **v)
     T.QUIZ_CHIP_PLAY.update(CHIP); T.QUIZ_Q_PLAY.update(QQ)
     PL.LANGS = {l: l for l in cfg['langs']}
     PL.POSTER = {l: l for l in cfg['langs']}

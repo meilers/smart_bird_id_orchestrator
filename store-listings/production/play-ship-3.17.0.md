@@ -70,5 +70,7 @@ Then **Save**.
   words and layout as each edition's App Store set, with Android's quiz words ("Question 3", "What bird is this?"; es
   "Pregunta 3", "¿Qué ave es esta?"; fr "Quel est cet oiseau?": Android 3.17.0 strings) and 8 shots (Play's limit), so the
   Birding Journey and stickers stay out. The PNGs are not in git (licensed photos).
+- Play's phone frame is shorter than the iPhone's, so two birds are a little smaller there (AU rosella, EU blackbird), so the
+  map pin and the song waves stay clear of the headline. Checked 2026-12-08: all 7 languages, phone, tablet and feature graphic.
 - **Feature graphic:** each edition's App Store header-video poster, cropped to 1024 × 500 (EU: the robin; AU: the magpie).
 - **Listing languages:** NA en-US, es-419, fr-CA; EU en-GB, fr-FR, es-ES; AU en-AU (`README.md`).

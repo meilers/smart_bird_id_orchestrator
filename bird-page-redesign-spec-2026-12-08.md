@@ -105,6 +105,9 @@ Three sticker-style tiles: food, feeder and nest box. If there is no data, hide 
 - **Form chips** with stickers, as on the bird page. There is no "All" chip. It opens on the form the member came
   from.
 - **Sounds:** the "Reference sounds" section. Then the community recordings, where free members get the first few.
+- **Community sounds are grouped by type** ("Song", "Calls", and so on, in the reference sounds' order), using
+  `soundType` on the catalog sound item (copied from the post when it is added to the catalog; the owner can correct it).
+  Recordings with no type go under "Other recordings". Never open each recording to find its type.
 - **Photos:** one large square Featured photo, then a grid of that form's photos only. Never show another form's
   photos.
 - **Labels:** "Featured" (star) and "Editors' pick". Never "medal" anywhere members can see it. **Gold means awards

@@ -1659,3 +1659,4 @@ Next: day 1 (owner): 24 h createToken, 24 h error check, query-activity; then di
 - 2026-12-08 23:30 Owner: build the bird page now. Spec sent to iOS #1 (ios-b8) and Android #1 (android-d0), branch feature/bird-page-redesign; plan first, then build.
 - 2026-12-08 23:40 Owner: keep the Add bar floating (pinned at the bottom) on the bird page. Already in the spec.
 - 2026-12-08 23:50 Owner: "do whatever is better" on the Add label → "Add to my list" (not on list) / "Add a sighting" (on list). Spec + mocks updated. Android #1 plan approved: no BirdCore re-pin; hide alert on Android (no backend); hide cards without data.
+- 2026-12-08 18:22 Owner: "yes, add the sound type to the catalog". soundType copied onto catalog sound items (iOS #2 on feature/debug-feature-level, Android #3), owner override in the debug menu; Cloud prepares a backfill (owner runs); BP asked to carry it in the import. Spec §5 updated. Media board 'All photos and videos' added to mocks.

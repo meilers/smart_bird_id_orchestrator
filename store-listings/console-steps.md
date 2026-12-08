@@ -156,11 +156,11 @@ cheapest of the rest.
 
 | Check | Where | Recommended |
 |---|---|---|
-| AU age rating 16+ (others 13+) | App Store Connect → AU → App Information → Age Rating | Answer the questionnaire the same as NA |
+| AU age rating 16+ (others 13+) | App Store Connect → AU → App Information → Age Rating | **Done 2026-12-08: no change.** 13+ in 171 countries; the 16+ is 2 countries' own scale, the same on NA |
 | "Not declared as a trader" (EU consumer law) | App Store Connect → Business / Agreements → Digital Services Act | Declare trader status. A subscription business normally is one; check with your accountant if unsure |
 | Academy Pass still listed (and priced above yearly in India and Mexico) | App Store Connect → each app → In-App Purchases | Remove from sale if the app no longer sells it (decided Nov 2: only monthly, yearly and Lifetime are sold). Past buyers keep it |
 | No Lifetime on EU | App Store Connect → EU → Subscriptions / In-App Purchases | Check that `com.sobremesa.SmartBirdID.europe.pro.lifetime` is approved and cleared for sale. The EU draft doesn't mention Lifetime until then |
-| AU privacy label and accessibility differ from the others | App Store Connect → AU → App Privacy / Accessibility | Make them match NA |
+| AU privacy label and accessibility differ from the others | App Store Connect → AU → App Privacy / Accessibility | **Privacy done 2026-12-08:** Purchases now linked, as NA. Accessibility not compared yet |
 | German IAP display names in English | App Store Connect → EU → each purchase → German localization | Add German names ("Smart Bird ID+ Monatlich", …) |
 | A Canadian 5★ review that reads as if written by the app's builder | App Store, NA, Canada reviews | If it came from the team, ask Apple to remove it. Self-reviews break App Review rules |
 | Lifetime on Play (product marked "confirm created" in code) | Play Console → each app → Products | Confirm `com.smartbirdid.{na,eu,au}.pro.lifetime` is active |

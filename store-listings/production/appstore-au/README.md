@@ -108,6 +108,21 @@ These sit outside the version page and can't block the review. Do them now while
 3. **AU's countries don't change.** Only NA adds the 27 (`console-steps.md` §2). In AU → Pricing and Availability, just check
    that the list is the same as before.
 
+## Status
+
+- **2026-12-08: submitted.** 5.10.0 (772), "Waiting for Review", manual release. Next: F. after approval (release after
+  Tue 12-08, with the other apps).
+- Done in the console that day:
+  - English (Australia) only;
+  - What's New, promotional text, description, keywords, name and subtitle;
+  - 10 screenshots per tab and the header video.
+  - The build first wouldn't stay on the version page; it worked after a retry.
+- **Age rating:** 13+ in 171 countries, 16+ in 2, A16 Brazil, 15+ Korea: **the same as NA** (Apple's per-country scales), so
+  nothing changed. The audit's "16+ on AU" was one of these country cards.
+- **App Privacy:** AU had Purchases partly "Not Linked to You". It now matches NA: seven types, all linked, published
+  2026-12-08 (owner: "Yes, match NA").
+- Accessibility: not compared (it doesn't affect the review).
+
 ## Facts behind this guide
 
 - **Build:** 5.10.0 (772), `SmartBirdID-AU`, bundle id `com.sobremesa.SmartBirdID.au`, Firebase `smart-bird-id-au`

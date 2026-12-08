@@ -1,4 +1,4 @@
-# Smart Bird ID: Bird Page Redesign (January), spec 2026-12-08
+# Smart Bird ID: Bird Page Redesign, spec 2026-12-08 (build started 2026-12-08)
 
 The owner approved everything in this spec on 2026-12-08. Do not reopen these decisions. Ask the orchestrator only
 if the code makes one impossible.
@@ -130,7 +130,7 @@ layout follows the window, not the device type.
 - **No members' posts** in screenshots, tests or samples. Use made-up data.
 - **Strings:** new strings go in the localisation files. AI writes all translations.
 
-## 8. Out of scope for January
+## 8. Out of scope for this build
 - Look-alikes per form (BirdCore has only per-species data).
 - New paywall screens.
 - Changing BirdCore or Bird Platform data. Ask the orchestrator if data is missing.

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Bird ID status</title>
+<meta name="claude:search" content="A status board for the Smart Bird ID app team. It lists what needs the owner's action, what each agent session is working on, the release in flight and what is lined up for the next app update. Plain tables and short lists on a white page, like a newsroom whiteboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm newsroom whiteboard, facts first.
+   IDEA: the shift board on the wall: who's on what, what's waiting on the boss.
+   PICTURE: the "Needs you" slab, big and yellow, then the session board.
+   COLOUR and TYPE: white, ink #101418, one warm-yellow slab, slate; Manrope.
+   LAYOUT: needs-you first, sessions, releases, next update, done today. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#e9edf1);--mute:light-dark(#5a6573,#9aa6b2);--line:light-dark(#e3e7ec,#26303a);--slab:#ffd84a;--slabink:#101418;--card:light-dark(#f6f8fa,#161c22);--go:light-dark(#1f7a4d,#5fd39a);--wait:light-dark(#a15c00,#ffc266)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 6px;font-weight:700;text-wrap:balance}
+h2{font-size:24px;margin:0 0 14px;font-weight:700}
+.sub{color:var(--mute);margin:0}
+.slab{background:var(--slab);color:var(--slabink);border-radius:14px;padding:clamp(20px,3vw,32px)}
+.slab h2{font-size:clamp(26px,3.4vw,34px)}
+.slab ol{margin:0;padding-left:1.3em;display:grid;gap:10px;font-size:17px}
+.slab b{font-weight:700}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap;border:1px solid currentColor}
+.work{color:var(--go)}.idle{color:var(--mute)}.wait{color:var(--wait)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.card{background:var(--card);border-radius:12px;padding:18px 20px}
+.card h3{margin:0 0 8px;font-size:17px}
+.card ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.small{font-size:13px;color:var(--mute)}
+code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="band">
+  <h1>Smart Bird ID status</h1>
+  <p class="sub" id="stamp"></p>
+</div>
+
+<div class="band" style="padding-top:0">
+  <div class="slab">
+    <h2>Needs you</h2>
+    <ol id="needs"></ol>
+  </div>
+</div>
+
+<div class="band">
+  <h2>Other projects: waiting on you</h2>
+  <div class="grid" id="others"></div>
+</div>
+
+<div class="band">
+  <h2>Sessions</h2>
+  <table class="stack">
+    <thead><tr><th>Session</th><th>Status</th><th>Working on</th><th>Next</th></tr></thead>
+    <tbody id="sessions"></tbody>
+  </table>
+  <p class="small">Terminal names: iOS #1 = smart-bird-id-ios-b8, iOS #2 = ios-58, Android #1 = android-d0, Android #2 = android-6b, Android #3 = android-fe, Cloud = cloud-f0.</p>
+</div>
+
+<div class="band">
+  <h2>Releases in flight</h2>
+  <div class="grid" id="releases"></div>
+</div>
+
+<div class="band">
+  <h2>Next app update</h2>
+  <p class="sub" style="margin-bottom:16px">Approved on Dec 8. More can fit before the submit target.</p>
+  <div class="grid" id="next"></div>
+</div>
+
+<div class="band">
+  <h2>Done today</h2>
+  <ul id="done" style="padding-left:1.1em;display:grid;gap:6px;margin:0"></ul>
+</div>
+
+<script>
+{
+const updated = "Tue Dec 8, 2026, about 17:40 Montreal time";
+const needs = [
+  "<b>Bird page redesign</b>: look at the mocks (link in Next app update) and say yes or changes, including the subscription moments.",
+  "<b>Award notifications with a photo when Android is closed</b>: yes or no to Cloud adding the image on Dec 16 (recommended: yes).",
+  "<b>Commit the Bird Platform letters</b> (12-07, 12-08 next update, 12-08 Featured picks): commands in the chat.",
+  "<b>AU functions and the old AU key</b>: from tag cloud-2026-12-moved-regions-8; paste AU 1 and AU 2 output.",
+  "<b>NA new countries (App Store)</b>: add the 27 in App Store Connect → NA → Pricing and Availability; NA should show 43.",
+  "<b>Android 3.17.0 (384)</b>: upload NA to Internal testing with the <b>## NA</b> notes blocks only, then say “N0 free”.",
+  "<b>Tomorrow morning</b>: the NA install 24-hour report (Cloud needs it before NA <i>other</i> on Wednesday).",
+  "<b>BirdMedia photo review</b>: Brazil 488 to decide; Peru 414 to review.",
+  "<b>iOS EU, AU and IN 5.10.0</b>: release each when Apple approves it."
+];
+const S = [
+  ["iOS #1","work","Featured launch and hide-a-sighting onto main for 5.11","Push keys and text for Cloud"],
+  ["iOS #2","work","Debug Feature action: catalog + Editors' pick + Featured in one step (featuredLevelAt)","Then the India community test log (R829)"],
+  ["Android #1","work","First New sighting map freeze (ANR) and the 40–60 s cold start","Then name search after catalog 2026.12"],
+  ["Android #2","work","Emulator test setup (sharded, under the lock)","Then a Release cold-start timing"],
+  ["Android #3","work","Community for 3.18: Featured pill (Bird Platform posts), profile links, award photos while open — written, tests queued","Then recheck Featured launch against iOS"],
+  ["Cloud","idle","Editors' pick push text ready (ab1ce59)","Award photo for closed Android, if you say yes"]
+];
+const rel = [
+  ["iOS 5.10.0 (772)",["NA: live on the App Store","EU, AU, IN: in review, manual release","Tag ios-5.10.0-772 after all four are live"]],
+  ["Android 3.17.0 (384)",["NA, EU, AU built and signed","Next: NA Internal testing, N0 check, Production 20%","Then EU, then AU; tag after all three"]],
+  ["Regional backends this week",["Today: NA Storage rules ✅, NA install step ✅, AU functions (to do)","Wed: EU Storage rules and functions (with Editors' pick text)","Sat: India functions (with Editors' pick text); NA and AU text on 12-16"]]
+];
+const next = [
+  ["iOS 5.11.0 / Android 3.18.0 — approved",["Giveaway hoodie follows your location (both apps, in main)","Cardinal stickers show normal adults (iOS)","iOS hide a sighting","Photo credits, hidden until the free-licence photos arrive","Splash: white in Light, black in Dark; Android bird only","Android Community: Featured pill from Bird Platform posts, profile links from notifications, award photos while the app is open","Submit target about Dec 15–16"]],
+  ["Added Dec 8 — approved",["Featured launch (iOS #1; Android port done)","Search by old and new names after splits (needs catalog 2026.12)","Pro invite on Android, off by default","Catalog 2026.12 from BirdCore","Debug Feature action: you can start featuring now; shown at each region's move (Bird Platform import ready on dev by Dec 11)"]],
+  ["January — bird page redesign (mocks: https://claude.ai/artifact/P7BYw36k7z4bcEy43vF1sM)",["One page with Male / Female / Juvenile chips; square photo","Sounds card, Photos and videos card, Similar birds, You and this bird (stats and alerts sell Smart Bird ID+)","Facts, In your yard, Where and when (H3 map), Nesting, Wikipedia; hidden when empty","Sticker-style icons from BirdMedia (sample of 6 first)","iPad two columns; Android Week in Birds, comment delete, photo comments"]],
+  ["Later",["eBird and Merlin life-list import: on Bird Platform after NA's move","Members' photos: parked"]]
+];
+const others = [
+  ["BirdMedia",["NEW: 52 sticker-style icons for the bird page; Codex drawing a sample of 6 for your approval (dark range maps cancelled: the apps draw the map)","HIGH: review the Brazil and Peru Commons photos (localhost:8765/review_BR.html, review_PE.html)","Still open: brdowl_juvenile file name, supfai1 model, carchi_adult_male revision","LOW: 117 photos from the first trial batch"]],
+  ["BirdCore",["DONE \u2014 you said go: catalog 2026.12 (bird page facts for 322 species, pt-BR and Chinese names, the old/new name table, new recordings). It must land a few days before the Dec 15\u201316 submit for 5.11/3.18 to carry it","MEDIUM: yes or no to bird page step C (facts for 944 top species, 12 batches)","LOW-MEDIUM: launch wave 1 \u2014 review the 80-bird list (docs/launch/launch_wave1.csv) and 5 name questions (Warbling Vireo, Houbara, Barn Owl, Japanese Tit, Southern Caracara)","LOW: go for the life story of the last 8 backyard species","LOW: open the \u201cBirdCore MacBook\u201d chat with Remote Control"]],
+  ["Bird Platform",["DONE: Featured picks import agreed (featured + featuredLevelAt → Featured + Editors\u2019 pick + catalog), on dev by Dec 11","URGENT (India Jan 19): first add POSTMARK_SERVER_TOKEN and MODERATION_EMAIL_TO to prod Secret Manager; B7's deploy fails without them","URGENT (India Jan 19): run B7 on prod \u2014 indexes, rules, then the 19 functions (prod has 1 today). Before India's import (about Jan 12). Steps: bird_platform/docs/review/2026-11-25-smartbirdid-b7-steps-for-prod.md","URGENT: decide and set the prod sign-up setting (disabledUserSignup) before India's import; the Apple case still needs a device sign-in test on staging","SOON (EU Jan 25, AU Jan 27): create dryrun-reader on staging and grant the read-only regional roles, AU then EU then NA on separate days","When convenient: Apple Services ID / code flow (dev, then staging, then prod)","By about Jan 8: yes or no on stripping location inside backed-up originals","Calendar reminder for the BirdCore GitHub token's expiry","Short legal check before launch (Qu\u00e9bec Law 25 under-14 consent, purchase-record retention). Note: on Nov 23 you decided the region moves need no legal check; this one is about launch"]]
+];
+const done = [
+  "iOS 5.10.0 submitted on all four apps; NA live",
+  "NA Storage rules and NA install step done",
+  "Editors' pick tag pushed; push wording approved",
+  "Cardinal sticker and giveaway fixes merged",
+  "Christmas release approved: iOS 5.11.0 / Android 3.18.0",
+  "White splash chosen",
+  "Android: splash, photo credits and Featured port pushed and green",
+  "Android Community audit: Android has the Community; gaps listed and sized",
+  "Bird page redesign mocks: 4 rounds, real photos, H3 range map, subscription moments",
+  "Featured picks: field names agreed with Bird Platform (featuredLevelAt)"
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const label = {work:"Working",idle:"Idle",wait:"Waiting on you"};
+document.getElementById('stamp').textContent = "Updated " + updated;
+document.getElementById('needs').innerHTML = needs.map(n => `<li>${n}</li>`).join('');
+document.getElementById('sessions').innerHTML = S.map(([n,s,w,x]) => `<tr><td><b>${esc(n)}</b></td><td><span class="pill ${s}">${label[s]}</span></td><td>${esc(w)}</td><td>${esc(x)}</td></tr>`).join('');
+const cards = a => a.map(([h,items]) => `<div class="card"><h3>${esc(h)}</h3><ul>${items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('');
+document.getElementById('releases').innerHTML = cards(rel);
+document.getElementById('next').innerHTML = cards(next);
+document.getElementById('others').innerHTML = cards(others);
+document.getElementById('done').innerHTML = done.map(d => `<li>${esc(d)}</li>`).join('');
+}
+</script>
+</body>
+</html>

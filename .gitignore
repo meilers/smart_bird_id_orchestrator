@@ -6,3 +6,4 @@ store-listings/photos/
 store-listings/production/**/*.png
 # mockups contain the licensed photos; rebuild with tools/render_shots.py / render_preview_sheets.py
 store-listings/mockups/**/*.png
+store-listings/production/**/*.mp4

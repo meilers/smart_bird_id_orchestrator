@@ -58,6 +58,7 @@ In each images folder:
 - `phone-1080x1920/`: the 8 **Phone screenshots**.
 - `tablet-1600x2560/`: the same 8 files go in **both** the 7-inch and the 10-inch tablet slots.
 - `feature-graphic-1024x500.png`: the **Feature graphic**.
+- `foldable/`: the 5 **Foldable screenshots** (01 square, 02 4:3, 03 outer 10:16, 04 and 05 4:3), in number order.
 
 Then **Save**.
 - ✅ Each language shows 8 phone, 8 + 8 tablet screenshots and the feature graphic; order 01 Photo ID, 02 Sound ID,

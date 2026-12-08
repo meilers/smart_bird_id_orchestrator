@@ -29,11 +29,14 @@ FROM = {'play-phone': 'appstore-iphone-6.9', 'play-tablet': 'appstore-ipad-13'}
 FIX = {'au': {5: {'size': {'play-phone': .80}}}, 'eu': {2: {'size': {'play-phone': .88}}}}
 
 
-def main(ed, langs):
+def prepare(ed):
+    """Sets the edition's birds and words for Play and returns (render_shots, render_play). 'na' is render_play's own set."""
+    import render_shots as R, shot_text as T, render_play as PL
+    if ed == 'na':
+        return R, PL
     cfg = EDITIONS[ed]
     M = importlib.import_module(cfg['mod'])          # sets the edition's words and birds
     M.setup()
-    import render_shots as R, shot_text as T, render_play as PL
     for sh in R.SHOTS.values():                      # per-device settings with no Play value: the nearest App Store device
         for k in ('bscale', 'bl', 'size'):
             v = sh.get(k)
@@ -50,7 +53,12 @@ def main(ed, langs):
     PL.POSTER = {l: l for l in cfg['langs']}
     PL.HEADER = os.path.join(R.ROOT, 'production', cfg['header'], 'header')
     PL.OUT = os.path.join(R.ROOT, 'production', cfg['out'])
-    PL.main(langs or cfg['langs'])
+    return R, PL
+
+
+def main(ed, langs):
+    R, PL = prepare(ed)
+    PL.main(langs or EDITIONS[ed]['langs'])
 
 
 if __name__ == '__main__':

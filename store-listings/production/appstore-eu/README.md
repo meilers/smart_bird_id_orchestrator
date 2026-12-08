@@ -108,6 +108,15 @@ For each language:
 3. **EU's countries don't change.** Only NA adds the 27 (`console-steps.md` §2). In EU → Pricing and Availability, just
    check that the list is the same as before.
 
+## Status
+
+- **2026-12-07: submitted.** 5.10.0 (772), "Waiting for Review", manual release (owner: "Keep manual"). Next: E. after
+  approval (release after Tue 12-08, with the other apps).
+- Done in the console that day: 12 languages (with the older Spanish (Mexico), filled with Spanish (Spain)); names and
+  subtitles; the French name is **"Smart Bird ID: Guide d'oiseaux"** (App Store Connect refused "Quel oiseau ?" as NA's name);
+  text, screenshots and a **header video** per language (`header/header-video-<lang>.mp4`, `tools/render_header_video_eu.py`).
+- Shorter headlines in de, fr-FR, pl and nl (commit e69fa11), so their headline size is 86-94% (was 71-73%).
+
 ## Facts behind this guide
 
 - **Build:** 5.10.0 (772), `SmartBirdID-EU`, bundle id `com.sobremesa.SmartBirdID.europe`, Firebase `smart-bird-id-eu`

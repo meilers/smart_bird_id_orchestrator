@@ -85,20 +85,25 @@ code{font-size:14px;overflow-wrap:anywhere}
 
 <script>
 {
-const updated = "Tue Dec 8, 2026, about 18:15 Montreal time";
+const updated = "Tue Dec 8, 2026, about 20:45 Montreal time";
 const needs = [
-  "<b>AU checks</b>: post the AU step 4 test posts, then run step 5 again from 19:46Z (the AU functions deploy is done and clean).",
+  "<b>Sound type count (read-only)</b>: in ~/Developer/Sobremesa/SmartBirdID/smart_bird_id_cloud-soundtype-run run sign-in, install, then count.mjs; paste the counts (commands in the chat).",
+  "<b>AU checks</b>: post the AU step 4 test posts, then run step 5 again from 19:46Z.",
   "<b>Tomorrow morning</b>: the NA install 24-hour report (Cloud needs it before NA <i>other</i> on Wednesday).",
   "<b>Award notifications with a photo when Android is closed</b>: yes or no to Cloud adding the image on Dec 16 (recommended: yes).",
-  "<b>Commit the Bird Platform letters</b> (12-07, 12-08 next update, 12-08 Featured picks): commands in the chat.",
-  "<b>Commit the orchestrator</b>: bird page spec label (“Add to my list”) and HANDOFF lines: command in the chat.",
-  "<b>NA new countries (App Store)</b>: add the 27 in App Store Connect → NA → Pricing and Availability; NA should show 43.",
-  "<b>Android 3.17.0 (384)</b>: upload NA to Internal testing with the <b>## NA</b> notes blocks only, then say “N0 free”.",
+  "<b>Commit the Bird Platform letters</b> (12-07, 12-08 next update, 12-08 Featured picks).",
+  "<b>NA new countries (App Store)</b>: add the 27 in App Store Connect; NA should show 43.",
+  "<b>Android 3.17.0 (384)</b>: NA Internal testing with the <b>## NA</b> notes blocks only, then say “N0 free”.",
   "<b>iOS EU, AU and IN 5.10.0</b>: release each when Apple approves it; tag ios-5.10.0-772 after all four are live.",
-  "<b>BirdMedia</b>: Brazil 488 to decide, Peru 414 to review; later, go or wait on the 11 newer bird animations (recommended: with the next batch)."
+  "<b>Later</b>: BirdCore 2026.13 tag date: must be before India's import (~Jan 12); its sound type mapping is already in, so tagging soon is fine (recommended). BirdMedia: Brazil 488 / Peru 414 photo review; 11 newer animations with the next batch."
 ];
 const S = [
-  ["iOS #1", "work", "5.11: Featured launch pushed (cda6d7045d); hide-a-sighting screen test check waiting for the Mac", "Then the bird page redesign (plan first)"], ["iOS #2", "work", "Debug Feature action: catalog + Editors' pick + Featured in one step (featuredLevelAt)", "Then the India community test log (R829)"], ["Android #1", "work", "Bird page redesign: plan approved, keys and events agreed with iOS; fixing a startup test first", "Branch feature/bird-page-redesign"], ["Android #2", "work", "Emulator test setup (sharded, under the lock)", "Then a Release cold-start timing"], ["Android #3", "work", "Community for 3.18 pushed (7d8032335), tests green; screenshots", "Then stand by"], ["Cloud", "idle", "AU functions deployed and checked clean", "Award photo for closed Android, if you say yes"]
+  ["iOS #1", "work", "5.11 ready (Featured launch, Hide a sighting). Bird page: plan approved, push 1 (rules, model, strings) in progress", "Then phone page, Media page, iPad, screenshots"],
+  ["iOS #2", "work", "Debug Feature action + sound type pushed (5a1ec0d390). BirdCore 2026.12 pin waiting for the Mac", "Then the India community test log (R829)"],
+  ["Android #1", "work", "Bird page: one branch with the Media page (4070b0aa6), all regions green", "Emulator screenshots; un-hide alerts when Android #3's code lands"],
+  ["Android #2", "work", "BirdCore 2026.12 pin for 3.18", "Then a Release cold-start timing"],
+  ["Android #3", "work", "Media page done; adding the feather on Editors' pick and the “N more” count", "Then Alert me on Android (owner yes)"],
+  ["Cloud", "idle", "Sound type backfill ready (6bc31b1, not run); bird alerts confirmed working in all four regions", "Pick write days for the backfill if you say so"]
 ];
 const rel = [
   ["iOS 5.10.0 (772)",["NA: live on the App Store","EU, AU, IN: in review, manual release","Tag ios-5.10.0-772 after all four are live"]],
@@ -106,9 +111,9 @@ const rel = [
   ["Regional backends this week",["Today: NA Storage rules ✅, NA install step ✅, AU functions ✅ (checks clean; test posts to do)","Wed: EU Storage rules and functions (with Editors' pick text)","Sat: India functions (with Editors' pick text); NA and AU text on 12-16"]]
 ];
 const next = [
-  ["iOS 5.11.0 / Android 3.18.0 — approved",["Giveaway hoodie follows your location (both apps, in main)","Cardinal stickers show normal adults (iOS)","iOS hide a sighting","Photo credits, hidden until the free-licence photos arrive","Splash: white in Light, black in Dark; Android bird only","Android Community: Featured pill from Bird Platform posts, profile links from notifications, award photos while the app is open","Submit target about Dec 15–16"]],
+  ["iOS 5.11.0 / Android 3.18.0 — approved",["Giveaway hoodie follows your location (both apps, in main)","Cardinal stickers show normal adults (iOS)","iOS hide a sighting","Photo credits, hidden until the free-licence photos arrive","Splash: white in Light, black in Dark; Android bird only","Android Community: Featured pill from Bird Platform posts, profile links from notifications, award photos while the app is open","Batch merge: everything pushed and green except BirdCore 2026.12 (pins waiting for the Mac); one merge command per app after that","Submit target about Dec 15–16"]],
   ["Added Dec 8 — approved",["Featured launch (iOS #1; Android port done)","Search by old and new names after splits (needs catalog 2026.12)","Pro invite on Android, off by default","Catalog 2026.12 from BirdCore","Debug Feature action: you can start featuring now; shown at each region's move (Bird Platform import ready on dev by Dec 11)"]],
-  ["Bird page redesign — approved, building now (spec: bird-page-redesign-spec-2026-12-08.md; mocks: https://claude.ai/artifact/P7BYw36k7z4bcEy43vF1sM)",["One page with form chips; square photo with credit; “On your list” and “Here all year” pills; floating Add bar (“Add to my list” / “Add a sighting”)","Cards: Sounds, Photos and videos, Similar birds (with How to tell), Where and when (H3 map), You and this bird, Facts, In your yard; empty cards hidden","Missing media: Featured → real → AI image labelled Illustration → sticker; one Help complete this page card","Sounds: the form’s own → the app’s set (~1,537 species) as All forms → Help card","Android #1 building; iOS #1 starts after 5.11; release not chosen yet","Facts, nesting and colour dots light up when BirdCore 2026.12 is pinned (your call later)"]],
+  ["Bird page redesign — building now, before the batch merge (spec: bird-page-redesign-spec-2026-12-08.md; mocks: https://claude.ai/artifact/P7BYw36k7z4bcEy43vF1sM)",["One page with form chips; square photo with credit; “On your list” and “Here all year” pills; floating Add bar (“Add to my list” / “Add a sighting”)","Cards: Sounds, Photos and videos, Similar birds (with How to tell), Where and when (H3 map), You and this bird, Facts, In your yard; empty cards hidden","Missing media: Featured → real → AI image labelled Illustration → sticker; one Help complete this page card","Sounds: the form’s own → the app’s set (~1,537 species) as All forms → Help card","Android: page + Media page on one branch, all regions green; screenshots next. iOS: plan approved, push 1 under way. Release not chosen yet","Community sounds grouped by type (sound type now copied onto catalog sounds); Alert me on both apps (server confirmed); free members see “N more with Smart Bird ID+”","Facts, nesting and colour dots light up when BirdCore 2026.12 is pinned (your call later)"]],
   ["Later",["eBird and Merlin life-list import: on Bird Platform after NA's move","Members' photos: parked"]]
 ];
 const others = [
@@ -125,7 +130,11 @@ const done = [
   "White splash chosen",
   "Android: splash, photo credits and Featured port pushed and green",
   "Android Community audit: Android has the Community; gaps listed and sized",
-  "Bird page redesign: mocks done, spec written and sent; Android #1 building",
+  "Bird page: Android page + Media page built, tests green in all regions; iOS plan approved",
+  "iOS 5.11 ready: Featured launch text fixes in 19 languages, Hide a sighting row back",
+  "Android 3.18 ready: Community parity + profile header fix, sound type, faster start and no map freeze",
+  "Sound types: copied onto catalog sounds on both apps; BirdCore alias table; Bird Platform mapping agreed",
+  "BirdCore catalog 2026.12 released; pins started on both apps",
   "AU functions deployed and checked; old AU key deleted",
   "BirdMedia: stickers v18 + v19 and the compressed bird animations on the CDN, all verified",
   "Featured picks: field names agreed with Bird Platform (featuredLevelAt)"
